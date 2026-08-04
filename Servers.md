@@ -2,12 +2,18 @@
 
 # Servers
 
-These reports are generated from the evaluated NixOS configurations.
+These hosts enable the reusable NixOS server profile. Each report contains
+evaluated service, exposure, storage, persistence, backup, secret-name,
+warning, and recovery information.
 
-See the [generated infrastructure topology](Infrastructure).
+| Server | Platform | Services | Backups | Monitoring |
+| --- | --- | --- | --- | --- |
+| [enderdragon](Host-enderdragon) | `x86_64-linux` | Borgmatic, Beszel agent, Newt, Pelican Wings | yes | yes |
+| [guardian](Host-guardian) | `x86_64-linux` | _None._ | no | no |
+| [shulker](Host-shulker) | `x86_64-linux` | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Newt, Nextcloud AIO, Pangolin, Pelican Panel, Pelican Wings, Pocket ID | yes | yes |
+| [silverfish](Host-silverfish) | `x86_64-linux` | Beszel agent, Home Assistant, Newt | no | yes |
+| [warden](Host-warden) | `x86_64-linux` | Borgmatic, Beszel agent, Newt, Pelican Wings, Plex, qBittorrent | yes | yes |
 
-- [enderdragon](Server-enderdragon)
-- [guardian](Server-guardian)
-- [shulker](Server-shulker)
-- [silverfish](Server-silverfish)
-- [warden](Server-warden)
+
+Use [Fleet](Fleet) for desktops and Darwin machines, or [Operations](Operations)
+for the shared validation and deployment workflow.

@@ -2,169 +2,70 @@
 
 # Infrastructure topology
 
-This page is generated from evaluated NixOS and nix-darwin configurations,
-enriched with a sanitized external topology snapshot. Change the source
-configuration or refresh the collector; do not edit this page manually.
+The topology is split into management dependencies and public ingress so
+each diagram stays readable. Use [Fleet](Fleet) for machine roles,
+[Services](Services) for service placement, and
+[Public services](Public-Services) for the tabular Pangolin inventory.
 
-Pangolin: Sanitized Pangolin snapshot collected at `2026-08-04T08:13:45Z`.
+Pangolin: Sanitized Pangolin snapshot collected at `2026-08-04T08:53:46Z`.
+
+## Management dependencies
+
+Outbound arrows show cross-host control, monitoring, and tunnel
+relationships declared in the evaluated Nix configuration.
 
 ```mermaid
 flowchart LR
   classDef host fill:#263238,color:#fff,stroke:#90a4ae,stroke-width:2px
-  classDef service fill:#e3f2fd,color:#0d47a1,stroke:#64b5f6
+  classDef external fill:#fff3e0,color:#e65100,stroke:#ffb74d
+
+host_enderdragon["enderdragon<br/><small>server</small>"]:::host
+host_endermite["endermite<br/><small>desktop</small>"]:::host
+host_guardian["guardian<br/><small>server</small>"]:::host
+host_phantom["phantom<br/><small>desktop</small>"]:::host
+host_shulker["shulker<br/><small>server</small>"]:::host
+host_silverfish["silverfish<br/><small>server</small>"]:::host
+host_warden["warden<br/><small>server</small>"]:::host
+host_wither["wither<br/><small>desktop</small>"]:::host
+host_herobrine["herobrine<br/><small>darwin</small>"]:::host
+endpoint_https___proxy_shulker_link["proxy.shulker.link"]:::external
+endpoint_https___monitor_shulker_link["monitor.shulker.link"]:::external
+endpoint_https___panel_amphibian_network["panel.amphibian.network"]:::external
+host_enderdragon -. "Newt: outbound tunnel" .-> endpoint_https___proxy_shulker_link
+host_enderdragon -. "Beszel agent: metrics" .-> endpoint_https___monitor_shulker_link
+host_enderdragon -. "Pelican Wings: node control" .-> endpoint_https___panel_amphibian_network
+
+
+
+host_shulker -. "Newt: outbound tunnel" .-> endpoint_https___proxy_shulker_link
+host_shulker -. "Beszel agent: metrics" .-> endpoint_https___monitor_shulker_link
+host_shulker -. "Pelican Wings: node control" .-> endpoint_https___panel_amphibian_network
+host_silverfish -. "Newt: outbound tunnel" .-> endpoint_https___proxy_shulker_link
+host_silverfish -. "Beszel agent: metrics" .-> endpoint_https___monitor_shulker_link
+host_warden -. "Newt: outbound tunnel" .-> endpoint_https___proxy_shulker_link
+host_warden -. "Beszel agent: metrics" .-> endpoint_https___monitor_shulker_link
+host_warden -. "Pelican Wings: node control" .-> endpoint_https___panel_amphibian_network
+
+
+```
+
+## Public access
+
+Public resources flow through Pangolin sites to the matching managed host.
+
+```mermaid
+flowchart LR
+  classDef host fill:#263238,color:#fff,stroke:#90a4ae,stroke-width:2px
   classDef external fill:#fff3e0,color:#e65100,stroke:#ffb74d
   classDef public fill:#f3e5f5,color:#4a148c,stroke:#ba68c8
   classDef site fill:#e8f5e9,color:#1b5e20,stroke:#81c784
 
   internet((Internet)):::external
 
-    subgraph cluster_enderdragon["enderdragon · server"]
-      host_enderdragon["enderdragon<br/><small>x86_64-linux</small>"]:::host
-service_enderdragon_backup["Borgmatic<br/><small>Hetzner Storage Box</small>"]:::service
-host_enderdragon --> service_enderdragon_backup
-
-service_enderdragon_beszel_agent["Beszel agent<br/><small>monitor.shulker.link</small>"]:::service
-host_enderdragon --> service_enderdragon_beszel_agent
-
-service_enderdragon_newt["Newt<br/><small>proxy.shulker.link</small>"]:::service
-host_enderdragon --> service_enderdragon_newt
-
-service_enderdragon_pelican_wings["Pelican Wings<br/><small>panel.amphibian.network</small>"]:::service
-host_enderdragon --> service_enderdragon_pelican_wings
-
-    end
-
-    subgraph cluster_endermite["endermite · desktop"]
-      host_endermite["endermite<br/><small>x86_64-linux</small>"]:::host
-service_endermite_steam["Steam"]:::service
-host_endermite --> service_endermite_steam
-
-    end
-
-    subgraph cluster_guardian["guardian · server"]
-      host_guardian["guardian<br/><small>x86_64-linux</small>"]:::host
-
-    end
-
-    subgraph cluster_phantom["phantom · desktop"]
-      host_phantom["phantom<br/><small>x86_64-linux</small>"]:::host
-service_phantom_steam["Steam"]:::service
-host_phantom --> service_phantom_steam
-
-    end
-
-    subgraph cluster_shulker["shulker · server"]
-      host_shulker["shulker<br/><small>x86_64-linux</small>"]:::host
-service_shulker_backup["Borgmatic<br/><small>Hetzner Storage Box</small>"]:::service
-host_shulker --> service_shulker_backup
-
-service_shulker_beszel_agent["Beszel agent<br/><small>monitor.shulker.link</small>"]:::service
-host_shulker --> service_shulker_beszel_agent
-
-service_shulker_beszel_hub["Beszel hub<br/><small>monitor.shulker.link</small>"]:::service
-host_shulker --> service_shulker_beszel_hub
-
-service_shulker_forgejo["Forgejo<br/><small>git.amphibian.network</small>"]:::service
-host_shulker --> service_shulker_forgejo
-
-service_shulker_git_pages["Git Pages"]:::service
-host_shulker --> service_shulker_git_pages
-
-service_shulker_hermes_agent["Hermes Agent"]:::service
-host_shulker --> service_shulker_hermes_agent
-
-service_shulker_newt["Newt<br/><small>proxy.shulker.link</small>"]:::service
-host_shulker --> service_shulker_newt
-
-service_shulker_nextcloud["Nextcloud AIO"]:::service
-host_shulker --> service_shulker_nextcloud
-
-service_shulker_pangolin["Pangolin"]:::service
-host_shulker --> service_shulker_pangolin
-
-service_shulker_pelican_panel["Pelican Panel<br/><small>panel.amphibian.network</small>"]:::service
-host_shulker --> service_shulker_pelican_panel
-
-service_shulker_pelican_wings["Pelican Wings<br/><small>panel.amphibian.network</small>"]:::service
-host_shulker --> service_shulker_pelican_wings
-
-service_shulker_pocket_id["Pocket ID<br/><small>sso.shulker.link</small>"]:::service
-host_shulker --> service_shulker_pocket_id
-
-    end
-
-    subgraph cluster_silverfish["silverfish · server"]
-      host_silverfish["silverfish<br/><small>x86_64-linux</small>"]:::host
-service_silverfish_beszel_agent["Beszel agent<br/><small>monitor.shulker.link</small>"]:::service
-host_silverfish --> service_silverfish_beszel_agent
-
-service_silverfish_home_assistant["Home Assistant"]:::service
-host_silverfish --> service_silverfish_home_assistant
-
-service_silverfish_newt["Newt<br/><small>proxy.shulker.link</small>"]:::service
-host_silverfish --> service_silverfish_newt
-
-    end
-
-    subgraph cluster_warden["warden · server"]
-      host_warden["warden<br/><small>x86_64-linux</small>"]:::host
-service_warden_backup["Borgmatic<br/><small>Hetzner Storage Box</small>"]:::service
-host_warden --> service_warden_backup
-
-service_warden_beszel_agent["Beszel agent<br/><small>monitor.shulker.link</small>"]:::service
-host_warden --> service_warden_beszel_agent
-
-service_warden_newt["Newt<br/><small>proxy.shulker.link</small>"]:::service
-host_warden --> service_warden_newt
-
-service_warden_pelican_wings["Pelican Wings<br/><small>panel.amphibian.network</small>"]:::service
-host_warden --> service_warden_pelican_wings
-
-service_warden_plex["Plex"]:::service
-host_warden --> service_warden_plex
-
-service_warden_qbittorrent["qBittorrent"]:::service
-host_warden --> service_warden_qbittorrent
-
-    end
-
-    subgraph cluster_wither["wither · desktop"]
-      host_wither["wither<br/><small>x86_64-linux</small>"]:::host
-service_wither_ollama["Ollama"]:::service
-host_wither --> service_wither_ollama
-
-service_wither_steam["Steam"]:::service
-host_wither --> service_wither_steam
-
-service_wither_sunshine["Sunshine"]:::service
-host_wither --> service_wither_sunshine
-
-    end
-
-    subgraph cluster_herobrine["herobrine · darwin"]
-      host_herobrine["herobrine<br/><small>aarch64-darwin</small>"]:::host
-
-    end
-
-endpoint_https___proxy_shulker_link["proxy.shulker.link"]:::external
-endpoint_https___monitor_shulker_link["monitor.shulker.link"]:::external
-endpoint_https___panel_amphibian_network["panel.amphibian.network"]:::external
-service_enderdragon_newt -. "outbound tunnel" .-> endpoint_https___proxy_shulker_link
-service_enderdragon_beszel_agent -. "metrics" .-> endpoint_https___monitor_shulker_link
-service_enderdragon_pelican_wings -. "node control" .-> endpoint_https___panel_amphibian_network
-
-
-
-service_shulker_newt -. "outbound tunnel" .-> endpoint_https___proxy_shulker_link
-service_shulker_beszel_agent -. "metrics" .-> endpoint_https___monitor_shulker_link
-service_shulker_pelican_wings -. "node control" .-> endpoint_https___panel_amphibian_network
-service_silverfish_newt -. "outbound tunnel" .-> endpoint_https___proxy_shulker_link
-service_silverfish_beszel_agent -. "metrics" .-> endpoint_https___monitor_shulker_link
-service_warden_newt -. "outbound tunnel" .-> endpoint_https___proxy_shulker_link
-service_warden_beszel_agent -. "metrics" .-> endpoint_https___monitor_shulker_link
-service_warden_pelican_wings -. "node control" .-> endpoint_https___panel_amphibian_network
-
-
+host_enderdragon["enderdragon<br/><small>server</small>"]:::host
+host_shulker["shulker<br/><small>server</small>"]:::host
+host_silverfish["silverfish<br/><small>server</small>"]:::host
+host_warden["warden<br/><small>server</small>"]:::host
     pangolin_site_impractical_barbados_threadsnake["Enderdragon<br/><small>offline or unknown</small>"]:::site
 pangolin_site_impractical_barbados_threadsnake -. "Newt" .-> host_enderdragon
 
@@ -231,19 +132,20 @@ pangolin_resource_low_giant_girdled_lizard -->|Pangolin| pangolin_site_wicked_gr
 
 ```
 
+
 ## Host summary
 
 | Host | Kind | Platform | Services |
 | --- | --- | --- | ---: |
-| `enderdragon` | server | x86_64-linux | 4 |
-| `endermite` | desktop | x86_64-linux | 1 |
-| `guardian` | server | x86_64-linux | 0 |
-| `phantom` | desktop | x86_64-linux | 1 |
-| `shulker` | server | x86_64-linux | 12 |
-| `silverfish` | server | x86_64-linux | 3 |
-| `warden` | server | x86_64-linux | 6 |
-| `wither` | desktop | x86_64-linux | 3 |
-| `herobrine` | darwin | aarch64-darwin | 0 |
+| [enderdragon](Host-enderdragon) | server | x86_64-linux | 4 |
+| [endermite](Host-endermite) | desktop | x86_64-linux | 1 |
+| [guardian](Host-guardian) | server | x86_64-linux | 0 |
+| [phantom](Host-phantom) | desktop | x86_64-linux | 1 |
+| [shulker](Host-shulker) | server | x86_64-linux | 12 |
+| [silverfish](Host-silverfish) | server | x86_64-linux | 3 |
+| [warden](Host-warden) | server | x86_64-linux | 6 |
+| [wither](Host-wither) | desktop | x86_64-linux | 3 |
+| [herobrine](Host-herobrine) | darwin | aarch64-darwin | 0 |
 
 ## Data boundaries
 
