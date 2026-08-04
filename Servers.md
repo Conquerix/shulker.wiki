@@ -4,6 +4,8 @@
 
 These reports are generated from the evaluated NixOS configurations.
 
+See the [generated infrastructure topology](Infrastructure).
+
 - [enderdragon](Server-enderdragon)
 - [guardian](Server-guardian)
 - [shulker](Server-shulker)
