@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `c3d0a5dfecc19acf5ea1a07409e3f8e026ad6ad0-dirty`.
+Flake revision: `5af5c2895d0d08d2553a09080b3040e5ec1d3fdd-dirty`.
 
 ## System
 
@@ -147,9 +147,9 @@ Validate and deploy this host:
 ```sh
 nix flake check --no-build --all-systems
 nix build .#nixosConfigurations.guardian.config.system.build.toplevel
-sudo nixos-rebuild dry-activate --flake .#guardian
-sudo nixos-rebuild test --flake .#guardian
-sudo nixos-rebuild switch --flake .#guardian
+sudo shulker-rebuild dry-activate --flake .#guardian
+sudo shulker-rebuild test --flake .#guardian
+sudo shulker-rebuild switch --flake .#guardian
 ```
 
 Inspect the running host:

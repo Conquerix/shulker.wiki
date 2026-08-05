@@ -16,6 +16,7 @@ and the host's network-exposure report before treating an endpoint as public.
 | Forgejo | development | [shulker](Host-shulker) | [git.amphibian.network](https://git.amphibian.network) |
 | Git Pages | development | [shulker](Host-shulker) | _None._ |
 | Hermes Agent | automation | [shulker](Host-shulker) | _None._ |
+| Hermes WebUI | automation | [shulker](Host-shulker) | [hermes.shulker.link](https://hermes.shulker.link) |
 | Home Assistant | automation | [silverfish](Host-silverfish) | _None._ |
 | Newt | edge | [enderdragon](Host-enderdragon), [shulker](Host-shulker), [silverfish](Host-silverfish), [warden](Host-warden) | [proxy.shulker.link](https://proxy.shulker.link) |
 | Nextcloud AIO | collaboration | [shulker](Host-shulker) | _None._ |
@@ -28,6 +29,7 @@ and the host's network-exposure report before treating an endpoint as public.
 | qBittorrent | media | [warden](Host-warden) | _None._ |
 | Steam | gaming | [endermite](Host-endermite), [phantom](Host-phantom), [wither](Host-wither) | _None._ |
 | Sunshine | gaming | [wither](Host-wither) | _None._ |
+| WebDAV (SFTPGo) | backup | [warden](Host-warden) | [127.0.0.1:23235](http://127.0.0.1:23235) |
 
 
 ## Host coverage
@@ -39,9 +41,9 @@ and the host's network-exposure report before treating an endpoint as public.
 | [guardian](Host-guardian) | _None._ |
 | [herobrine](Host-herobrine) | _None._ |
 | [phantom](Host-phantom) | Steam |
-| [shulker](Host-shulker) | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Newt, Nextcloud AIO, Pangolin, Pelican Panel, Pelican Wings, Pocket ID |
+| [shulker](Host-shulker) | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Hermes WebUI, Newt, Nextcloud AIO, Pangolin, Pelican Panel, Pelican Wings, Pocket ID |
 | [silverfish](Host-silverfish) | Beszel agent, Home Assistant, Newt |
-| [warden](Host-warden) | Borgmatic, Beszel agent, Newt, Pelican Wings, Plex, qBittorrent |
+| [warden](Host-warden) | Borgmatic, Beszel agent, Newt, Pelican Wings, Plex, qBittorrent, WebDAV (SFTPGo) |
 | [wither](Host-wither) | Ollama, Steam, Sunshine |
 
 

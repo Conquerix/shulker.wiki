@@ -10,9 +10,9 @@ warning, and recovery information.
 | --- | --- | --- | --- | --- |
 | [enderdragon](Host-enderdragon) | `x86_64-linux` | Borgmatic, Beszel agent, Newt, Pelican Wings | yes | yes |
 | [guardian](Host-guardian) | `x86_64-linux` | _None._ | no | no |
-| [shulker](Host-shulker) | `x86_64-linux` | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Newt, Nextcloud AIO, Pangolin, Pelican Panel, Pelican Wings, Pocket ID | yes | yes |
+| [shulker](Host-shulker) | `x86_64-linux` | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Hermes WebUI, Newt, Nextcloud AIO, Pangolin, Pelican Panel, Pelican Wings, Pocket ID | yes | yes |
 | [silverfish](Host-silverfish) | `x86_64-linux` | Beszel agent, Home Assistant, Newt | no | yes |
-| [warden](Host-warden) | `x86_64-linux` | Borgmatic, Beszel agent, Newt, Pelican Wings, Plex, qBittorrent | yes | yes |
+| [warden](Host-warden) | `x86_64-linux` | Borgmatic, Beszel agent, Newt, Pelican Wings, Plex, qBittorrent, WebDAV (SFTPGo) | yes | yes |
 
 
 Use [Fleet](Fleet) for desktops and Darwin machines, or [Operations](Operations)

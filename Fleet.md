@@ -12,9 +12,9 @@ including machines that do not use the server profile.
 | [guardian](Host-guardian) | server | `x86_64-linux` | `server` | 2 | 0 |
 | [herobrine](Host-herobrine) | darwin | `aarch64-darwin` | `macbook` | 0 | 0 |
 | [phantom](Host-phantom) | desktop | `x86_64-linux` | `desktop` | 3 | 1 |
-| [shulker](Host-shulker) | server | `x86_64-linux` | `server` | 14 | 12 |
+| [shulker](Host-shulker) | server | `x86_64-linux` | `server` | 14 | 13 |
 | [silverfish](Host-silverfish) | server | `x86_64-linux` | `server` | 5 | 3 |
-| [warden](Host-warden) | server | `x86_64-linux` | `server` | 8 | 6 |
+| [warden](Host-warden) | server | `x86_64-linux` | `server` | 9 | 7 |
 | [wither](Host-wither) | desktop | `x86_64-linux` | `desktop` | 6 | 3 |
 
 

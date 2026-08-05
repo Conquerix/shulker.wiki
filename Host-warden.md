@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `c3d0a5dfecc19acf5ea1a07409e3f8e026ad6ad0-dirty`.
+Flake revision: `5af5c2895d0d08d2553a09080b3040e5ec1d3fdd-dirty`.
 
 ## System
 
@@ -18,7 +18,7 @@ Flake revision: `c3d0a5dfecc19acf5ea1a07409e3f8e026ad6ad0-dirty`.
 | NixOS state version | 22.05 |
 | Time zone | Europe/Paris |
 | Enabled profiles | `server` |
-| Enabled modules | `backup`, `beszel.agent`, `containers`, `impermanence`, `newt`, `pelican.wings`, `plex`, `torrent` |
+| Enabled modules | `backup`, `beszel.agent`, `containers`, `impermanence`, `newt`, `pelican.wings`, `plex`, `torrent`, `webdav` |
 | Normal users | `conquerix` |
 | Mutable users | no |
 
@@ -33,6 +33,7 @@ Flake revision: `c3d0a5dfecc19acf5ea1a07409e3f8e026ad6ad0-dirty`.
 | Pelican Wings | https://panel.amphibian.network; API 23231; firewall enabled | /var/lib/pelican/wings | Node identity and token values omitted |
 | Plex | NixOS Plex ports; firewall enabled | /storage/nvme/plex | Hardware transcoding enabled |
 | qBittorrent | 127.0.0.1:8080; firewall disabled | /var/lib/torrent; downloads /storage/hdd/torrents | VPN LAN 192.168.1.0/24; port forwarding enabled |
+| WebDAV (SFTPGo) | 127.0.0.1:23235; firewall closed | /storage/hdd/grapheneos-backups | GrapheneOS backup target; Borgmatic coverage enabled |
 
 
 ## Network exposure
@@ -139,6 +140,7 @@ that the same state is included in a backup.
 
 ### Source directories
 
+- `/storage/hdd/grapheneos-backups`
 - `/var/lib/beszel/agent`
 - `/var/lib/pelican/wings/archives`
 - `/var/lib/pelican/wings/backups`
@@ -159,6 +161,7 @@ values are deliberately omitted.
 
 - `beszelAgentKeyFile`
 - `beszelAgentTokenFile`
+- `grapheneWebdavPassword`
 - `hetznerBorgPassword`
 - `newtEnv`
 - `pelicanWingsToken`
@@ -179,9 +182,9 @@ Validate and deploy this host:
 ```sh
 nix flake check --no-build --all-systems
 nix build .#nixosConfigurations.warden.config.system.build.toplevel
-sudo nixos-rebuild dry-activate --flake .#warden
-sudo nixos-rebuild test --flake .#warden
-sudo nixos-rebuild switch --flake .#warden
+sudo shulker-rebuild dry-activate --flake .#warden
+sudo shulker-rebuild test --flake .#warden
+sudo shulker-rebuild switch --flake .#warden
 ```
 
 Inspect the running host:

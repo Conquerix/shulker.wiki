@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `c3d0a5dfecc19acf5ea1a07409e3f8e026ad6ad0-dirty`.
+Flake revision: `5af5c2895d0d08d2553a09080b3040e5ec1d3fdd-dirty`.
 
 ## System
 
@@ -33,6 +33,7 @@ Flake revision: `c3d0a5dfecc19acf5ea1a07409e3f8e026ad6ad0-dirty`.
 | Forgejo | https://git.amphibian.network via 127.0.0.1:23233 | /var/lib/forgejo | Scheduled Forgejo dumps enabled |
 | Git Pages | amphibian-website: 127.0.0.1:23240 from https://git.amphibian.network/Amphibian/website.git@main | /var/lib/git-pages | Static sites synchronized from Git |
 | Hermes Agent | Telegram gateway; no published host port | /var/lib/hermes | Containerized agent |
+| Hermes WebUI | https://hermes.shulker.link via 127.0.0.1:23234 | /var/lib/hermes/.hermes/webui | Community WebUI and native client backend; password authentication required |
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
 | Nextcloud AIO | Apache 127.0.0.1:23238; admin 127.0.0.1:23239 | Docker-managed volumes | AIO manages its child containers |
 | Pangolin | Docker-published edge ports | /var/lib/pangolin | Gerbil, Pangolin, and Traefik |
@@ -65,6 +66,7 @@ Flake revision: `c3d0a5dfecc19acf5ea1a07409e3f8e026ad6ad0-dirty`.
 | git-pages-amphibian-website-sync | registry.k8s.io/git-sync/git-sync:v4.0.0@sha256:ad48c2dd8f5ae73e783c4a55bedb4cc13d51d347d157e6564c4debfd0fbd429d | _None._ | _None._ |
 | git-pages-amphibian-website-web | docker.io/library/nginx:alpine@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752 | `127.0.0.1:23240:80/tcp` | _None._ |
 | hermes-agent | docker.io/nousresearch/hermes-agent:latest | _None._ | _None._ |
+| hermes-webui | ghcr.io/nesquena/hermes-webui:latest | `127.0.0.1:23234:8787/tcp` | _None._ |
 | nextcloud-aio-mastercontainer | ghcr.io/nextcloud-releases/all-in-one:latest | `127.0.0.1:23239:8080/tcp` | `--network=nextcloud-aio` |
 | pangolin | docker.io/fosrl/pangolin:ee-latest@sha256:664263615d0c9042d0d8e9927b7aae938cd1f9dcf524252167314656c9ed425b | _None._ | `--network=pangolin` |
 | pelican-panel | ghcr.io/pelican-dev/panel:v1.0.0-beta31@sha256:5c57b17627eb134d52c0589bc1eaccf198b811a47c33cceb6416ff29504b2fa5 | `127.0.0.1:23236:80` | _None._ |
@@ -184,6 +186,7 @@ values are deliberately omitted.
 - `forgejoSMTPPassword`
 - `forgejoSecretKey`
 - `hermesAgentEnv`
+- `hermesWebUiEnv`
 - `hetznerBorgPassword`
 - `newtEnv`
 - `pelicanWingsToken`
@@ -196,7 +199,7 @@ values are deliberately omitted.
 ## Generated observations
 
 - Docker publishes non-loopback ports: 51820:51820/udp, 21820:21820/udp, 443:443/tcp, 80:80/tcp. Review these separately from the NixOS firewall allowlists.
-- Containers without digest-pinned images: hermes-agent, nextcloud-aio-mastercontainer. This can be intentional for self-updating services.
+- Containers without digest-pinned images: hermes-agent, hermes-webui, nextcloud-aio-mastercontainer. This can be intentional for self-updating services.
 - Initrd SSH is enabled on port 2222; preserve its persistent host key and recovery authorization.
 - Nextcloud AIO uses Docker-managed storage that is not directly present in the Borgmatic source list.
 
@@ -208,9 +211,9 @@ Validate and deploy this host:
 ```sh
 nix flake check --no-build --all-systems
 nix build .#nixosConfigurations.shulker.config.system.build.toplevel
-sudo nixos-rebuild dry-activate --flake .#shulker
-sudo nixos-rebuild test --flake .#shulker
-sudo nixos-rebuild switch --flake .#shulker
+sudo shulker-rebuild dry-activate --flake .#shulker
+sudo shulker-rebuild test --flake .#shulker
+sudo shulker-rebuild switch --flake .#shulker
 ```
 
 Inspect the running host:
