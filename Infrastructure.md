@@ -7,7 +7,7 @@ each diagram stays readable. Use [Fleet](Fleet) for machine roles,
 [Services](Services) for service placement, and
 [Public services](Public-Services) for the tabular Pangolin inventory.
 
-Pangolin: Sanitized Pangolin snapshot collected at `2026-08-05T19:49:30Z`.
+Pangolin: Sanitized Pangolin snapshot collected at `2026-08-06T22:28:02Z`.
 
 ## Management dependencies
 
@@ -113,6 +113,10 @@ pangolin_resource_fantastic_chinese_hamster -->|Pangolin| pangolin_site_wicked_g
     pangolin_resource_limp_elachistocleis_pearsei["panel.amphibian.network<br/><small>Pelican Panel</small>"]:::public
     internet --> pangolin_resource_limp_elachistocleis_pearsei
 pangolin_resource_limp_elachistocleis_pearsei -->|Pangolin| pangolin_site_wicked_greater_mole_rat
+
+    pangolin_resource_quick_plateau_pika["plex.shulker.link<br/><small>Plex</small>"]:::public
+    internet --> pangolin_resource_quick_plateau_pika
+pangolin_resource_quick_plateau_pika -->|Pangolin| pangolin_site_creepy_hog_badger
 
     pangolin_resource_sharp_saharan_horned_viper["sso.shulker.link<br/><small>Pocket ID Shulker</small>"]:::public
     internet --> pangolin_resource_sharp_saharan_horned_viper

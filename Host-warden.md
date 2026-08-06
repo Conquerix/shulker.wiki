@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `5af5c2895d0d08d2553a09080b3040e5ec1d3fdd-dirty`.
+Flake revision: `d8c2b0be218c87373455ccb21b3cbbabdc93a3b0-dirty`.
 
 ## System
 
@@ -32,7 +32,7 @@ Flake revision: `5af5c2895d0d08d2553a09080b3040e5ec1d3fdd-dirty`.
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
 | Pelican Wings | https://panel.amphibian.network; API 23231; firewall enabled | /var/lib/pelican/wings | Node identity and token values omitted |
 | Plex | NixOS Plex ports; firewall enabled | /storage/nvme/plex | Hardware transcoding enabled |
-| qBittorrent | 127.0.0.1:8080; firewall disabled | /var/lib/torrent; downloads /storage/hdd/torrents | VPN LAN 192.168.1.0/24; port forwarding enabled |
+| qBittorrent | 127.0.0.1:23232; firewall disabled | /var/lib/torrent; downloads /storage/hdd/torrents | VPN LAN 10.0.0.0/8; port forwarding enabled |
 | WebDAV (SFTPGo) | 127.0.0.1:23235; firewall closed | /storage/hdd/grapheneos-backups | GrapheneOS backup target; Borgmatic coverage enabled |
 
 
@@ -56,7 +56,7 @@ Flake revision: `5af5c2895d0d08d2553a09080b3040e5ec1d3fdd-dirty`.
 
 | Container | Image | Published ports | Network mode |
 | --- | --- | --- | --- |
-| torrent-qbittorrent | ghcr.io/hotio/qbittorrent:latest@sha256:26689d60b283a8d026965e7d9a0c941f4c168fbe1af028b31e9db42ce6aa357b | `127.0.0.1:8080:8080/tcp` | _None._ |
+| torrent-qbittorrent | ghcr.io/hotio/qbittorrent:latest@sha256:26689d60b283a8d026965e7d9a0c941f4c168fbe1af028b31e9db42ce6aa357b | `127.0.0.1:23232:23232/tcp` | _None._ |
 
 
 ## Storage and boot
@@ -100,7 +100,6 @@ Persistence root: `/nix/persist`.
 - `/etc/nixos`
 - `/etc/secrets`
 - `/root/.ssh`
-- `/storage/nvme/plex`
 - `/var/lib/acme`
 - `/var/lib/beszel/agent`
 - `/var/lib/bluetooth`
@@ -112,7 +111,6 @@ Persistence root: `/nix/persist`.
 - `/var/lib/pelican/wings/backups`
 - `/var/lib/pelican/wings/volumes`
 - `/var/lib/systemd/coredump`
-- `/var/lib/torrent`
 - `/var/log`
 
 
@@ -171,7 +169,6 @@ values are deliberately omitted.
 
 ## Generated observations
 
-- qBittorrent uses the default VPN LAN allowlist 192.168.1.0/24; verify that it matches the host's real LAN.
 - Plex data is not present in the Borgmatic source list.
 
 
