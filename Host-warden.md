@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `d8021cec4714978637dcc69dc3e0e1c1c7efc0ca-dirty`.
+Flake revision: `cdebfea2effda62cb6bfe3e4fbb4bc169048f9d4-dirty`.
 
 ## System
 
@@ -33,7 +33,7 @@ Flake revision: `d8021cec4714978637dcc69dc3e0e1c1c7efc0ca-dirty`.
 | Pelican Wings | https://panel.amphibian.network; API 23231; firewall enabled | /var/lib/pelican/wings | Node identity and token values omitted |
 | Plex | NixOS Plex ports; firewall disabled | /var/lib/plex | Hardware transcoding enabled |
 | qBittorrent | 127.0.0.1:23232; firewall disabled | /var/lib/torrent; downloads /storage/hdd/torrents | VPN LAN 10.0.0.0/24; port forwarding enabled |
-| WebDAV (SFTPGo) | 127.0.0.1:23235; firewall closed | /storage/hdd/grapheneos-backups | GrapheneOS backup target; Borgmatic coverage enabled |
+| WebDAV (SFTPGo) | 127.0.0.1:23235; firewall closed | /storage/flash/grapheneos-backups | GrapheneOS backup target; Borgmatic coverage enabled |
 
 
 ## Network exposure
@@ -139,7 +139,7 @@ that the same state is included in a backup.
 
 ### Source directories
 
-- `/storage/hdd/grapheneos-backups`
+- `/storage/flash/grapheneos-backups`
 - `/var/lib/beszel/agent`
 - `/var/lib/pelican/wings/archives`
 - `/var/lib/pelican/wings/backups`
