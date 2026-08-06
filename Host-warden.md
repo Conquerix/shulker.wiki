@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `d8c2b0be218c87373455ccb21b3cbbabdc93a3b0-dirty`.
+Flake revision: `d8021cec4714978637dcc69dc3e0e1c1c7efc0ca-dirty`.
 
 ## System
 
@@ -31,8 +31,8 @@ Flake revision: `d8c2b0be218c87373455ccb21b3cbbabdc93a3b0-dirty`.
 | Beszel agent | https://monitor.shulker.link | /var/lib/beszel/agent | Filesystems: /nix__Nix Store,/nix/persist__Persistent Partition |
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
 | Pelican Wings | https://panel.amphibian.network; API 23231; firewall enabled | /var/lib/pelican/wings | Node identity and token values omitted |
-| Plex | NixOS Plex ports; firewall enabled | /storage/nvme/plex | Hardware transcoding enabled |
-| qBittorrent | 127.0.0.1:23232; firewall disabled | /var/lib/torrent; downloads /storage/hdd/torrents | VPN LAN 10.0.0.0/8; port forwarding enabled |
+| Plex | NixOS Plex ports; firewall disabled | /var/lib/plex | Hardware transcoding enabled |
+| qBittorrent | 127.0.0.1:23232; firewall disabled | /var/lib/torrent; downloads /storage/hdd/torrents | VPN LAN 10.0.0.0/24; port forwarding enabled |
 | WebDAV (SFTPGo) | 127.0.0.1:23235; firewall closed | /storage/hdd/grapheneos-backups | GrapheneOS backup target; Borgmatic coverage enabled |
 
 
@@ -41,8 +41,8 @@ Flake revision: `d8c2b0be218c87373455ccb21b3cbbabdc93a3b0-dirty`.
 | Setting | Value |
 | --- | --- |
 | NixOS firewall | enabled |
-| Allowed TCP ports/ranges | `22`, `2022`, `3005`, `8324`, `23231`, `32400`, `32469` |
-| Allowed UDP ports/ranges | `1900`, `2022`, `5353`, `32410`, `32412`, `32413`, `32414` |
+| Allowed TCP ports/ranges | `22`, `2022`, `23231` |
+| Allowed UDP ports/ranges | `2022` |
 | SSH ports | `22` |
 | SSH password authentication | disabled |
 | SSH keyboard-interactive authentication | disabled |
@@ -110,6 +110,7 @@ Persistence root: `/nix/persist`.
 - `/var/lib/pelican/wings/archives`
 - `/var/lib/pelican/wings/backups`
 - `/var/lib/pelican/wings/volumes`
+- `/var/lib/plex`
 - `/var/lib/systemd/coredump`
 - `/var/log`
 
