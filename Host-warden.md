@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `7a8a75691c3a58e816bf5f6457ab7c8f2fe24765-dirty`.
+Flake revision: `6b1d1c473381753afffbb2dfd3087985c4b79346-dirty`.
 
 ## System
 
@@ -86,7 +86,7 @@ Flake revision: `7a8a75691c3a58e816bf5f6457ab7c8f2fe24765-dirty`.
 | /nix/persist | sd_pool/persist | zfs | `x-initrd.mount`, `zfsutil` | yes |
 | /secrets | /dev/disk/by-uuid/5c7e91bc-90a8-4990-b791-768c109cf769 | ext4 | `defaults` | no |
 | /storage/flash | flash_pool/flash/storage | zfs | `x-initrd.mount`, `zfsutil` | yes |
-| /storage/flash/opencloud | flash_pool/flash/storage/opencloud | zfs | `zfsutil` | no |
+| /storage/flash/opencloud | flash_pool/flash/storage/opencloud | zfs | `defaults` | no |
 | /storage/hdd | hdd_pool/hdd | zfs | `x-initrd.mount`, `zfsutil` | yes |
 | /storage/nvme | nvme_pool/nvme | zfs | `x-initrd.mount`, `zfsutil` | yes |
 | /storage/sata | sata_pool/sata | zfs | `x-initrd.mount`, `zfsutil` | yes |
