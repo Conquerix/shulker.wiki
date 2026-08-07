@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `6b1d1c473381753afffbb2dfd3087985c4b79346-dirty`.
+Flake revision: `8d83a41597ab49c6cd971e9d8b15f0c3937eee92-dirty`.
 
 ## System
 
@@ -18,7 +18,7 @@ Flake revision: `6b1d1c473381753afffbb2dfd3087985c4b79346-dirty`.
 | NixOS state version | 22.05 |
 | Time zone | Europe/Paris |
 | Enabled profiles | `server` |
-| Enabled modules | `backup`, `beszel.agent`, `containers`, `impermanence`, `newt`, `opencloud`, `pelican.wings`, `plex`, `torrent`, `webdav` |
+| Enabled modules | `backup`, `beszel.agent`, `containers`, `immich`, `impermanence`, `newt`, `opencloud`, `pelican.wings`, `plex`, `torrent`, `webdav` |
 | Normal users | `conquerix` |
 | Mutable users | no |
 
@@ -29,6 +29,7 @@ Flake revision: `6b1d1c473381753afffbb2dfd3087985c4b79346-dirty`.
 | --- | --- | --- | --- |
 | Borgmatic | Hetzner Storage Box u515568-sub4 | /var/lib/borgmatic | Scheduled encrypted backups |
 | Beszel agent | https://monitor.shulker.link | /var/lib/beszel/agent | Filesystems: /nix__Nix Store,/nix/persist__Persistent Partition |
+| Immich | https://photos.shulker.link via 127.0.0.1:23237 | /storage/flash/immich (flash_pool/flash/storage/immich) | Quota 1536 GiB; upload-managed library; Immich server, OpenVINO ML, PostgreSQL, and Valkey; Quick Sync; first-admin setup enabled; snapshot backup enabled |
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
 | OpenCloud | https://cloud.shulker.link via 127.0.0.1:23236 | /storage/flash/opencloud (flash_pool/flash/storage/opencloud) | Non-collaborative PosixFS; personal quota 200 GiB; planned Family space 750 GiB; snapshot backup enabled |
 | Pelican Wings | https://panel.amphibian.network; API 23231; firewall enabled | /var/lib/pelican/wings | Node identity and token values omitted |
@@ -59,6 +60,10 @@ Flake revision: `6b1d1c473381753afffbb2dfd3087985c4b79346-dirty`.
 | --- | --- | --- | --- |
 | opencloud | docker.io/opencloudeu/opencloud:7.2.3@sha256:707727b771e3267fc5558e228911007c35a206e5241bde3ffde3c76f6aef1f4c | `127.0.0.1:23236:9200/tcp` | _None._ |
 | torrent-qbittorrent | ghcr.io/hotio/qbittorrent:latest@sha256:26689d60b283a8d026965e7d9a0c941f4c168fbe1af028b31e9db42ce6aa357b | `127.0.0.1:23232:23232/tcp` | _None._ |
+| immich_server | ghcr.io/immich-app/immich-server:v3.1.0@sha256:b434cb9287eea1471c9974845914d4dd328c9c2d652e446ed4930f99944f0ceb | `127.0.0.1:23237:2283/tcp` | `Compose private network` |
+| immich_machine_learning | ghcr.io/immich-app/immich-machine-learning:v3.1.0-openvino@sha256:4b6ef958e7749fc548377bb23ee219c09c74da8decee080d76dc6a388c39b013 | _None._ | `Compose private network` |
+| immich_redis | docker.io/valkey/valkey:9@sha256:8e8d64b405ce18f41b8e5ee20aa4687a8ed0022d1298f2ce31cdcf3a76e09411 | _None._ | `Compose private network` |
+| immich_postgres | ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23 | _None._ | `Compose private network` |
 
 
 ## Storage and boot
@@ -86,6 +91,7 @@ Flake revision: `6b1d1c473381753afffbb2dfd3087985c4b79346-dirty`.
 | /nix/persist | sd_pool/persist | zfs | `x-initrd.mount`, `zfsutil` | yes |
 | /secrets | /dev/disk/by-uuid/5c7e91bc-90a8-4990-b791-768c109cf769 | ext4 | `defaults` | no |
 | /storage/flash | flash_pool/flash/storage | zfs | `x-initrd.mount`, `zfsutil` | yes |
+| /storage/flash/immich | flash_pool/flash/storage/immich | zfs | `defaults` | no |
 | /storage/flash/opencloud | flash_pool/flash/storage/opencloud | zfs | `defaults` | no |
 | /storage/hdd | hdd_pool/hdd | zfs | `x-initrd.mount`, `zfsutil` | yes |
 | /storage/nvme | nvme_pool/nvme | zfs | `x-initrd.mount`, `zfsutil` | yes |
@@ -143,6 +149,7 @@ that the same state is included in a backup.
 ### Source directories
 
 - `/storage/flash/grapheneos-backups`
+- `/storage/flash/immich/.zfs/snapshot/borgmatic`
 - `/storage/flash/opencloud/.zfs/snapshot/borgmatic`
 - `/var/lib/beszel/agent`
 - `/var/lib/pelican/wings/archives`
@@ -166,6 +173,7 @@ values are deliberately omitted.
 - `beszelAgentTokenFile`
 - `grapheneWebdavPassword`
 - `hetznerBorgPassword`
+- `immichEnv`
 - `newtEnv`
 - `opencloudEnv`
 - `pelicanWingsToken`
@@ -176,6 +184,7 @@ values are deliberately omitted.
 ## Generated observations
 
 - Plex data is not present in the Borgmatic source list.
+- Immich first-administrator setup is enabled; keep the service loopback-only and disable setup immediately after bootstrap.
 
 
 ## Operations
@@ -198,6 +207,20 @@ systemctl status opnix-secrets.service sshd.service
 docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
 sudo ss -lntup
 ```
+
+Inspect Immich and run its declarative checks:
+
+```sh
+sudo systemctl status immich-compose.service --no-pager
+sudo systemctl start immich-health-check.service
+sudo systemctl start immich-schema-check.service
+curl --fail http://127.0.0.1:23237/api/server/ping
+```
+
+Immich's off-host backup source is `/storage/flash/immich/.zfs/snapshot/borgmatic`. Follow the
+repository README for the guarded bootstrap and disposable restore
+rehearsal.
+
 
 Roll back the active system profile:
 

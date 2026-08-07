@@ -14,7 +14,7 @@ including machines that do not use the server profile.
 | [phantom](Host-phantom) | desktop | `x86_64-linux` | `desktop` | 3 | 1 |
 | [shulker](Host-shulker) | server | `x86_64-linux` | `server` | 14 | 13 |
 | [silverfish](Host-silverfish) | server | `x86_64-linux` | `server` | 5 | 3 |
-| [warden](Host-warden) | server | `x86_64-linux` | `server` | 10 | 8 |
+| [warden](Host-warden) | server | `x86_64-linux` | `server` | 11 | 9 |
 | [wither](Host-wither) | desktop | `x86_64-linux` | `desktop` | 6 | 3 |
 
 

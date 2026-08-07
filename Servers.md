@@ -12,7 +12,7 @@ warning, and recovery information.
 | [guardian](Host-guardian) | `x86_64-linux` | _None._ | no | no |
 | [shulker](Host-shulker) | `x86_64-linux` | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Hermes WebUI, Newt, Nextcloud AIO, Pangolin, Pelican Panel, Pelican Wings, Pocket ID | yes | yes |
 | [silverfish](Host-silverfish) | `x86_64-linux` | Beszel agent, Home Assistant, Newt | no | yes |
-| [warden](Host-warden) | `x86_64-linux` | Borgmatic, Beszel agent, Newt, OpenCloud, Pelican Wings, Plex, qBittorrent, WebDAV (SFTPGo) | yes | yes |
+| [warden](Host-warden) | `x86_64-linux` | Borgmatic, Beszel agent, Immich (server, OpenVINO ML, PostgreSQL, Valkey), Newt, OpenCloud, Pelican Wings, Plex, qBittorrent, WebDAV (SFTPGo) | yes | yes |
 
 
 Use [Fleet](Fleet) for desktops and Darwin machines, or [Operations](Operations)

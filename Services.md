@@ -18,6 +18,7 @@ and the host's network-exposure report before treating an endpoint as public.
 | Hermes Agent | automation | [shulker](Host-shulker) | _None._ |
 | Hermes WebUI | automation | [shulker](Host-shulker) | [hermes.shulker.link](https://hermes.shulker.link) |
 | Home Assistant | automation | [silverfish](Host-silverfish) | _None._ |
+| Immich (server, OpenVINO ML, PostgreSQL, Valkey) | media | [warden](Host-warden) | [photos.shulker.link](https://photos.shulker.link) |
 | Newt | edge | [enderdragon](Host-enderdragon), [shulker](Host-shulker), [silverfish](Host-silverfish), [warden](Host-warden) | [proxy.shulker.link](https://proxy.shulker.link) |
 | Nextcloud AIO | collaboration | [shulker](Host-shulker) | _None._ |
 | Ollama | ai | [wither](Host-wither) | _None._ |
@@ -44,7 +45,7 @@ and the host's network-exposure report before treating an endpoint as public.
 | [phantom](Host-phantom) | Steam |
 | [shulker](Host-shulker) | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Hermes WebUI, Newt, Nextcloud AIO, Pangolin, Pelican Panel, Pelican Wings, Pocket ID |
 | [silverfish](Host-silverfish) | Beszel agent, Home Assistant, Newt |
-| [warden](Host-warden) | Borgmatic, Beszel agent, Newt, OpenCloud, Pelican Wings, Plex, qBittorrent, WebDAV (SFTPGo) |
+| [warden](Host-warden) | Borgmatic, Beszel agent, Immich (server, OpenVINO ML, PostgreSQL, Valkey), Newt, OpenCloud, Pelican Wings, Plex, qBittorrent, WebDAV (SFTPGo) |
 | [wither](Host-wither) | Ollama, Steam, Sunshine |
 
 
@@ -63,5 +64,6 @@ and the host's network-exposure report before treating an endpoint as public.
 | [warden](Host-warden) | Newt | outbound tunnel | [proxy.shulker.link](https://proxy.shulker.link) |
 | [warden](Host-warden) | Beszel agent | metrics | [monitor.shulker.link](https://monitor.shulker.link) |
 | [warden](Host-warden) | Pelican Wings | node control | [panel.amphibian.network](https://panel.amphibian.network) |
+| [warden](Host-warden) | Immich (server, OpenVINO ML, PostgreSQL, Valkey) | OIDC authentication | [sso.shulker.link](https://sso.shulker.link) |
 | [warden](Host-warden) | OpenCloud | OIDC authentication | [sso.shulker.link](https://sso.shulker.link) |
 

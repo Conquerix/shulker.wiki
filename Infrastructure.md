@@ -7,7 +7,7 @@ each diagram stays readable. Use [Fleet](Fleet) for machine roles,
 [Services](Services) for service placement, and
 [Public services](Public-Services) for the tabular Pangolin inventory.
 
-Pangolin: Sanitized Pangolin snapshot collected at `2026-08-07T09:48:49Z`.
+Pangolin: Sanitized Pangolin snapshot collected at `2026-08-07T13:04:41Z`.
 
 ## Management dependencies
 
@@ -46,6 +46,7 @@ host_silverfish -. "Beszel agent: metrics" .-> endpoint_https___monitor_shulker_
 host_warden -. "Newt: outbound tunnel" .-> endpoint_https___proxy_shulker_link
 host_warden -. "Beszel agent: metrics" .-> endpoint_https___monitor_shulker_link
 host_warden -. "Pelican Wings: node control" .-> endpoint_https___panel_amphibian_network
+host_warden -. "Immich (server, OpenVINO ML, PostgreSQL, Valkey): OIDC authentication" .-> endpoint_https___sso_shulker_link
 host_warden -. "OpenCloud: OIDC authentication" .-> endpoint_https___sso_shulker_link
 
 
@@ -95,6 +96,10 @@ pangolin_resource_splendid_frosted_flatwoods_salamander -->|Pangolin| pangolin_s
     pangolin_resource_evergreen_cliff_chipmunk["cloud.amphibian.network<br/><small>Nextcloud</small>"]:::public
     internet --> pangolin_resource_evergreen_cliff_chipmunk
 pangolin_resource_evergreen_cliff_chipmunk -->|Pangolin| pangolin_site_wicked_greater_mole_rat
+
+    pangolin_resource_made_up_ash_grey_mouse["cloud.shulker.link<br/><small>OpenCloud</small>"]:::public
+    internet --> pangolin_resource_made_up_ash_grey_mouse
+pangolin_resource_made_up_ash_grey_mouse -->|Pangolin| pangolin_site_creepy_hog_badger
 
     pangolin_resource_incomparable_uraeotyphlus_menoni["enderdragon-wings.shulker.link<br/><small>Enderdragon wings</small>"]:::public
     internet --> pangolin_resource_incomparable_uraeotyphlus_menoni
@@ -149,7 +154,7 @@ pangolin_resource_low_giant_girdled_lizard -->|Pangolin| pangolin_site_wicked_gr
 | [phantom](Host-phantom) | desktop | x86_64-linux | 1 |
 | [shulker](Host-shulker) | server | x86_64-linux | 13 |
 | [silverfish](Host-silverfish) | server | x86_64-linux | 3 |
-| [warden](Host-warden) | server | x86_64-linux | 8 |
+| [warden](Host-warden) | server | x86_64-linux | 9 |
 | [wither](Host-wither) | desktop | x86_64-linux | 3 |
 | [herobrine](Host-herobrine) | darwin | aarch64-darwin | 0 |
 
