@@ -7,7 +7,7 @@ each diagram stays readable. Use [Fleet](Fleet) for machine roles,
 [Services](Services) for service placement, and
 [Public services](Public-Services) for the tabular Pangolin inventory.
 
-Pangolin: Sanitized Pangolin snapshot collected at `2026-08-06T23:18:00Z`.
+Pangolin: Sanitized Pangolin snapshot collected at `2026-08-07T00:46:14Z`.
 
 ## Management dependencies
 
@@ -31,6 +31,7 @@ host_herobrine["herobrine<br/><small>darwin</small>"]:::host
 endpoint_https___proxy_shulker_link["proxy.shulker.link"]:::external
 endpoint_https___monitor_shulker_link["monitor.shulker.link"]:::external
 endpoint_https___panel_amphibian_network["panel.amphibian.network"]:::external
+endpoint_https___sso_shulker_link["sso.shulker.link"]:::external
 host_enderdragon -. "Newt: outbound tunnel" .-> endpoint_https___proxy_shulker_link
 host_enderdragon -. "Beszel agent: metrics" .-> endpoint_https___monitor_shulker_link
 host_enderdragon -. "Pelican Wings: node control" .-> endpoint_https___panel_amphibian_network
@@ -45,6 +46,7 @@ host_silverfish -. "Beszel agent: metrics" .-> endpoint_https___monitor_shulker_
 host_warden -. "Newt: outbound tunnel" .-> endpoint_https___proxy_shulker_link
 host_warden -. "Beszel agent: metrics" .-> endpoint_https___monitor_shulker_link
 host_warden -. "Pelican Wings: node control" .-> endpoint_https___panel_amphibian_network
+host_warden -. "OpenCloud: OIDC authentication" .-> endpoint_https___sso_shulker_link
 
 
 ```
@@ -147,7 +149,7 @@ pangolin_resource_low_giant_girdled_lizard -->|Pangolin| pangolin_site_wicked_gr
 | [phantom](Host-phantom) | desktop | x86_64-linux | 1 |
 | [shulker](Host-shulker) | server | x86_64-linux | 13 |
 | [silverfish](Host-silverfish) | server | x86_64-linux | 3 |
-| [warden](Host-warden) | server | x86_64-linux | 7 |
+| [warden](Host-warden) | server | x86_64-linux | 8 |
 | [wither](Host-wither) | desktop | x86_64-linux | 3 |
 | [herobrine](Host-herobrine) | darwin | aarch64-darwin | 0 |
 

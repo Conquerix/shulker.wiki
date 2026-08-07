@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `cdebfea2effda62cb6bfe3e4fbb4bc169048f9d4-dirty`.
+Flake revision: `7a8a75691c3a58e816bf5f6457ab7c8f2fe24765-dirty`.
 
 ## System
 
@@ -18,7 +18,7 @@ Flake revision: `cdebfea2effda62cb6bfe3e4fbb4bc169048f9d4-dirty`.
 | NixOS state version | 22.05 |
 | Time zone | Europe/Paris |
 | Enabled profiles | `server` |
-| Enabled modules | `backup`, `beszel.agent`, `containers`, `impermanence`, `newt`, `pelican.wings`, `plex`, `torrent`, `webdav` |
+| Enabled modules | `backup`, `beszel.agent`, `containers`, `impermanence`, `newt`, `opencloud`, `pelican.wings`, `plex`, `torrent`, `webdav` |
 | Normal users | `conquerix` |
 | Mutable users | no |
 
@@ -30,6 +30,7 @@ Flake revision: `cdebfea2effda62cb6bfe3e4fbb4bc169048f9d4-dirty`.
 | Borgmatic | Hetzner Storage Box u515568-sub4 | /var/lib/borgmatic | Scheduled encrypted backups |
 | Beszel agent | https://monitor.shulker.link | /var/lib/beszel/agent | Filesystems: /nix__Nix Store,/nix/persist__Persistent Partition |
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
+| OpenCloud | https://cloud.shulker.link via 127.0.0.1:23236 | /storage/flash/opencloud (flash_pool/flash/storage/opencloud) | Non-collaborative PosixFS; personal quota 200 GiB; planned Family space 750 GiB; snapshot backup enabled |
 | Pelican Wings | https://panel.amphibian.network; API 23231; firewall enabled | /var/lib/pelican/wings | Node identity and token values omitted |
 | Plex | NixOS Plex ports; firewall disabled | /var/lib/plex | Hardware transcoding enabled |
 | qBittorrent | 127.0.0.1:23232; firewall disabled | /var/lib/torrent; downloads /storage/hdd/torrents | VPN LAN 10.0.0.0/24; port forwarding enabled |
@@ -56,6 +57,7 @@ Flake revision: `cdebfea2effda62cb6bfe3e4fbb4bc169048f9d4-dirty`.
 
 | Container | Image | Published ports | Network mode |
 | --- | --- | --- | --- |
+| opencloud | docker.io/opencloudeu/opencloud:7.2.3@sha256:707727b771e3267fc5558e228911007c35a206e5241bde3ffde3c76f6aef1f4c | `127.0.0.1:23236:9200/tcp` | _None._ |
 | torrent-qbittorrent | ghcr.io/hotio/qbittorrent:latest@sha256:26689d60b283a8d026965e7d9a0c941f4c168fbe1af028b31e9db42ce6aa357b | `127.0.0.1:23232:23232/tcp` | _None._ |
 
 
@@ -84,6 +86,7 @@ Flake revision: `cdebfea2effda62cb6bfe3e4fbb4bc169048f9d4-dirty`.
 | /nix/persist | sd_pool/persist | zfs | `x-initrd.mount`, `zfsutil` | yes |
 | /secrets | /dev/disk/by-uuid/5c7e91bc-90a8-4990-b791-768c109cf769 | ext4 | `defaults` | no |
 | /storage/flash | flash_pool/flash/storage | zfs | `x-initrd.mount`, `zfsutil` | yes |
+| /storage/flash/opencloud | flash_pool/flash/storage/opencloud | zfs | `zfsutil` | no |
 | /storage/hdd | hdd_pool/hdd | zfs | `x-initrd.mount`, `zfsutil` | yes |
 | /storage/nvme | nvme_pool/nvme | zfs | `x-initrd.mount`, `zfsutil` | yes |
 | /storage/sata | sata_pool/sata | zfs | `x-initrd.mount`, `zfsutil` | yes |
@@ -140,6 +143,7 @@ that the same state is included in a backup.
 ### Source directories
 
 - `/storage/flash/grapheneos-backups`
+- `/storage/flash/opencloud/.zfs/snapshot/borgmatic`
 - `/var/lib/beszel/agent`
 - `/var/lib/pelican/wings/archives`
 - `/var/lib/pelican/wings/backups`
@@ -163,6 +167,7 @@ values are deliberately omitted.
 - `grapheneWebdavPassword`
 - `hetznerBorgPassword`
 - `newtEnv`
+- `opencloudEnv`
 - `pelicanWingsToken`
 - `sshed25519HostKey`
 - `torrentWireguard`
