@@ -6,7 +6,7 @@ This page is generated from the sanitized Pangolin Integration API snapshot.
 It intentionally documents public routing without publishing internal target
 addresses, ports, private resources, policies, identities, or credentials.
 
-Snapshot: `2026-08-07T15:43:15Z`.
+Snapshot: `2026-08-07T22:18:26Z`.
 
 ## Sites
 
@@ -31,6 +31,7 @@ Snapshot: `2026-08-07T15:43:15Z`.
 | [home.shulker.link](http://home.shulker.link) | Home Assistant | http | yes | Silverfish |
 | [monitor.shulker.link](http://monitor.shulker.link) | Beszel | http | yes | Shulker |
 | [panel.amphibian.network](http://panel.amphibian.network) | Pelican Panel | http | yes | Shulker |
+| [photos.shulker.link](http://photos.shulker.link) | Immich | http | yes | Warden |
 | [plex.shulker.link](http://plex.shulker.link) | Plex | http | yes | Warden |
 | [sso.shulker.link](http://sso.shulker.link) | Pocket ID Shulker | http | yes | Shulker |
 | [warden-wings.shulker.link](http://warden-wings.shulker.link) | Warden wings | http | yes | Warden |

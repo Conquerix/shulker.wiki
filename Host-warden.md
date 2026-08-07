@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `51c1ddce7b03b7bd31720d9ff96ebe17d6325974-dirty`.
+Flake revision: `9d6bd3b2fc9485a1f32bb089d24e6e1ee7d5217e-dirty`.
 
 ## System
 
@@ -29,7 +29,7 @@ Flake revision: `51c1ddce7b03b7bd31720d9ff96ebe17d6325974-dirty`.
 | --- | --- | --- | --- |
 | Borgmatic | Hetzner Storage Box u515568-sub4 | /var/lib/borgmatic | Scheduled encrypted backups |
 | Beszel agent | https://monitor.shulker.link | /var/lib/beszel/agent | Filesystems: /nix__Nix Store,/nix/persist__Persistent Partition |
-| Immich | https://photos.shulker.link via 127.0.0.1:23237 | /storage/flash/immich (flash_pool/flash/storage/immich) | Quota 1536 GiB; upload-managed library; Immich server, OpenVINO ML, PostgreSQL, and Valkey; Quick Sync; first-admin setup enabled; snapshot backup enabled |
+| Immich | https://photos.shulker.link via 127.0.0.1:23237 | /storage/flash/immich (flash_pool/flash/storage/immich) | Quota 1536 GiB; upload-managed library; Immich server, OpenVINO ML, PostgreSQL, and Valkey; Quick Sync; first-admin setup disabled; snapshot backup enabled |
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
 | OpenCloud | https://cloud.shulker.link via 127.0.0.1:23236 | /storage/flash/opencloud (flash_pool/flash/storage/opencloud) | Non-collaborative PosixFS; personal quota 200 GiB; planned Family space 750 GiB; snapshot backup enabled |
 | Pelican Wings | https://panel.amphibian.network; API 23231; firewall enabled | /var/lib/pelican/wings | Node identity and token values omitted |
@@ -184,7 +184,6 @@ values are deliberately omitted.
 ## Generated observations
 
 - Plex data is not present in the Borgmatic source list.
-- Immich first-administrator setup is enabled; keep the service loopback-only and disable setup immediately after bootstrap.
 
 
 ## Operations
