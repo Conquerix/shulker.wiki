@@ -16,7 +16,7 @@ service catalog, then use the detailed host reports for machine-level work.
 | Darwin hosts | 1 |
 | Configured service instances | 34 |
 | Pangolin sites online | 3 / 4 |
-| Published Pangolin resources | 15 |
+| Published Pangolin resources | 16 |
 
 ## Browse the documentation
 
@@ -38,4 +38,4 @@ collector. Generated pages should be changed through
 [Conquerix/shulker](https://github.com/Conquerix/shulker), not edited in the
 Wiki.
 
-Flake revision: `6ad37f6bc8e4be5105bf7db91706a97be5f155dc-dirty`. Pangolin snapshot: `2026-08-07T23:02:08Z`.
+Flake revision: `6ad37f6bc8e4be5105bf7db91706a97be5f155dc-dirty`. Pangolin snapshot: `2026-08-10T06:56:38Z`.

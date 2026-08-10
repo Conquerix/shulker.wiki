@@ -6,7 +6,7 @@ This page is generated from the sanitized Pangolin Integration API snapshot.
 It intentionally documents public routing without publishing internal target
 addresses, ports, private resources, policies, identities, or credentials.
 
-Snapshot: `2026-08-07T23:02:08Z`.
+Snapshot: `2026-08-10T06:56:38Z`.
 
 ## Sites
 
@@ -26,6 +26,7 @@ Snapshot: `2026-08-07T23:02:08Z`.
 | [amphibian.network](http://amphibian.network) | Main Website | http | yes | Shulker |
 | [cloud.amphibian.network](http://cloud.amphibian.network) | Nextcloud | http | yes | Shulker |
 | [cloud.shulker.link](http://cloud.shulker.link) | OpenCloud | http | yes | Warden |
+| [documents.shulker.link](http://documents.shulker.link) | Paperless | http | yes | Warden |
 | [enderdragon-wings.shulker.link](http://enderdragon-wings.shulker.link) | Enderdragon wings | http | yes | Enderdragon |
 | [git.amphibian.network](http://git.amphibian.network) | Forgejo | http | yes | Shulker |
 | [home.shulker.link](http://home.shulker.link) | Home Assistant | http | yes | Silverfish |

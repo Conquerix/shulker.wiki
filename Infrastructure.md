@@ -7,7 +7,7 @@ each diagram stays readable. Use [Fleet](Fleet) for machine roles,
 [Services](Services) for service placement, and
 [Public services](Public-Services) for the tabular Pangolin inventory.
 
-Pangolin: Sanitized Pangolin snapshot collected at `2026-08-07T23:02:08Z`.
+Pangolin: Sanitized Pangolin snapshot collected at `2026-08-10T06:56:38Z`.
 
 ## Management dependencies
 
@@ -100,6 +100,10 @@ pangolin_resource_evergreen_cliff_chipmunk -->|Pangolin| pangolin_site_wicked_gr
     pangolin_resource_made_up_ash_grey_mouse["cloud.shulker.link<br/><small>OpenCloud</small>"]:::public
     internet --> pangolin_resource_made_up_ash_grey_mouse
 pangolin_resource_made_up_ash_grey_mouse -->|Pangolin| pangolin_site_creepy_hog_badger
+
+    pangolin_resource_fitting_amphisbaena_microcephala["documents.shulker.link<br/><small>Paperless</small>"]:::public
+    internet --> pangolin_resource_fitting_amphisbaena_microcephala
+pangolin_resource_fitting_amphisbaena_microcephala -->|Pangolin| pangolin_site_creepy_hog_badger
 
     pangolin_resource_incomparable_uraeotyphlus_menoni["enderdragon-wings.shulker.link<br/><small>Enderdragon wings</small>"]:::public
     internet --> pangolin_resource_incomparable_uraeotyphlus_menoni
