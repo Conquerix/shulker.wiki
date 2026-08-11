@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `d36e2deb5d1e13ac203a230d38713a131e1230f8-dirty`.
+Flake revision: `d334dc13887b203df029717c9f41e64c6ac8b73a-dirty`.
 
 ## System
 
@@ -31,7 +31,7 @@ Flake revision: `d36e2deb5d1e13ac203a230d38713a131e1230f8-dirty`.
 | Beszel agent | https://monitor.shulker.link | /var/lib/beszel/agent | Filesystems: /nix__Nix Store,/nix/persist__Persistent Partition |
 | Immich | https://photos.shulker.link via 127.0.0.1:23237 | /storage/flash/immich (flash_pool/flash/storage/immich) | Quota 1536 GiB; upload-managed library; Immich server, OpenVINO ML, PostgreSQL, and Valkey; Quick Sync; first-admin setup disabled; snapshot backup enabled |
 | Paperless-ngx | https://documents.shulker.link via 127.0.0.1:23238 | /storage/flash/paperless (flash_pool/flash/storage/paperless) | Version 3.0.5; quota 500 GiB; OCR fra+eng+deu; French search stemming; Office conversion with Tika and Gotenberg; Pocket ID for normal login; exactly one password-capable native break-glass administrator; Pangolin-authenticated /admin; administrator-only public /share bearer links; 90-day trash; snapshot backup enabled; scanner listener disabled |
-| Seafile Pro 13.0.25 | https://files.shulker.link via 127.0.0.1:23239; OnlyOffice https://office.shulker.link via 127.0.0.1:23240; Notification https://files.shulker.link/notification via 127.0.0.1:23241 | /storage/flash/seafile (flash_pool/flash/storage/seafile) | 1.5 TiB quota; Pocket ID OIDC; 3 named users maximum (two OAuth plus one native break-glass administrator); password-protected public download/upload links with 7-day default and 30-day maximum expiry; Immich exclusively owns photo/video originals; writer-quiesced Borgmatic snapshot coverage enabled |
+| Seafile Pro 13.0.25 | https://files.shulker.link via 127.0.0.1:23239; OnlyOffice https://office.shulker.link via 127.0.0.1:23240; Notification https://files.shulker.link/notification via 127.0.0.1:23241 | /storage/flash/seafile (flash_pool/flash/storage/seafile) | 1.5 TiB quota; Pocket ID OIDC; 3 named users maximum; Initial owner-only OAuth enrollment has one native plus one OAuth user initially; the reviewed transition has one native plus two OAuth users after second-user enrollment and no fourth user, with no OIDC secret rotation or 1Password edit during second-user enrollment; password-protected public download/upload links with 7-day default and 30-day maximum expiry; Immich exclusively owns photo/video originals; writer-quiesced Borgmatic snapshot coverage enabled |
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
 | OpenCloud | https://cloud.shulker.link via 127.0.0.1:23236 | /storage/flash/opencloud (flash_pool/flash/storage/opencloud) | Non-collaborative PosixFS; personal quota 200 GiB; planned Family space 750 GiB; snapshot backup enabled |
 | Pelican Wings | https://panel.amphibian.network; API 23231; firewall enabled | /var/lib/pelican/wings | Node identity and token values omitted |
@@ -206,7 +206,8 @@ values are deliberately omitted.
 
 - Plex data is not present in the Borgmatic source list.
 - Seafile identity/bootstrap status is live state; run seafile-bootstrap-status and seafile-license-status before admitting users.
-- Seafile Pro is limited to three named users; the intended two OAuth users plus native break-glass administrator consume the allowance.
+- Initial owner-only OAuth enrollment consumes two of Seafile Pro's three named-user slots: one native plus one OAuth user initially.
+- Reviewed enrollment of the second approved family member consumes the final slot: one native plus two OAuth users after second-user enrollment, with no fourth user and no OIDC secret rotation or 1Password edit during second-user enrollment.
 - Evaluation cannot prove live Pangolin prefix rewriting, forwarding-header replacement, WebSocket upgrades, or public OnlyOffice callbacks; keep public health disabled until those routes pass acceptance.
 
 
@@ -293,6 +294,13 @@ sudo seafile-restore-prepare --target /srv/seafile-restore/data --runtime-dir /s
 sudo seafile-restore-verify --runtime-dir /srv/seafile-restore/runtime
 sudo seafile-restore-teardown --runtime-dir /srv/seafile-restore/runtime
 ```
+
+Initial owner-only OAuth enrollment keeps `seafile_users` restricted
+to the owner, with one native plus one OAuth user initially. A later
+reviewed enrollment adds the second approved family member, producing
+one native plus two OAuth users after second-user enrollment and no
+fourth user. That exact group-membership transition requires no OIDC
+secret rotation or 1Password edit during second-user enrollment.
 
 Seafile's reserved snapshot path is `/storage/flash/seafile/.zfs/snapshot/borgmatic`. Its exact
 off-host Borg sources are `/storage/flash/seafile/.zfs/snapshot/borgmatic/shared`
