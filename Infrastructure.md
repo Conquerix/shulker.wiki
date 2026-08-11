@@ -7,7 +7,49 @@ each diagram stays readable. Use [Fleet](Fleet) for machine roles,
 [Services](Services) for service placement, and
 [Public services](Public-Services) for the tabular Pangolin inventory.
 
-Pangolin: Sanitized Pangolin snapshot collected at `2026-08-10T06:56:38Z`.
+Pangolin: Sanitized Pangolin snapshot collected at `2026-08-11T11:46:04Z`.
+
+## Local component dependencies
+
+Local arrows are evaluated dependencies between components on the same
+managed host. They do not imply public exposure.
+
+```mermaid
+flowchart LR
+  classDef component fill:#e3f2fd,color:#0d47a1,stroke:#64b5f6
+
+
+
+
+
+
+
+subgraph local_host_warden["warden local components"]
+  local_service_warden_seafile["Seafile Pro"]:::component
+          local_service_warden_seafile_mariadb["Seafile MariaDB"]:::component
+          local_service_warden_seafile_redis["Seafile Redis"]:::component
+          local_service_warden_seafile_seasearch["SeaSearch"]:::component
+          local_service_warden_seafile_notification["Seafile Notification"]:::component
+          local_service_warden_seafile_metadata["Seafile Metadata"]:::component
+          local_service_warden_seafile_onlyoffice["OnlyOffice"]:::component
+          local_service_warden_backup["Borgmatic"]:::component
+end
+local_service_warden_seafile -->|application metadata| local_service_warden_seafile_mariadb
+        local_service_warden_seafile -->|cache and coordination| local_service_warden_seafile_redis
+        local_service_warden_seafile -->|full-text search| local_service_warden_seafile_seasearch
+        local_service_warden_seafile -->|real-time notifications| local_service_warden_seafile_notification
+        local_service_warden_seafile -->|extended metadata| local_service_warden_seafile_metadata
+        local_service_warden_seafile -->|browser Office editing| local_service_warden_seafile_onlyoffice
+        local_service_warden_seafile -->|writer-quiesced backup| local_service_warden_backup
+        local_service_warden_seafile_notification -->|notification database| local_service_warden_seafile_mariadb
+        local_service_warden_seafile_notification -->|application events| local_service_warden_seafile
+        local_service_warden_seafile_metadata -->|file metadata| local_service_warden_seafile_mariadb
+        local_service_warden_seafile_metadata -->|cache and event queue| local_service_warden_seafile_redis
+        local_service_warden_seafile_metadata -->|shared object and configuration state| local_service_warden_seafile
+
+
+
+```
 
 ## Management dependencies
 
@@ -48,6 +90,8 @@ host_warden -. "Beszel agent: metrics" .-> endpoint_https___monitor_shulker_link
 host_warden -. "Pelican Wings: node control" .-> endpoint_https___panel_amphibian_network
 host_warden -. "Immich (server, OpenVINO ML, PostgreSQL, Valkey): OIDC authentication" .-> endpoint_https___sso_shulker_link
 host_warden -. "OpenCloud: OIDC authentication" .-> endpoint_https___sso_shulker_link
+host_warden -. "Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg): OIDC authentication" .-> endpoint_https___sso_shulker_link
+host_warden -. "Seafile Pro: OIDC authentication" .-> endpoint_https___sso_shulker_link
 
 
 ```
@@ -162,7 +206,7 @@ pangolin_resource_low_giant_girdled_lizard -->|Pangolin| pangolin_site_wicked_gr
 | [phantom](Host-phantom) | desktop | x86_64-linux | 1 |
 | [shulker](Host-shulker) | server | x86_64-linux | 13 |
 | [silverfish](Host-silverfish) | server | x86_64-linux | 3 |
-| [warden](Host-warden) | server | x86_64-linux | 9 |
+| [warden](Host-warden) | server | x86_64-linux | 17 |
 | [wither](Host-wither) | desktop | x86_64-linux | 3 |
 | [herobrine](Host-herobrine) | darwin | aarch64-darwin | 0 |
 

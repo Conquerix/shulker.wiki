@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `6ad37f6bc8e4be5105bf7db91706a97be5f155dc-dirty`.
+Flake revision: `d36e2deb5d1e13ac203a230d38713a131e1230f8-dirty`.
 
 ## System
 
@@ -18,7 +18,7 @@ Flake revision: `6ad37f6bc8e4be5105bf7db91706a97be5f155dc-dirty`.
 | NixOS state version | 22.05 |
 | Time zone | Europe/Paris |
 | Enabled profiles | `server` |
-| Enabled modules | `backup`, `beszel.agent`, `containers`, `immich`, `impermanence`, `newt`, `opencloud`, `pelican.wings`, `plex`, `torrent`, `webdav` |
+| Enabled modules | `backup`, `beszel.agent`, `containers`, `immich`, `impermanence`, `newt`, `opencloud`, `paperless`, `pelican.wings`, `plex`, `seafile`, `torrent`, `webdav` |
 | Normal users | `conquerix` |
 | Mutable users | no |
 
@@ -30,6 +30,8 @@ Flake revision: `6ad37f6bc8e4be5105bf7db91706a97be5f155dc-dirty`.
 | Borgmatic | Hetzner Storage Box u515568-sub4 | /var/lib/borgmatic | Scheduled encrypted backups |
 | Beszel agent | https://monitor.shulker.link | /var/lib/beszel/agent | Filesystems: /nix__Nix Store,/nix/persist__Persistent Partition |
 | Immich | https://photos.shulker.link via 127.0.0.1:23237 | /storage/flash/immich (flash_pool/flash/storage/immich) | Quota 1536 GiB; upload-managed library; Immich server, OpenVINO ML, PostgreSQL, and Valkey; Quick Sync; first-admin setup disabled; snapshot backup enabled |
+| Paperless-ngx | https://documents.shulker.link via 127.0.0.1:23238 | /storage/flash/paperless (flash_pool/flash/storage/paperless) | Version 3.0.5; quota 500 GiB; OCR fra+eng+deu; French search stemming; Office conversion with Tika and Gotenberg; Pocket ID for normal login; exactly one password-capable native break-glass administrator; Pangolin-authenticated /admin; administrator-only public /share bearer links; 90-day trash; snapshot backup enabled; scanner listener disabled |
+| Seafile Pro 13.0.25 | https://files.shulker.link via 127.0.0.1:23239; OnlyOffice https://office.shulker.link via 127.0.0.1:23240; Notification https://files.shulker.link/notification via 127.0.0.1:23241 | /storage/flash/seafile (flash_pool/flash/storage/seafile) | 1.5 TiB quota; Pocket ID OIDC; 3 named users maximum (two OAuth plus one native break-glass administrator); password-protected public download/upload links with 7-day default and 30-day maximum expiry; Immich exclusively owns photo/video originals; writer-quiesced Borgmatic snapshot coverage enabled |
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
 | OpenCloud | https://cloud.shulker.link via 127.0.0.1:23236 | /storage/flash/opencloud (flash_pool/flash/storage/opencloud) | Non-collaborative PosixFS; personal quota 200 GiB; planned Family space 750 GiB; snapshot backup enabled |
 | Pelican Wings | https://panel.amphibian.network; API 23231; firewall enabled | /var/lib/pelican/wings | Node identity and token values omitted |
@@ -64,6 +66,18 @@ Flake revision: `6ad37f6bc8e4be5105bf7db91706a97be5f155dc-dirty`.
 | immich_machine_learning | ghcr.io/immich-app/immich-machine-learning:v3.1.0-openvino@sha256:4b6ef958e7749fc548377bb23ee219c09c74da8decee080d76dc6a388c39b013 | _None._ | `Compose private network` |
 | immich_redis | docker.io/valkey/valkey:9@sha256:8e8d64b405ce18f41b8e5ee20aa4687a8ed0022d1298f2ce31cdcf3a76e09411 | _None._ | `Compose private network` |
 | immich_postgres | ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23 | _None._ | `Compose private network` |
+| paperless_webserver | ghcr.io/paperless-ngx/paperless-ngx:3.0.5@sha256:65a4cabf0169ea7fbd90ab7bb28ba3f8b5909613635acda1a03ad606f34b456b | `127.0.0.1:23238:8000/tcp` | `Compose private network` |
+| paperless_postgres | docker.io/library/postgres:18@sha256:a02db8cac496f15b094798a38254f14d6e00741f709360e5e00bb6668ea31636 | _None._ | `Compose private network` |
+| paperless_broker | docker.io/valkey/valkey:9-alpine@sha256:ee91f7a174ac4d6a6b0685b3a60e321f0a9dbbb691f9b0e285be2ba1d1be8328 | _None._ | `Compose private network` |
+| paperless_gotenberg | docker.io/gotenberg/gotenberg:8.34@sha256:67097317623a503ba2a6a7e9ae8db6929a1f7e1bbd88077bacf2d325fbdab923 | _None._ | `Compose private network` |
+| paperless_tika | docker.io/apache/tika:3.2.3.0-full@sha256:21d8052de04e491ccf66e8680ade4da6f3d453a56d59f740b4167e54167219b7 | _None._ | `Compose private network` |
+| seafile-mariadb | docker.io/library/mariadb:10.11.18@sha256:992d5668eb9a5f153253c2f13d4e72717b7c24a27f271f47647af3b7e5a3c109 | _None._ | `Compose private network` |
+| seafile-metadata | docker.io/seafileltd/seafile-md-server:13.0.22@sha256:8ccee7ea9139c288a24bf1d7e29c5a1579256ee5f887eb93967e790f571eb973 | _None._ | `Compose private network` |
+| seafile-notification | docker.io/seafileltd/notification-server:13.0.21@sha256:be7b6c6887b921a86ec4990c0c8b0b57f7f5ba3046dcf0adb007bbc80abaec86 | `127.0.0.1:23241:8083/tcp` | `Compose private network` |
+| seafile-onlyoffice | docker.io/onlyoffice/documentserver:9.4.0.1@sha256:e231bc62da8c1f0c1f78188f8c7e17e67716f38955d0ad1d703cf911ad6db84b | `127.0.0.1:23240:80/tcp` | `Compose private network` |
+| seafile-redis | docker.io/library/redis:7.4.10-alpine@sha256:9702d01c1f10c3ea9f48211b4362e44f154ff02d063e6f7268eba804059f53bf | _None._ | `Compose private network` |
+| seafile | docker.io/seafileltd/seafile-pro-mc:13.0.25@sha256:82fa05a844303912066a7ded86864dbf6fb45273f08f6448a0842863beefabb4 | `127.0.0.1:23239:80/tcp` | `Compose private network` |
+| seafile-seasearch | docker.io/seafileltd/seasearch:1.0.4@sha256:192284f4f2fe7ca879fdfb8301dd0ebc6a5da6efaa4a99c53febfad8a75b7edc | _None._ | `Compose private network` |
 
 
 ## Storage and boot
@@ -93,6 +107,8 @@ Flake revision: `6ad37f6bc8e4be5105bf7db91706a97be5f155dc-dirty`.
 | /storage/flash | flash_pool/flash/storage | zfs | `x-initrd.mount`, `zfsutil` | yes |
 | /storage/flash/immich | flash_pool/flash/storage/immich | zfs | `defaults` | no |
 | /storage/flash/opencloud | flash_pool/flash/storage/opencloud | zfs | `defaults` | no |
+| /storage/flash/paperless | flash_pool/flash/storage/paperless | zfs | `nofail` | no |
+| /storage/flash/seafile | flash_pool/flash/storage/seafile | zfs | `nofail` | no |
 | /storage/hdd | hdd_pool/hdd | zfs | `x-initrd.mount`, `zfsutil` | yes |
 | /storage/nvme | nvme_pool/nvme | zfs | `x-initrd.mount`, `zfsutil` | yes |
 | /storage/sata | sata_pool/sata | zfs | `x-initrd.mount`, `zfsutil` | yes |
@@ -151,6 +167,9 @@ that the same state is included in a backup.
 - `/storage/flash/grapheneos-backups`
 - `/storage/flash/immich/.zfs/snapshot/borgmatic`
 - `/storage/flash/opencloud/.zfs/snapshot/borgmatic`
+- `/storage/flash/paperless/.zfs/snapshot/borgmatic`
+- `/storage/flash/seafile/.zfs/snapshot/borgmatic/backups`
+- `/storage/flash/seafile/.zfs/snapshot/borgmatic/shared`
 - `/var/lib/beszel/agent`
 - `/var/lib/pelican/wings/archives`
 - `/var/lib/pelican/wings/backups`
@@ -176,7 +195,9 @@ values are deliberately omitted.
 - `immichEnv`
 - `newtEnv`
 - `opencloudEnv`
+- `paperlessEnv`
 - `pelicanWingsToken`
+- `seafileEnv`
 - `sshed25519HostKey`
 - `torrentWireguard`
 
@@ -184,6 +205,9 @@ values are deliberately omitted.
 ## Generated observations
 
 - Plex data is not present in the Borgmatic source list.
+- Seafile identity/bootstrap status is live state; run seafile-bootstrap-status and seafile-license-status before admitting users.
+- Seafile Pro is limited to three named users; the intended two OAuth users plus native break-glass administrator consume the allowance.
+- Evaluation cannot prove live Pangolin prefix rewriting, forwarding-header replacement, WebSocket upgrades, or public OnlyOffice callbacks; keep public health disabled until those routes pass acceptance.
 
 
 ## Operations
@@ -219,6 +243,64 @@ curl --fail http://127.0.0.1:23237/api/server/ping
 Immich's off-host backup source is `/storage/flash/immich/.zfs/snapshot/borgmatic`. Follow the
 repository README for the guarded bootstrap and disposable restore
 rehearsal.
+
+
+Inspect Paperless and run its declarative checks:
+
+```sh
+sudo systemctl status paperless-compose.service --no-pager
+sudo systemctl start paperless-health-check.service
+sudo systemctl start paperless-schema-check.service
+sudo paperless-list-users
+sudo paperless-logical-backup
+sudo paperless-pre-upgrade-export
+curl --fail http://127.0.0.1:23238/
+```
+
+Paperless's off-host backup source is `/storage/flash/paperless/.zfs/snapshot/borgmatic`.
+Portable exports are written under `/storage/flash/paperless/export/current`
+and require Paperless 3.0.5 for import. Normal login
+uses Pocket ID; exactly one password-capable native break-glass
+administrator is retained; Pangolin-authenticated /admin protects
+recovery; and administrator-only public /share bearer links are enabled.
+The scanner listener remains intentionally disabled. Follow the repository
+README for bootstrap, Fastmail routing, path-rule ordering, and isolated
+restore rehearsal.
+
+
+Inspect Seafile Pro and run its bounded operator checks:
+
+```sh
+sudo systemctl status seafile-compose.service --no-pager
+sudo journalctl -u seafile-compose.service --since today
+sudo seafile-health-check
+sudo seafile-extended-health
+sudo seafile-bootstrap-status
+sudo seafile-license-status
+sudo seafile-fsck-shallow
+sudo seafile-fsck-full
+sudo seafile-gc-dry-run
+sudo seafile-search-status
+sudo seafile-search-update
+sudo seafile-search-rebuild
+sudo seafile-metadata-probe
+sudo seafile-onlyoffice-smoke-test
+sudo seafile-backup-status
+sudo seafile-pre-upgrade-check
+sudo borgmatic create --verbosity 1
+sudo borgmatic check --force
+sudo seafile-restore-prepare --target /srv/seafile-restore/data --runtime-dir /srv/seafile-restore/runtime
+sudo seafile-restore-verify --runtime-dir /srv/seafile-restore/runtime
+sudo seafile-restore-teardown --runtime-dir /srv/seafile-restore/runtime
+```
+
+Seafile's reserved snapshot path is `/storage/flash/seafile/.zfs/snapshot/borgmatic`. Its exact
+off-host Borg sources are `/storage/flash/seafile/.zfs/snapshot/borgmatic/shared`
+and `/storage/flash/seafile/.zfs/snapshot/borgmatic/backups`. Restore helpers do not
+restore data automatically and preserve the restored target after
+teardown. Follow the repository README for dataset setup, routing,
+bootstrap, backup ordering, archive extraction, restore rehearsal,
+acceptance, and the OpenCloud rollback gate.
 
 
 Roll back the active system profile:

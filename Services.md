@@ -24,11 +24,19 @@ and the host's network-exposure report before treating an endpoint as public.
 | Ollama | ai | [wither](Host-wither) | _None._ |
 | OpenCloud | storage | [warden](Host-warden) | [cloud.shulker.link](https://cloud.shulker.link) |
 | Pangolin | edge | [shulker](Host-shulker) | _None._ |
+| Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg) | storage | [warden](Host-warden) | [documents.shulker.link](https://documents.shulker.link) |
 | Pelican Panel | gaming | [shulker](Host-shulker) | [panel.amphibian.network](https://panel.amphibian.network) |
 | Pelican Wings | gaming | [enderdragon](Host-enderdragon), [shulker](Host-shulker), [warden](Host-warden) | [panel.amphibian.network](https://panel.amphibian.network) |
 | Plex | media | [warden](Host-warden) | _None._ |
 | Pocket ID | identity | [shulker](Host-shulker) | [sso.shulker.link](https://sso.shulker.link) |
 | qBittorrent | media | [warden](Host-warden) | _None._ |
+| Seafile Pro | storage | [warden](Host-warden) | [files.shulker.link](https://files.shulker.link) |
+| Seafile MariaDB | storage | [warden](Host-warden) | _None._ |
+| Seafile Metadata | storage | [warden](Host-warden) | _None._ |
+| Seafile Notification | storage | [warden](Host-warden) | _None._ |
+| OnlyOffice | storage | [warden](Host-warden) | [office.shulker.link](https://office.shulker.link) |
+| Seafile Redis | storage | [warden](Host-warden) | _None._ |
+| SeaSearch | storage | [warden](Host-warden) | _None._ |
 | Steam | gaming | [endermite](Host-endermite), [phantom](Host-phantom), [wither](Host-wither) | _None._ |
 | Sunshine | gaming | [wither](Host-wither) | _None._ |
 | WebDAV (SFTPGo) | backup | [warden](Host-warden) | [127.0.0.1:23235](http://127.0.0.1:23235) |
@@ -45,8 +53,25 @@ and the host's network-exposure report before treating an endpoint as public.
 | [phantom](Host-phantom) | Steam |
 | [shulker](Host-shulker) | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Hermes WebUI, Newt, Nextcloud AIO, Pangolin, Pelican Panel, Pelican Wings, Pocket ID |
 | [silverfish](Host-silverfish) | Beszel agent, Home Assistant, Newt |
-| [warden](Host-warden) | Borgmatic, Beszel agent, Immich (server, OpenVINO ML, PostgreSQL, Valkey), Newt, OpenCloud, Pelican Wings, Plex, qBittorrent, WebDAV (SFTPGo) |
+| [warden](Host-warden) | Borgmatic, Beszel agent, Immich (server, OpenVINO ML, PostgreSQL, Valkey), Newt, OpenCloud, Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg), Pelican Wings, Plex, qBittorrent, WebDAV (SFTPGo), Seafile Pro, Seafile MariaDB, Seafile Redis, SeaSearch, Seafile Notification, Seafile Metadata, OnlyOffice |
 | [wither](Host-wither) | Ollama, Steam, Sunshine |
+
+
+## Local component dependencies
+
+Components below have evaluated dependencies on services running on the
+same host. Private component endpoints are intentionally omitted.
+
+| Host | Component | Depends on |
+| --- | --- | --- |
+| [warden](Host-warden) | Seafile Pro | Seafile MariaDB (application metadata), Seafile Redis (cache and coordination), SeaSearch (full-text search), Seafile Notification (real-time notifications), Seafile Metadata (extended metadata), OnlyOffice (browser Office editing), Borgmatic (writer-quiesced backup) |
+| [warden](Host-warden) | Seafile MariaDB | _None._ |
+| [warden](Host-warden) | Seafile Redis | _None._ |
+| [warden](Host-warden) | SeaSearch | _None._ |
+| [warden](Host-warden) | Seafile Notification | Seafile MariaDB (notification database), Seafile Pro (application events) |
+| [warden](Host-warden) | Seafile Metadata | Seafile MariaDB (file metadata), Seafile Redis (cache and event queue), Seafile Pro (shared object and configuration state) |
+| [warden](Host-warden) | OnlyOffice | _None._ |
+| [warden](Host-warden) | Borgmatic | _None._ |
 
 
 ## Cross-host dependencies
@@ -66,4 +91,6 @@ and the host's network-exposure report before treating an endpoint as public.
 | [warden](Host-warden) | Pelican Wings | node control | [panel.amphibian.network](https://panel.amphibian.network) |
 | [warden](Host-warden) | Immich (server, OpenVINO ML, PostgreSQL, Valkey) | OIDC authentication | [sso.shulker.link](https://sso.shulker.link) |
 | [warden](Host-warden) | OpenCloud | OIDC authentication | [sso.shulker.link](https://sso.shulker.link) |
+| [warden](Host-warden) | Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg) | OIDC authentication | [sso.shulker.link](https://sso.shulker.link) |
+| [warden](Host-warden) | Seafile Pro | OIDC authentication | [sso.shulker.link](https://sso.shulker.link) |
 
