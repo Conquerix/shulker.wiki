@@ -8,7 +8,7 @@ This file is generated from the evaluated nix-darwin configuration. Change
 the host, profile, module, or Home Manager source rather than editing the
 generated report.
 
-Flake revision: `458427f63e6d101642af5089f8008bd2cac15a2d-dirty`.
+Flake revision: `b8b86ca8128bbbf4914bbdbe6b26918901bc1ffa-dirty`.
 
 ## System
 
