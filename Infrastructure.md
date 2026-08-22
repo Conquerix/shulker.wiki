@@ -7,7 +7,7 @@ each diagram stays readable. Use [Fleet](Fleet) for machine roles,
 [Services](Services) for service placement, and
 [Public services](Public-Services) for the tabular Pangolin inventory.
 
-Pangolin: Sanitized Pangolin snapshot collected at `2026-08-22T19:13:42Z`.
+Pangolin: Sanitized Pangolin snapshot collected at `2026-08-22T20:09:29Z`.
 
 ## Local component dependencies
 
@@ -153,6 +153,10 @@ pangolin_resource_fitting_amphisbaena_microcephala -->|Pangolin| pangolin_site_c
     internet --> pangolin_resource_incomparable_uraeotyphlus_menoni
 pangolin_resource_incomparable_uraeotyphlus_menoni -->|Pangolin| pangolin_site_impractical_barbados_threadsnake
 
+    pangolin_resource_modest_bengal_fox["files.shulker.link<br/><small>Seafile</small>"]:::public
+    internet --> pangolin_resource_modest_bengal_fox
+pangolin_resource_modest_bengal_fox -->|Pangolin| pangolin_site_creepy_hog_badger
+
     pangolin_resource_trivial_red_hills_salamander["git.amphibian.network<br/><small>Forgejo</small>"]:::public
     internet --> pangolin_resource_trivial_red_hills_salamander
 pangolin_resource_trivial_red_hills_salamander -->|Pangolin| pangolin_site_wicked_greater_mole_rat
@@ -164,6 +168,10 @@ pangolin_resource_dependable_gopher_tortoise -->|Pangolin| pangolin_site_left_lo
     pangolin_resource_fantastic_chinese_hamster["monitor.shulker.link<br/><small>Beszel</small>"]:::public
     internet --> pangolin_resource_fantastic_chinese_hamster
 pangolin_resource_fantastic_chinese_hamster -->|Pangolin| pangolin_site_wicked_greater_mole_rat
+
+    pangolin_resource_ruddy_florida_box_turtle["office.shulker.link<br/><small>OnlyOffice</small>"]:::public
+    internet --> pangolin_resource_ruddy_florida_box_turtle
+pangolin_resource_ruddy_florida_box_turtle -->|Pangolin| pangolin_site_creepy_hog_badger
 
     pangolin_resource_limp_elachistocleis_pearsei["panel.amphibian.network<br/><small>Pelican Panel</small>"]:::public
     internet --> pangolin_resource_limp_elachistocleis_pearsei

@@ -6,7 +6,7 @@ This page is generated from the sanitized Pangolin Integration API snapshot.
 It intentionally documents public routing without publishing internal target
 addresses, ports, private resources, policies, identities, or credentials.
 
-Snapshot: `2026-08-22T19:13:42Z`.
+Snapshot: `2026-08-22T20:09:29Z`.
 
 ## Sites
 
@@ -28,9 +28,11 @@ Snapshot: `2026-08-22T19:13:42Z`.
 | [cloud.shulker.link](http://cloud.shulker.link) | OpenCloud | http | yes | Warden |
 | [documents.shulker.link](http://documents.shulker.link) | Paperless | http | yes | Warden |
 | [enderdragon-wings.shulker.link](http://enderdragon-wings.shulker.link) | Enderdragon wings | http | yes | Enderdragon |
+| [files.shulker.link](http://files.shulker.link) | Seafile | http | yes | Warden |
 | [git.amphibian.network](http://git.amphibian.network) | Forgejo | http | yes | Shulker |
 | [home.shulker.link](http://home.shulker.link) | Home Assistant | http | yes | Silverfish |
 | [monitor.shulker.link](http://monitor.shulker.link) | Beszel | http | yes | Shulker |
+| [office.shulker.link](http://office.shulker.link) | OnlyOffice | http | yes | Warden |
 | [panel.amphibian.network](http://panel.amphibian.network) | Pelican Panel | http | yes | Shulker |
 | [photos.shulker.link](http://photos.shulker.link) | Immich | http | yes | Warden |
 | [plex.shulker.link](http://plex.shulker.link) | Plex | http | yes | Warden |
