@@ -5,23 +5,33 @@
 - [Overview](Home)
 - **Infrastructure**
   - [Fleet](Fleet)
-  - [Services](Services)
-  - [Public services](Public-Services)
   - [Topology](Infrastructure)
-- **Operations**
-  - [Runbook](Operations)
-  - [Automation](Automation)
-- **Host reports**
-  - _Servers_
+  - [Public services](Public-Services)
+- **Hosts**
+  - [Servers](Servers)
+  - _Generated host pages_
     - [enderdragon](Host-enderdragon)
     - [guardian](Host-guardian)
     - [shulker](Host-shulker)
     - [silverfish](Host-silverfish)
     - [warden](Host-warden)
-  - _Other hosts_
     - [endermite](Host-endermite)
     - [phantom](Host-phantom)
     - [wither](Host-wither)
     - [herobrine](Host-herobrine)
-
-[Source repository](https://github.com/Conquerix/shulker)
+- **Services**
+  - [Catalog](Services)
+  - [Hermes WebUI](Service-Hermes-WebUI)
+  - [GrapheneOS WebDAV](Service-GrapheneOS-WebDAV)
+  - [Seafile](Service-Seafile)
+  - [OpenCloud](Service-OpenCloud)
+  - [Immich](Service-Immich)
+  - [Paperless](Service-Paperless)
+- **Operations**
+  - [Runbook](Operations)
+  - [Backup and restore](Operations-Backup-and-Restore)
+  - [Security and recovery](Operations-Security-and-Recovery)
+  - [Automation](Automation)
+- **Project**
+  - [Development](Project-Development)
+  - [Source repository](https://github.com/Conquerix/shulker)

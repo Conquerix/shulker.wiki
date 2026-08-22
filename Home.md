@@ -22,13 +22,12 @@ service catalog, then use the detailed host reports for machine-level work.
 
 | Page | Use it for |
 | --- | --- |
-| [Fleet](Fleet) | Every managed machine, role, platform, profile, and report |
-| [Services](Services) | Service ownership, placement, endpoints, and dependencies |
-| [Public services](Public-Services) | Sanitized Pangolin sites, domains, and published resources |
-| [Infrastructure topology](Infrastructure) | Management and public-access diagrams |
-| [Servers](Servers) | Detailed evaluated reports for server-profile hosts |
-| [Operations](Operations) | Validation, deployment, health checks, backups, and rollback |
-| [Automation](Automation) | Documentation pipeline and GitHub Actions routines |
+| [Overview](Home) | This introduction and its source of truth |
+| Infrastructure: [Fleet](Fleet), [Topology](Infrastructure), [Public services](Public-Services) | Fleet inventory, diagrams, and sanitized public routing |
+| Hosts: [Servers](Servers) and generated host pages | Server index and evaluated per-host reports |
+| Services: [catalog](Services) and [Hermes WebUI](Service-Hermes-WebUI), [GrapheneOS WebDAV](Service-GrapheneOS-WebDAV), [Seafile](Service-Seafile), [OpenCloud](Service-OpenCloud), [Immich](Service-Immich), and [Paperless](Service-Paperless) runbooks | Service ownership, placement, and operations |
+| Operations: [runbook](Operations), [Backup and restore](Operations-Backup-and-Restore), [Security and recovery](Operations-Security-and-Recovery), [Automation](Automation) | Safe changes, recovery, and publishing routines |
+| Project: [Development](Project-Development) and [source repository](https://github.com/Conquerix/shulker) | Contribution workflow and declarative source |
 
 ## Source of truth
 
@@ -38,4 +37,4 @@ collector. Generated pages should be changed through
 [Conquerix/shulker](https://github.com/Conquerix/shulker), not edited in the
 Wiki.
 
-Flake revision: `b67bb683d7522da3e444241fc01bdd25f6022245-dirty`. Pangolin snapshot: `2026-08-21T22:11:44Z`.
+Flake revision: `76b0112811f8c6807cf72706f5f63bab37615c5b-dirty`. Pangolin snapshot: `2026-08-22T16:16:40Z`.

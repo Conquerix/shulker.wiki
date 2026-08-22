@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `b67bb683d7522da3e444241fc01bdd25f6022245-dirty`.
+Flake revision: `76b0112811f8c6807cf72706f5f63bab37615c5b-dirty`.
 
 ## System
 
@@ -242,8 +242,8 @@ curl --fail http://127.0.0.1:23237/api/server/ping
 ```
 
 Immich's off-host backup source is `/storage/flash/immich/.zfs/snapshot/borgmatic`. Follow the
-repository README for the guarded bootstrap and disposable restore
-rehearsal.
+[Immich service Wiki](https://github.com/Conquerix/shulker/wiki/Service-Immich)
+for the guarded bootstrap and disposable restore rehearsal.
 
 
 Inspect Paperless and run its declarative checks:
@@ -264,9 +264,10 @@ and require Paperless 3.0.5 for import. Normal login
 uses Pocket ID; exactly one password-capable native break-glass
 administrator is retained; Pangolin-authenticated /admin protects
 recovery; and administrator-only public /share bearer links are enabled.
-The scanner listener remains intentionally disabled. Follow the repository
-README for bootstrap, Fastmail routing, path-rule ordering, and isolated
-restore rehearsal.
+The scanner listener remains intentionally disabled. Follow the
+[Paperless service Wiki](https://github.com/Conquerix/shulker/wiki/Service-Paperless)
+for bootstrap, Fastmail routing, path-rule ordering, and isolated restore
+rehearsal.
 
 
 Inspect Seafile Pro and run its bounded operator checks:
@@ -306,9 +307,10 @@ Seafile's reserved snapshot path is `/storage/flash/seafile/.zfs/snapshot/borgma
 off-host Borg sources are `/storage/flash/seafile/.zfs/snapshot/borgmatic/shared`
 and `/storage/flash/seafile/.zfs/snapshot/borgmatic/backups`. Restore helpers do not
 restore data automatically and preserve the restored target after
-teardown. Follow the repository README for dataset setup, routing,
-bootstrap, backup ordering, archive extraction, restore rehearsal,
-acceptance, and the OpenCloud rollback gate.
+teardown. Follow the
+[Seafile service Wiki](https://github.com/Conquerix/shulker/wiki/Service-Seafile)
+for dataset setup, routing, bootstrap, backup ordering, archive extraction,
+restore rehearsal, acceptance, and the OpenCloud rollback gate.
 
 
 Roll back the active system profile:

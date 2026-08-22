@@ -46,6 +46,10 @@ Restore files into a fresh temporary directory first. Database restoration
 is separate and destructive; validate the extracted backup before changing
 a live database.
 
+See [Backup and restore](Operations-Backup-and-Restore) for the detailed
+runbook, and [Security and recovery](Operations-Security-and-Recovery) for
+login and recovery controls.
+
 ## Rollback
 
 ```sh

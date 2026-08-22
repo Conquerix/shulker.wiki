@@ -57,6 +57,15 @@ and the host's network-exposure report before treating an endpoint as public.
 | [wither](Host-wither) | Ollama, Steam, Sunshine |
 
 
+## Service runbooks
+
+- [Hermes WebUI](Service-Hermes-WebUI)
+- [GrapheneOS WebDAV](Service-GrapheneOS-WebDAV)
+- [Seafile](Service-Seafile)
+- [OpenCloud](Service-OpenCloud)
+- [Immich](Service-Immich)
+- [Paperless](Service-Paperless)
+
 ## Local component dependencies
 
 Components below have evaluated dependencies on services running on the
