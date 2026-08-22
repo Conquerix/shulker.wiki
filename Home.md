@@ -18,16 +18,40 @@ service catalog, then use the detailed host reports for machine-level work.
 | Pangolin sites online | 3 / 4 |
 | Published Pangolin resources | 16 |
 
-## Browse the documentation
+## Table of contents
 
-| Page | Use it for |
-| --- | --- |
-| [Overview](Home) | This introduction and its source of truth |
-| Infrastructure: [Fleet](Fleet), [Topology](Infrastructure), [Public services](Public-Services) | Fleet inventory, diagrams, and sanitized public routing |
-| Hosts: [Servers](Servers) and generated host pages | Server index and evaluated per-host reports |
-| Services: [catalog](Services) and [Hermes WebUI](Service-Hermes-WebUI), [GrapheneOS WebDAV](Service-GrapheneOS-WebDAV), [Seafile](Service-Seafile), [OpenCloud](Service-OpenCloud), [Immich](Service-Immich), and [Paperless](Service-Paperless) runbooks | Service ownership, placement, and operations |
-| Operations: [runbook](Operations), [Backup and restore](Operations-Backup-and-Restore), [Security and recovery](Operations-Security-and-Recovery), [Automation](Automation) | Safe changes, recovery, and publishing routines |
-| Project: [Development](Project-Development) and [source repository](https://github.com/Conquerix/shulker) | Contribution workflow and declarative source |
+### Infrastructure
+
+- [Fleet](Fleet) — evaluated host inventory and roles
+- [Topology](Infrastructure) — generated architecture diagrams
+- [Public services](Public-Services) — sanitized public routing
+
+### Hosts
+
+- [Servers](Servers) — server index and operational summary
+- Detailed generated host reports are listed in the sidebar
+
+### Services
+
+- [Service catalog](Services)
+- [Hermes WebUI](Service-Hermes-WebUI)
+- [GrapheneOS WebDAV](Service-GrapheneOS-WebDAV)
+- [Seafile](Service-Seafile)
+- [OpenCloud](Service-OpenCloud)
+- [Immich](Service-Immich)
+- [Paperless](Service-Paperless)
+
+### Operations
+
+- [Runbook](Operations)
+- [Backup and restore](Operations-Backup-and-Restore)
+- [Security and recovery](Operations-Security-and-Recovery)
+- [Automation](Automation)
+
+### Project
+
+- [Development](Project-Development)
+- [Source repository](https://github.com/Conquerix/shulker)
 
 ## Source of truth
 
@@ -37,4 +61,4 @@ collector. Generated pages should be changed through
 [Conquerix/shulker](https://github.com/Conquerix/shulker), not edited in the
 Wiki.
 
-Flake revision: `9fc1a67cc81a92ea63d79d61c80989acf8b609a4-dirty`. Pangolin snapshot: `2026-08-22T18:21:34Z`.
+Flake revision: `a86a09b5e00d2f45ddc1c38d239389d0fc746ceb-dirty`. Pangolin snapshot: `2026-08-22T19:13:42Z`.
