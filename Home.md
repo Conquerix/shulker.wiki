@@ -14,7 +14,7 @@ service catalog, then use the detailed host reports for machine-level work.
 | NixOS servers | 5 |
 | NixOS desktops | 3 |
 | Darwin hosts | 1 |
-| Configured service instances | 42 |
+| Configured service instances | 41 |
 | Pangolin sites online | 3 / 4 |
 | Published Pangolin resources | 18 |
 
@@ -34,12 +34,25 @@ service catalog, then use the detailed host reports for machine-level work.
 ### Services
 
 - [Service catalog](Services)
-- [Hermes WebUI](Service-Hermes-WebUI)
-- [GrapheneOS WebDAV](Service-GrapheneOS-WebDAV)
-- [Seafile](Service-Seafile)
-- [OpenCloud](Service-OpenCloud)
+- [Backup](Service-Backup)
+- [Beszel](Service-Beszel)
+- [Forgejo](Service-Forgejo)
+- [Git Pages](Service-Git-Pages)
+- [Hermes Agent](Service-Hermes-Agent)
+- [Home Assistant](Service-Home-Assistant)
 - [Immich](Service-Immich)
+- [Newt](Service-Newt)
+- [Nextcloud](Service-Nextcloud)
+- [Ollama](Service-Ollama)
+- [Pangolin](Service-Pangolin)
 - [Paperless](Service-Paperless)
+- [Pelican](Service-Pelican)
+- [Plex](Service-Plex)
+- [Pocket ID](Service-Pocket-ID)
+- [Seafile](Service-Seafile)
+- [Sunshine](Service-Sunshine)
+- [Torrent](Service-Torrent)
+- [WebDAV](Service-WebDAV)
 
 ### Operations
 
@@ -61,4 +74,4 @@ collector. Generated pages should be changed through
 [Conquerix/shulker](https://github.com/Conquerix/shulker), not edited in the
 Wiki.
 
-Flake revision: `6d64e3fdd93a12fc20a18e2cfd099e19b8d12c45-dirty`. Pangolin snapshot: `2026-08-31T11:51:00Z`.
+Flake revision: `b8ab6747a9b6212953342fcf5b73580e111f6589-dirty`. Pangolin snapshot: `2026-09-05T19:46:07Z`.

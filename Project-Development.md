@@ -62,7 +62,8 @@ as workflow artifacts, propose weekly flake-input updates, and publish the
 assembled [repository Wiki](https://github.com/Conquerix/shulker/wiki).
 Dependabot groups updates to pinned GitHub Actions into weekly pull requests.
 
-The publication assembles authored runbooks from `docs/wiki/`. It combines
+The publication assembles authored runbooks from fleet and project documents in
+`docs/wiki/` plus colocated direct service `README.md` files. It combines
 evaluated non-host pages from Nix with host pages from evaluated `host-docs` reports.
 
 | Routine | Cadence | Result |
@@ -87,6 +88,29 @@ opens a pull request, deploys, or mutates a host.
 
 See the [automation guide](https://github.com/Conquerix/shulker/blob/dev/.github/AUTOMATION.md) for workflow triggers,
 permissions, and Wiki synchronization behavior.
+
+## Adding a service
+
+Add every retained deployable service under
+`system/modules/nixos/services/<service>/`. Create its `default.nix` NixOS
+entry point and canonical `README.md` runbook in the same reviewed change. The
+services entry point discovers direct service directories with the repository's
+bounded `lib.custom.scanPaths` convention. Split implementations still use an
+explicit, sorted `imports` list; helpers, tests, and package expressions are
+never imported implicitly.
+
+The README first line is exactly `# <Title>`; the title uses ASCII letters and
+digits separated by single spaces, normalizes to the directory name, and
+publishes as `Service-<Title>.md`. Keep only one H1 outside fenced code blocks
+and use canonical absolute links. Canonical service READMEs are the only source
+of service Wiki pages: never create a legacy map, copy a runbook, or add a
+naming override. Keep secret values and private identifiers out of
+documentation.
+
+Stage new Nix files before evaluation. Validate the README title and links,
+the exact service-directory/import manifest, generated Wiki navigation and
+page equality, and the affected host options, units, inventories, persistence,
+backup, secret names, and routes before committing.
 
 [Pangolin topology operations](https://github.com/Conquerix/shulker/blob/dev/.github/AUTOMATION.md#pangolin-topology-enrichment)
 documents the sanitized boundary, manual collector, Integration API bootstrap,

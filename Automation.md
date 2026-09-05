@@ -5,8 +5,9 @@
 GitHub Actions validates the flake, maintains dependencies, and republishes
 this Wiki from reviewed repository sources and sanitized external data.
 
-The publication assembles authored runbooks from `docs/wiki/`. It combines
-evaluated non-host pages from Nix with host pages from evaluated `host-docs` reports.
+The publication combines fleet and project runbooks from `docs/wiki/` with
+canonical service READMEs discovered directly under `system/modules/nixos/services/`.
+It combines evaluated non-host pages from Nix with host pages from evaluated `host-docs` reports.
 
 | Routine | Trigger | Result |
 | --- | --- | --- |
@@ -23,7 +24,8 @@ evaluated non-host pages from Nix with host pages from evaluated `host-docs` rep
 flowchart LR
   nix[Evaluated Nix configurations] --> inventory[Infrastructure inventory]
   pangolin[Pangolin Integration API] --> sanitize[Sanitized public snapshot]
-  authored[Authored runbooks in docs/wiki] --> pages[Assembled non-host Wiki pages]
+  authored[Authored docs/wiki runbooks] --> pages[Assembled non-host Wiki pages]
+  serviceReadmes[Direct service READMEs] --> pages
   inventory --> evaluated[Evaluated non-host pages]
   sanitize --> evaluated
   evaluated --> pages

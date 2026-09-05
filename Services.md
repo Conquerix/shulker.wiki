@@ -22,7 +22,6 @@ and the host's network-exposure report before treating an endpoint as public.
 | Newt | edge | [enderdragon](Host-enderdragon), [shulker](Host-shulker), [silverfish](Host-silverfish), [warden](Host-warden) | [proxy.shulker.link](https://proxy.shulker.link) |
 | Nextcloud AIO | collaboration | [shulker](Host-shulker) | _None._ |
 | Ollama | ai | [wither](Host-wither) | _None._ |
-| OpenCloud | storage | [warden](Host-warden) | [cloud.shulker.link](https://cloud.shulker.link) |
 | Pangolin | edge | [shulker](Host-shulker) | _None._ |
 | Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg) | storage | [warden](Host-warden) | [documents.shulker.link](https://documents.shulker.link) |
 | Pelican Panel | gaming | [shulker](Host-shulker) | [panel.amphibian.network](https://panel.amphibian.network) |
@@ -53,18 +52,31 @@ and the host's network-exposure report before treating an endpoint as public.
 | [phantom](Host-phantom) | Steam |
 | [shulker](Host-shulker) | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Hermes WebUI, Newt, Nextcloud AIO, Pangolin, Pelican Panel, Pelican Wings, Pocket ID |
 | [silverfish](Host-silverfish) | Beszel agent, Home Assistant, Newt |
-| [warden](Host-warden) | Borgmatic, Beszel agent, Immich (server, OpenVINO ML, PostgreSQL, Valkey), Newt, OpenCloud, Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg), Pelican Wings, Plex, qBittorrent, WebDAV (SFTPGo), Seafile Pro, Seafile MariaDB, Seafile Redis, SeaSearch, Seafile Notification, Seafile Metadata, OnlyOffice |
+| [warden](Host-warden) | Borgmatic, Beszel agent, Immich (server, OpenVINO ML, PostgreSQL, Valkey), Newt, Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg), Pelican Wings, Plex, qBittorrent, WebDAV (SFTPGo), Seafile Pro, Seafile MariaDB, Seafile Redis, SeaSearch, Seafile Notification, Seafile Metadata, OnlyOffice |
 | [wither](Host-wither) | Ollama, Steam, Sunshine |
 
 
 ## Service runbooks
 
-- [Hermes WebUI](Service-Hermes-WebUI)
-- [GrapheneOS WebDAV](Service-GrapheneOS-WebDAV)
-- [Seafile](Service-Seafile)
-- [OpenCloud](Service-OpenCloud)
+- [Backup](Service-Backup)
+- [Beszel](Service-Beszel)
+- [Forgejo](Service-Forgejo)
+- [Git Pages](Service-Git-Pages)
+- [Hermes Agent](Service-Hermes-Agent)
+- [Home Assistant](Service-Home-Assistant)
 - [Immich](Service-Immich)
+- [Newt](Service-Newt)
+- [Nextcloud](Service-Nextcloud)
+- [Ollama](Service-Ollama)
+- [Pangolin](Service-Pangolin)
 - [Paperless](Service-Paperless)
+- [Pelican](Service-Pelican)
+- [Plex](Service-Plex)
+- [Pocket ID](Service-Pocket-ID)
+- [Seafile](Service-Seafile)
+- [Sunshine](Service-Sunshine)
+- [Torrent](Service-Torrent)
+- [WebDAV](Service-WebDAV)
 
 ## Local component dependencies
 
@@ -99,7 +111,6 @@ same host. Private component endpoints are intentionally omitted.
 | [warden](Host-warden) | Beszel agent | metrics | [monitor.shulker.link](https://monitor.shulker.link) |
 | [warden](Host-warden) | Pelican Wings | node control | [panel.amphibian.network](https://panel.amphibian.network) |
 | [warden](Host-warden) | Immich (server, OpenVINO ML, PostgreSQL, Valkey) | OIDC authentication | [sso.shulker.link](https://sso.shulker.link) |
-| [warden](Host-warden) | OpenCloud | OIDC authentication | [sso.shulker.link](https://sso.shulker.link) |
 | [warden](Host-warden) | Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg) | OIDC authentication | [sso.shulker.link](https://sso.shulker.link) |
 | [warden](Host-warden) | Seafile Pro | OIDC authentication | [sso.shulker.link](https://sso.shulker.link) |
 

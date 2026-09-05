@@ -7,7 +7,7 @@ each diagram stays readable. Use [Fleet](Fleet) for machine roles,
 [Services](Services) for service placement, and
 [Public services](Public-Services) for the tabular Pangolin inventory.
 
-Pangolin: Sanitized Pangolin snapshot collected at `2026-08-31T11:51:00Z`.
+Pangolin: Sanitized Pangolin snapshot collected at `2026-09-05T19:46:07Z`.
 
 ## Local component dependencies
 
@@ -89,7 +89,6 @@ host_warden -. "Newt: outbound tunnel" .-> endpoint_https___proxy_shulker_link
 host_warden -. "Beszel agent: metrics" .-> endpoint_https___monitor_shulker_link
 host_warden -. "Pelican Wings: node control" .-> endpoint_https___panel_amphibian_network
 host_warden -. "Immich (server, OpenVINO ML, PostgreSQL, Valkey): OIDC authentication" .-> endpoint_https___sso_shulker_link
-host_warden -. "OpenCloud: OIDC authentication" .-> endpoint_https___sso_shulker_link
 host_warden -. "Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg): OIDC authentication" .-> endpoint_https___sso_shulker_link
 host_warden -. "Seafile Pro: OIDC authentication" .-> endpoint_https___sso_shulker_link
 
@@ -214,7 +213,7 @@ pangolin_resource_low_giant_girdled_lizard -->|Pangolin| pangolin_site_wicked_gr
 | [phantom](Host-phantom) | desktop | x86_64-linux | 1 |
 | [shulker](Host-shulker) | server | x86_64-linux | 13 |
 | [silverfish](Host-silverfish) | server | x86_64-linux | 3 |
-| [warden](Host-warden) | server | x86_64-linux | 17 |
+| [warden](Host-warden) | server | x86_64-linux | 16 |
 | [wither](Host-wither) | desktop | x86_64-linux | 3 |
 | [herobrine](Host-herobrine) | darwin | aarch64-darwin | 0 |
 

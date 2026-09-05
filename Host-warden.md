@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `6d64e3fdd93a12fc20a18e2cfd099e19b8d12c45-dirty`.
+Flake revision: `b8ab6747a9b6212953342fcf5b73580e111f6589-dirty`.
 
 ## System
 
@@ -18,7 +18,7 @@ Flake revision: `6d64e3fdd93a12fc20a18e2cfd099e19b8d12c45-dirty`.
 | NixOS state version | 22.05 |
 | Time zone | Europe/Paris |
 | Enabled profiles | `server` |
-| Enabled modules | `backup`, `beszel.agent`, `containers`, `immich`, `impermanence`, `newt`, `opencloud`, `paperless`, `pelican.wings`, `plex`, `seafile`, `torrent`, `webdav` |
+| Enabled modules | `backup`, `beszel.agent`, `containers`, `immich`, `impermanence`, `newt`, `paperless`, `pelican.wings`, `plex`, `seafile`, `torrent`, `webdav` |
 | Normal users | `conquerix` |
 | Mutable users | no |
 
@@ -33,10 +33,9 @@ Flake revision: `6d64e3fdd93a12fc20a18e2cfd099e19b8d12c45-dirty`.
 | Paperless-ngx | https://documents.shulker.link via 127.0.0.1:23238 | /storage/flash/paperless (flash_pool/flash/storage/paperless) | Version 3.0.5; quota 500 GiB; OCR fra+eng+deu; French search stemming; Office conversion with Tika and Gotenberg; Pocket ID for normal login; exactly one password-capable native break-glass administrator; Pangolin-authenticated /admin; administrator-only public /share bearer links; 90-day trash; snapshot backup enabled; scanner listener disabled |
 | Seafile Pro 13.0.25 | https://files.shulker.link via 127.0.0.1:23239; OnlyOffice https://office.shulker.link via 127.0.0.1:23240; Notification https://files.shulker.link/notification via 127.0.0.1:23241 | /storage/flash/seafile (flash_pool/flash/storage/seafile) | 1.5 TiB quota; Pocket ID OIDC; 3 named users maximum; Initial owner-only OAuth enrollment has one native plus one OAuth user initially; the reviewed transition has one native plus two OAuth users after second-user enrollment and no fourth user, with no OIDC secret rotation or 1Password edit during second-user enrollment; password-protected public download/upload links with 7-day default and 30-day maximum expiry; Immich exclusively owns photo/video originals; writer-quiesced Borgmatic snapshot coverage enabled |
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
-| OpenCloud | https://cloud.shulker.link via 127.0.0.1:23236 | /storage/flash/opencloud (flash_pool/flash/storage/opencloud) | Non-collaborative PosixFS; personal quota 200 GiB; planned Family space 750 GiB; snapshot backup enabled |
 | Pelican Wings | https://panel.amphibian.network; API 23231; firewall enabled | /var/lib/pelican/wings | Node identity and token values omitted |
 | Plex | NixOS Plex ports; firewall disabled | /var/lib/plex | Hardware transcoding enabled |
-| qBittorrent | 127.0.0.1:23232; firewall disabled | /var/lib/torrent; downloads /storage/hdd/torrents | VPN LAN 10.0.0.0/24; port forwarding enabled |
+| qBittorrent | 127.0.0.1:23232; firewall disabled | /var/lib/torrent; downloads /storage/hdd/torrents | VPN LAN configured; port forwarding enabled |
 | WebDAV (SFTPGo) | 127.0.0.1:23235; firewall closed | /storage/flash/grapheneos-backups | GrapheneOS backup target; Borgmatic coverage enabled |
 
 
@@ -60,7 +59,6 @@ Flake revision: `6d64e3fdd93a12fc20a18e2cfd099e19b8d12c45-dirty`.
 
 | Container | Image | Published ports | Network mode |
 | --- | --- | --- | --- |
-| opencloud | docker.io/opencloudeu/opencloud:7.2.3@sha256:707727b771e3267fc5558e228911007c35a206e5241bde3ffde3c76f6aef1f4c | `127.0.0.1:23236:9200/tcp` | _None._ |
 | torrent-qbittorrent | ghcr.io/hotio/qbittorrent:latest@sha256:26689d60b283a8d026965e7d9a0c941f4c168fbe1af028b31e9db42ce6aa357b | `127.0.0.1:23232:23232/tcp` | _None._ |
 | immich_server | ghcr.io/immich-app/immich-server:v3.1.0@sha256:b434cb9287eea1471c9974845914d4dd328c9c2d652e446ed4930f99944f0ceb | `127.0.0.1:23237:2283/tcp` | `Compose private network` |
 | immich_machine_learning | ghcr.io/immich-app/immich-machine-learning:v3.1.0-openvino@sha256:4b6ef958e7749fc548377bb23ee219c09c74da8decee080d76dc6a388c39b013 | _None._ | `Compose private network` |
@@ -106,7 +104,6 @@ Flake revision: `6d64e3fdd93a12fc20a18e2cfd099e19b8d12c45-dirty`.
 | /secrets | /dev/disk/by-uuid/5c7e91bc-90a8-4990-b791-768c109cf769 | ext4 | `defaults` | no |
 | /storage/flash | flash_pool/flash/storage | zfs | `x-initrd.mount`, `zfsutil` | yes |
 | /storage/flash/immich | flash_pool/flash/storage/immich | zfs | `defaults` | no |
-| /storage/flash/opencloud | flash_pool/flash/storage/opencloud | zfs | `defaults` | no |
 | /storage/flash/paperless | flash_pool/flash/storage/paperless | zfs | `nofail` | no |
 | /storage/flash/seafile | flash_pool/flash/storage/seafile | zfs | `nofail` | no |
 | /storage/hdd | hdd_pool/hdd | zfs | `x-initrd.mount`, `zfsutil` | yes |
@@ -166,7 +163,6 @@ that the same state is included in a backup.
 
 - `/storage/flash/grapheneos-backups`
 - `/storage/flash/immich/.zfs/snapshot/borgmatic`
-- `/storage/flash/opencloud/.zfs/snapshot/borgmatic`
 - `/storage/flash/paperless/.zfs/snapshot/borgmatic`
 - `/storage/flash/seafile/.zfs/snapshot/borgmatic/backups`
 - `/storage/flash/seafile/.zfs/snapshot/borgmatic/shared`
@@ -194,7 +190,6 @@ values are deliberately omitted.
 - `hetznerBorgPassword`
 - `immichEnv`
 - `newtEnv`
-- `opencloudEnv`
 - `paperlessEnv`
 - `pelicanWingsToken`
 - `seafileEnv`
@@ -310,7 +305,7 @@ restore data automatically and preserve the restored target after
 teardown. Follow the
 [Seafile service Wiki](https://github.com/Conquerix/shulker/wiki/Service-Seafile)
 for dataset setup, routing, bootstrap, backup ordering, archive extraction,
-restore rehearsal, acceptance, and the OpenCloud rollback gate.
+restore rehearsal, and acceptance.
 
 
 Roll back the active system profile:
