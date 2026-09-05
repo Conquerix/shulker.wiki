@@ -6,7 +6,7 @@ This page is generated from the sanitized Pangolin Integration API snapshot.
 It intentionally documents public routing without publishing internal target
 addresses, ports, private resources, policies, identities, or credentials.
 
-Snapshot: `2026-09-05T20:39:02Z`.
+Snapshot: `2026-09-05T21:17:14Z`.
 
 ## Sites
 
@@ -25,7 +25,6 @@ Snapshot: `2026-09-05T20:39:02Z`.
 | [aio.amphibian.network](http://aio.amphibian.network) | Nextcloud-aio | http | yes | Shulker |
 | [amphibian.network](http://amphibian.network) | Main Website | http | yes | Shulker |
 | [cloud.amphibian.network](http://cloud.amphibian.network) | Nextcloud | http | yes | Shulker |
-| [cloud.shulker.link](http://cloud.shulker.link) | OpenCloud | http | yes | Warden |
 | [documents.shulker.link](http://documents.shulker.link) | Paperless | http | yes | Warden |
 | [enderdragon-wings.shulker.link](http://enderdragon-wings.shulker.link) | Enderdragon wings | http | yes | Enderdragon |
 | [files.shulker.link](http://files.shulker.link) | Seafile | http | yes | Warden |

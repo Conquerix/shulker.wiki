@@ -7,7 +7,7 @@ each diagram stays readable. Use [Fleet](Fleet) for machine roles,
 [Services](Services) for service placement, and
 [Public services](Public-Services) for the tabular Pangolin inventory.
 
-Pangolin: Sanitized Pangolin snapshot collected at `2026-09-05T20:39:02Z`.
+Pangolin: Sanitized Pangolin snapshot collected at `2026-09-05T21:17:14Z`.
 
 ## Local component dependencies
 
@@ -139,10 +139,6 @@ pangolin_resource_splendid_frosted_flatwoods_salamander -->|Pangolin| pangolin_s
     pangolin_resource_evergreen_cliff_chipmunk["cloud.amphibian.network<br/><small>Nextcloud</small>"]:::public
     internet --> pangolin_resource_evergreen_cliff_chipmunk
 pangolin_resource_evergreen_cliff_chipmunk -->|Pangolin| pangolin_site_wicked_greater_mole_rat
-
-    pangolin_resource_made_up_ash_grey_mouse["cloud.shulker.link<br/><small>OpenCloud</small>"]:::public
-    internet --> pangolin_resource_made_up_ash_grey_mouse
-pangolin_resource_made_up_ash_grey_mouse -->|Pangolin| pangolin_site_creepy_hog_badger
 
     pangolin_resource_fitting_amphisbaena_microcephala["documents.shulker.link<br/><small>Paperless</small>"]:::public
     internet --> pangolin_resource_fitting_amphisbaena_microcephala
