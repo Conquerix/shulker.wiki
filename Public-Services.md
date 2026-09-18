@@ -6,7 +6,7 @@ This page is generated from the sanitized Pangolin Integration API snapshot.
 It intentionally documents public routing without publishing internal target
 addresses, ports, private resources, policies, identities, or credentials.
 
-Snapshot: `2026-09-14T10:58:51Z`.
+Snapshot: `2026-09-18T22:35:35Z`.
 
 ## Sites
 
@@ -14,7 +14,7 @@ Snapshot: `2026-09-14T10:58:51Z`.
 | --- | --- | --- |
 | Enderdragon | newt | offline or unknown |
 | Shulker | newt | online |
-| Silverfish | newt | online |
+| Silverfish | newt | offline or unknown |
 | Warden | newt | online |
 
 
