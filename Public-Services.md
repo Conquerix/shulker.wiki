@@ -6,7 +6,7 @@ This page is generated from the sanitized Pangolin Integration API snapshot.
 It intentionally documents public routing without publishing internal target
 addresses, ports, private resources, policies, identities, or credentials.
 
-Snapshot: `2026-09-19T10:10:10Z`.
+Snapshot: `2026-09-19T16:58:55Z`.
 
 ## Sites
 
@@ -24,6 +24,7 @@ Snapshot: `2026-09-19T10:10:10Z`.
 | --- | --- | --- | --- | --- |
 | [aio.amphibian.network](http://aio.amphibian.network) | Nextcloud-aio | http | yes | Shulker |
 | [amphibian.network](http://amphibian.network) | Main Website | http | yes | Shulker |
+| [budget.shulker.link](http://budget.shulker.link) | Actual Budget | http | yes | Warden |
 | [cloud.amphibian.network](http://cloud.amphibian.network) | Nextcloud | http | yes | Shulker |
 | [documents.shulker.link](http://documents.shulker.link) | Paperless | http | yes | Warden |
 | [enderdragon-wings.shulker.link](http://enderdragon-wings.shulker.link) | Enderdragon wings | http | yes | Enderdragon |
@@ -36,6 +37,10 @@ Snapshot: `2026-09-19T10:10:10Z`.
 | [photos.shulker.link](http://photos.shulker.link) | Immich | http | yes | Warden |
 | [plex.shulker.link](http://plex.shulker.link) | Plex | http | yes | Warden |
 | [sso.shulker.link](http://sso.shulker.link) | Pocket ID Shulker | http | yes | Shulker |
+| [tasks-api.shulker.link](http://tasks-api.shulker.link) | TaskView API | http | yes | Warden |
+| [tasks-events.shulker.link](http://tasks-events.shulker.link) | TaskView Events | http | yes | Warden |
+| [tasks-mcp.shulker.link](http://tasks-mcp.shulker.link) | TaskView MCP | http | yes | Warden |
+| [tasks.shulker.link](http://tasks.shulker.link) | TaskView | http | yes | Warden |
 | [warden-wings.shulker.link](http://warden-wings.shulker.link) | Warden wings | http | yes | Warden |
 | [wings.amphibian.network](http://wings.amphibian.network) | Shulker wings | http | yes | Shulker |
 | [yggdrasil.amphibian.network](http://yggdrasil.amphibian.network) | Yggdrasil | http | yes | Shulker |

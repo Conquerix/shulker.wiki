@@ -7,7 +7,7 @@ each diagram stays readable. Use [Fleet](Fleet) for machine roles,
 [Services](Services) for service placement, and
 [Public services](Public-Services) for the tabular Pangolin inventory.
 
-Pangolin: Sanitized Pangolin snapshot collected at `2026-09-19T10:10:10Z`.
+Pangolin: Sanitized Pangolin snapshot collected at `2026-09-19T16:58:55Z`.
 
 ## Local component dependencies
 
@@ -25,16 +25,28 @@ flowchart LR
 
 
 subgraph local_host_warden["warden local components"]
-  local_service_warden_seafile["Seafile Pro"]:::component
+  local_service_warden_actual_budget["Actual Budget"]:::component
+          local_service_warden_backup["Borgmatic"]:::component
+          local_service_warden_taskview["TaskView"]:::component
+          local_service_warden_taskview_api["TaskView API"]:::component
+          local_service_warden_taskview_database["TaskView PostgreSQL"]:::component
+          local_service_warden_taskview_events["TaskView Notifications"]:::component
+          local_service_warden_taskview_mcp["TaskView MCP"]:::component
+          local_service_warden_seafile["Seafile Pro"]:::component
           local_service_warden_seafile_mariadb["Seafile MariaDB"]:::component
           local_service_warden_seafile_redis["Seafile Redis"]:::component
           local_service_warden_seafile_seasearch["SeaSearch"]:::component
           local_service_warden_seafile_notification["Seafile Notification"]:::component
           local_service_warden_seafile_metadata["Seafile Metadata"]:::component
           local_service_warden_seafile_onlyoffice["OnlyOffice"]:::component
-          local_service_warden_backup["Borgmatic"]:::component
 end
-local_service_warden_seafile -->|application metadata| local_service_warden_seafile_mariadb
+local_service_warden_actual_budget -->|consistent data snapshot| local_service_warden_backup
+        local_service_warden_taskview -->|application API| local_service_warden_taskview_api
+        local_service_warden_taskview_api -->|application data| local_service_warden_taskview_database
+        local_service_warden_taskview_api -->|notification publishing| local_service_warden_taskview_events
+        local_service_warden_taskview_mcp -->|caller-scoped task operations| local_service_warden_taskview_api
+        local_service_warden_taskview -->|validated PostgreSQL dumps| local_service_warden_backup
+        local_service_warden_seafile -->|application metadata| local_service_warden_seafile_mariadb
         local_service_warden_seafile -->|cache and coordination| local_service_warden_seafile_redis
         local_service_warden_seafile -->|full-text search| local_service_warden_seafile_seasearch
         local_service_warden_seafile -->|real-time notifications| local_service_warden_seafile_notification
@@ -85,6 +97,8 @@ host_shulker -. "Beszel agent: metrics" .-> endpoint_https___monitor_shulker_lin
 host_shulker -. "Pelican Wings: node control" .-> endpoint_https___panel_amphibian_network
 host_silverfish -. "Newt: outbound tunnel" .-> endpoint_https___proxy_shulker_link
 host_silverfish -. "Beszel agent: metrics" .-> endpoint_https___monitor_shulker_link
+host_warden -. "Actual Budget: OIDC authentication" .-> endpoint_https___sso_shulker_link
+host_warden -. "TaskView API: organization OIDC authentication" .-> endpoint_https___sso_shulker_link
 host_warden -. "Newt: outbound tunnel" .-> endpoint_https___proxy_shulker_link
 host_warden -. "Beszel agent: metrics" .-> endpoint_https___monitor_shulker_link
 host_warden -. "Pelican Wings: node control" .-> endpoint_https___panel_amphibian_network
@@ -136,6 +150,10 @@ pangolin_resource_obese_barbados_threadsnake -->|Pangolin| pangolin_site_wicked_
     internet --> pangolin_resource_splendid_frosted_flatwoods_salamander
 pangolin_resource_splendid_frosted_flatwoods_salamander -->|Pangolin| pangolin_site_wicked_greater_mole_rat
 
+    pangolin_resource_mountainous_lampropeltis_calligaster_rhombomaculata["budget.shulker.link<br/><small>Actual Budget</small>"]:::public
+    internet --> pangolin_resource_mountainous_lampropeltis_calligaster_rhombomaculata
+pangolin_resource_mountainous_lampropeltis_calligaster_rhombomaculata -->|Pangolin| pangolin_site_creepy_hog_badger
+
     pangolin_resource_evergreen_cliff_chipmunk["cloud.amphibian.network<br/><small>Nextcloud</small>"]:::public
     internet --> pangolin_resource_evergreen_cliff_chipmunk
 pangolin_resource_evergreen_cliff_chipmunk -->|Pangolin| pangolin_site_wicked_greater_mole_rat
@@ -184,6 +202,22 @@ pangolin_resource_quick_plateau_pika -->|Pangolin| pangolin_site_creepy_hog_badg
     internet --> pangolin_resource_sharp_saharan_horned_viper
 pangolin_resource_sharp_saharan_horned_viper -->|Pangolin| pangolin_site_wicked_greater_mole_rat
 
+    pangolin_resource_lavish_western_blind_snake["tasks-api.shulker.link<br/><small>TaskView API</small>"]:::public
+    internet --> pangolin_resource_lavish_western_blind_snake
+pangolin_resource_lavish_western_blind_snake -->|Pangolin| pangolin_site_creepy_hog_badger
+
+    pangolin_resource_needy_southern_hairy_nosed_wombat["tasks-events.shulker.link<br/><small>TaskView Events</small>"]:::public
+    internet --> pangolin_resource_needy_southern_hairy_nosed_wombat
+pangolin_resource_needy_southern_hairy_nosed_wombat -->|Pangolin| pangolin_site_creepy_hog_badger
+
+    pangolin_resource_academic_russet_ground_squirrel["tasks-mcp.shulker.link<br/><small>TaskView MCP</small>"]:::public
+    internet --> pangolin_resource_academic_russet_ground_squirrel
+pangolin_resource_academic_russet_ground_squirrel -->|Pangolin| pangolin_site_creepy_hog_badger
+
+    pangolin_resource_exotic_tarbagan_marmot["tasks.shulker.link<br/><small>TaskView</small>"]:::public
+    internet --> pangolin_resource_exotic_tarbagan_marmot
+pangolin_resource_exotic_tarbagan_marmot -->|Pangolin| pangolin_site_creepy_hog_badger
+
     pangolin_resource_small_aztec_mouse["warden-wings.shulker.link<br/><small>Warden wings</small>"]:::public
     internet --> pangolin_resource_small_aztec_mouse
 pangolin_resource_small_aztec_mouse -->|Pangolin| pangolin_site_creepy_hog_badger
@@ -209,7 +243,7 @@ pangolin_resource_low_giant_girdled_lizard -->|Pangolin| pangolin_site_wicked_gr
 | [phantom](Host-phantom) | desktop | x86_64-linux | 1 |
 | [shulker](Host-shulker) | server | x86_64-linux | 13 |
 | [silverfish](Host-silverfish) | server | x86_64-linux | 3 |
-| [warden](Host-warden) | server | x86_64-linux | 16 |
+| [warden](Host-warden) | server | x86_64-linux | 22 |
 | [wither](Host-wither) | desktop | x86_64-linux | 3 |
 | [herobrine](Host-herobrine) | darwin | aarch64-darwin | 0 |
 

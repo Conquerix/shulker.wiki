@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `53a29ffea1acf9efe508b7266c08251285a6b241-dirty`.
+Flake revision: `945590cb4e22f583f0c613060f99361230f89fdf-dirty`.
 
 ## System
 
@@ -18,7 +18,7 @@ Flake revision: `53a29ffea1acf9efe508b7266c08251285a6b241-dirty`.
 | NixOS state version | 22.05 |
 | Time zone | Europe/Paris |
 | Enabled profiles | `server` |
-| Enabled modules | `backup`, `beszel.agent`, `containers`, `immich`, `impermanence`, `newt`, `paperless`, `pelican.wings`, `plex`, `seafile`, `torrent`, `webdav` |
+| Enabled modules | `actual-budget`, `backup`, `beszel.agent`, `containers`, `immich`, `impermanence`, `newt`, `paperless`, `pelican.wings`, `plex`, `seafile`, `taskview`, `torrent`, `webdav` |
 | Normal users | `conquerix` |
 | Mutable users | no |
 
@@ -32,6 +32,8 @@ Flake revision: `53a29ffea1acf9efe508b7266c08251285a6b241-dirty`.
 | Immich | https://photos.shulker.link via 127.0.0.1:23237 | /storage/flash/immich (flash_pool/flash/storage/immich) | Quota 1536 GiB; upload-managed library; Immich server, OpenVINO ML, PostgreSQL, and Valkey; Quick Sync; first-admin setup disabled; snapshot backup enabled |
 | Paperless-ngx | https://documents.shulker.link via 127.0.0.1:23238 | /storage/flash/paperless (flash_pool/flash/storage/paperless) | Version 3.0.5; quota 500 GiB; OCR fra+eng+deu; French search stemming; Office conversion with Tika and Gotenberg; Pocket ID for normal login; exactly one password-capable native break-glass administrator; Pangolin-authenticated /admin; administrator-only public /share bearer links; 90-day trash; snapshot backup enabled; scanner listener disabled |
 | Seafile Pro 13.0.25 | https://files.shulker.link via 127.0.0.1:23239; OnlyOffice https://office.shulker.link via 127.0.0.1:23240; Notification https://files.shulker.link/notification via 127.0.0.1:23241 | /storage/flash/seafile (flash_pool/flash/storage/seafile) | 1.5 TiB quota; Pocket ID OIDC; 3 named users maximum; Initial owner-only OAuth enrollment has one native plus one OAuth user initially; the reviewed transition has one native plus two OAuth users after second-user enrollment and no fourth user, with no OIDC secret rotation or 1Password edit during second-user enrollment; password-protected public download/upload links with 7-day default and 30-day maximum expiry; Immich exclusively owns photo/video originals; writer-quiesced Borgmatic snapshot coverage enabled |
+| Actual Budget | https://budget.shulker.link via 127.0.0.1:23246 | /storage/flash/actual-budget (flash_pool/flash/storage/actual-budget) | Pocket ID only; manual additional users; quota 10 GiB; snapshot backup enabled |
+| TaskView | https://tasks.shulker.link; API https://tasks-api.shulker.link; MCP https://tasks-mcp.shulker.link/mcp; Notifications wss://tasks-events.shulker.link/connection/websocket | /storage/flash/taskview (flash_pool/flash/storage/taskview) | TaskView 1.53.0; PostgreSQL 17; Centrifugo notifications; quota 20 GiB; direct Pangolin/Newt loopback targets; native organization OIDC; logical database backup enabled |
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
 | Pelican Wings | https://panel.amphibian.network; API 23231; firewall enabled | /var/lib/pelican/wings | Node identity and token values omitted |
 | Plex | NixOS Plex ports; firewall disabled | /var/lib/plex | Hardware transcoding enabled |
@@ -76,6 +78,12 @@ Flake revision: `53a29ffea1acf9efe508b7266c08251285a6b241-dirty`.
 | seafile-redis | docker.io/library/redis:7.4.10-alpine@sha256:9702d01c1f10c3ea9f48211b4362e44f154ff02d063e6f7268eba804059f53bf | _None._ | `Compose private network` |
 | seafile | docker.io/seafileltd/seafile-pro-mc:13.0.25@sha256:82fa05a844303912066a7ded86864dbf6fb45273f08f6448a0842863beefabb4 | `127.0.0.1:23239:80/tcp` | `Compose private network` |
 | seafile-seasearch | docker.io/seafileltd/seasearch:1.0.4@sha256:192284f4f2fe7ca879fdfb8301dd0ebc6a5da6efaa4a99c53febfad8a75b7edc | _None._ | `Compose private network` |
+| taskview-api | docker.io/gimanhead/taskview-ce-api-server:1.53.0@sha256:faa371c81f46450f59453004c48cc3df60171fdb87e85ff21e7dc75fc59d07b8 | `127.0.0.1:23243:1401/tcp` | `Compose private network` |
+| taskview-centrifugo | docker.io/centrifugo/centrifugo:v6.9.6@sha256:3cfded0eb9216882dcb2a77256a89d185654b4e32294934f8de2935fff3c70ec | `127.0.0.1:23245:8000/tcp` | `Compose private network` |
+| taskview-database | docker.io/library/postgres:17.11@sha256:f4c66b820c6f974249089d3d16d86a3698eae11e8746eb6644b2271031e91232 | _None._ | `Compose private network` |
+| taskview-mcp | docker.io/gimanhead/taskview-ce-mcp:1.53.0@sha256:b2fbfdf5d7ee26d62bacec2a31930b115da60d939bee11429ab39fa5f86460d3 | `127.0.0.1:23244:3100/tcp` | `Compose private network` |
+| taskview-migration | docker.io/gimanhead/taskview-ce-db-migration:1.53.0@sha256:0bdc9ee77945429a3d9c6e1a8d146a33cc1f54b0c9146395cc4029103b111dfb | _None._ | `Compose private network` |
+| taskview-web | docker.io/gimanhead/taskview-ce-webapp:1.53.0@sha256:b0c2e84724d76f69ebe80f678fda956146a63339f46282c35a5ce96a7c12e5fc | `127.0.0.1:23242:80/tcp` | `Compose private network` |
 
 
 ## Storage and boot
@@ -103,9 +111,11 @@ Flake revision: `53a29ffea1acf9efe508b7266c08251285a6b241-dirty`.
 | /nix/persist | sd_pool/persist | zfs | `x-initrd.mount`, `zfsutil` | yes |
 | /secrets | /dev/disk/by-uuid/5c7e91bc-90a8-4990-b791-768c109cf769 | ext4 | `defaults` | no |
 | /storage/flash | flash_pool/flash/storage | zfs | `x-initrd.mount`, `zfsutil` | yes |
+| /storage/flash/actual-budget | flash_pool/flash/storage/actual-budget | zfs | `nofail` | no |
 | /storage/flash/immich | flash_pool/flash/storage/immich | zfs | `defaults` | no |
 | /storage/flash/paperless | flash_pool/flash/storage/paperless | zfs | `nofail` | no |
 | /storage/flash/seafile | flash_pool/flash/storage/seafile | zfs | `nofail` | no |
+| /storage/flash/taskview | flash_pool/flash/storage/taskview | zfs | `nofail` | no |
 | /storage/hdd | hdd_pool/hdd | zfs | `x-initrd.mount`, `zfsutil` | yes |
 | /storage/nvme | nvme_pool/nvme | zfs | `x-initrd.mount`, `zfsutil` | yes |
 | /storage/sata | sata_pool/sata | zfs | `x-initrd.mount`, `zfsutil` | yes |
@@ -161,11 +171,13 @@ that the same state is included in a backup.
 
 ### Source directories
 
+- `/storage/flash/actual-budget/.zfs/snapshot/borgmatic/data`
 - `/storage/flash/grapheneos-backups`
 - `/storage/flash/immich/.zfs/snapshot/borgmatic`
 - `/storage/flash/paperless/.zfs/snapshot/borgmatic`
 - `/storage/flash/seafile/.zfs/snapshot/borgmatic/backups`
 - `/storage/flash/seafile/.zfs/snapshot/borgmatic/shared`
+- `/storage/flash/taskview/backups`
 - `/var/lib/beszel/agent`
 - `/var/lib/pelican/wings/archives`
 - `/var/lib/pelican/wings/backups`
@@ -184,6 +196,7 @@ that the same state is included in a backup.
 Only secret option names are included; references, generated paths, and
 values are deliberately omitted.
 
+- `actualBudgetEnv`
 - `beszelAgentKeyFile`
 - `beszelAgentTokenFile`
 - `grapheneWebdavPassword`
@@ -194,6 +207,7 @@ values are deliberately omitted.
 - `pelicanWingsToken`
 - `seafileEnv`
 - `sshed25519HostKey`
+- `taskviewEnv`
 - `torrentWireguard`
 
 

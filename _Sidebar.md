@@ -21,6 +21,7 @@
     - [herobrine](Host-herobrine)
 - **Services**
   - [Catalog](Services)
+  - [Actual Budget](Service-Actual-Budget)
   - [Backup](Service-Backup)
   - [Beszel](Service-Beszel)
   - [Forgejo](Service-Forgejo)
@@ -38,6 +39,7 @@
   - [Pocket ID](Service-Pocket-ID)
   - [Seafile](Service-Seafile)
   - [Sunshine](Service-Sunshine)
+  - [TaskView](Service-TaskView)
   - [Torrent](Service-Torrent)
   - [WebDAV](Service-WebDAV)
 - **Operations**

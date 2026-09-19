@@ -10,6 +10,7 @@ and the host's network-exposure report before treating an endpoint as public.
 
 | Service | Category | Hosts | Configured endpoints |
 | --- | --- | --- | --- |
+| Actual Budget | finance | [warden](Host-warden) | [budget.shulker.link](https://budget.shulker.link) |
 | Borgmatic | backup | [enderdragon](Host-enderdragon), [shulker](Host-shulker), [warden](Host-warden) | `Hetzner Storage Box` |
 | Beszel agent | monitoring | [enderdragon](Host-enderdragon), [shulker](Host-shulker), [silverfish](Host-silverfish), [warden](Host-warden) | [monitor.shulker.link](https://monitor.shulker.link) |
 | Beszel hub | monitoring | [shulker](Host-shulker) | [monitor.shulker.link](https://monitor.shulker.link) |
@@ -38,6 +39,11 @@ and the host's network-exposure report before treating an endpoint as public.
 | SeaSearch | storage | [warden](Host-warden) | _None._ |
 | Steam | gaming | [endermite](Host-endermite), [phantom](Host-phantom), [wither](Host-wither) | _None._ |
 | Sunshine | gaming | [wither](Host-wither) | _None._ |
+| TaskView | collaboration | [warden](Host-warden) | [tasks.shulker.link](https://tasks.shulker.link) |
+| TaskView API | collaboration | [warden](Host-warden) | [tasks-api.shulker.link](https://tasks-api.shulker.link) |
+| TaskView PostgreSQL | storage | [warden](Host-warden) | _None._ |
+| TaskView Notifications | collaboration | [warden](Host-warden) | `wss://tasks-events.shulker.link/connection/websocket` |
+| TaskView MCP | automation | [warden](Host-warden) | [tasks-mcp.shulker.link/mcp](https://tasks-mcp.shulker.link/mcp) |
 | WebDAV (SFTPGo) | backup | [warden](Host-warden) | [127.0.0.1:23235](http://127.0.0.1:23235) |
 
 
@@ -52,12 +58,13 @@ and the host's network-exposure report before treating an endpoint as public.
 | [phantom](Host-phantom) | Steam |
 | [shulker](Host-shulker) | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Hermes WebUI, Newt, Nextcloud AIO, Pangolin, Pelican Panel, Pelican Wings, Pocket ID |
 | [silverfish](Host-silverfish) | Beszel agent, Home Assistant, Newt |
-| [warden](Host-warden) | Borgmatic, Beszel agent, Immich (server, OpenVINO ML, PostgreSQL, Valkey), Newt, Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg), Pelican Wings, Plex, qBittorrent, WebDAV (SFTPGo), Seafile Pro, Seafile MariaDB, Seafile Redis, SeaSearch, Seafile Notification, Seafile Metadata, OnlyOffice |
+| [warden](Host-warden) | Borgmatic, Beszel agent, Immich (server, OpenVINO ML, PostgreSQL, Valkey), Newt, Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg), Pelican Wings, Plex, qBittorrent, Actual Budget, TaskView, TaskView API, TaskView MCP, TaskView Notifications, TaskView PostgreSQL, WebDAV (SFTPGo), Seafile Pro, Seafile MariaDB, Seafile Redis, SeaSearch, Seafile Notification, Seafile Metadata, OnlyOffice |
 | [wither](Host-wither) | Ollama, Steam, Sunshine |
 
 
 ## Service runbooks
 
+- [Actual Budget](Service-Actual-Budget)
 - [Backup](Service-Backup)
 - [Beszel](Service-Beszel)
 - [Forgejo](Service-Forgejo)
@@ -75,6 +82,7 @@ and the host's network-exposure report before treating an endpoint as public.
 - [Pocket ID](Service-Pocket-ID)
 - [Seafile](Service-Seafile)
 - [Sunshine](Service-Sunshine)
+- [TaskView](Service-TaskView)
 - [Torrent](Service-Torrent)
 - [WebDAV](Service-WebDAV)
 
@@ -85,6 +93,13 @@ same host. Private component endpoints are intentionally omitted.
 
 | Host | Component | Depends on |
 | --- | --- | --- |
+| [warden](Host-warden) | Actual Budget | Borgmatic (consistent data snapshot) |
+| [warden](Host-warden) | Borgmatic | _None._ |
+| [warden](Host-warden) | TaskView | TaskView API (application API), Borgmatic (validated PostgreSQL dumps) |
+| [warden](Host-warden) | TaskView API | TaskView PostgreSQL (application data), TaskView Notifications (notification publishing) |
+| [warden](Host-warden) | TaskView PostgreSQL | _None._ |
+| [warden](Host-warden) | TaskView Notifications | _None._ |
+| [warden](Host-warden) | TaskView MCP | TaskView API (caller-scoped task operations) |
 | [warden](Host-warden) | Seafile Pro | Seafile MariaDB (application metadata), Seafile Redis (cache and coordination), SeaSearch (full-text search), Seafile Notification (real-time notifications), Seafile Metadata (extended metadata), OnlyOffice (browser Office editing), Borgmatic (writer-quiesced backup) |
 | [warden](Host-warden) | Seafile MariaDB | _None._ |
 | [warden](Host-warden) | Seafile Redis | _None._ |
@@ -92,7 +107,6 @@ same host. Private component endpoints are intentionally omitted.
 | [warden](Host-warden) | Seafile Notification | Seafile MariaDB (notification database), Seafile Pro (application events) |
 | [warden](Host-warden) | Seafile Metadata | Seafile MariaDB (file metadata), Seafile Redis (cache and event queue), Seafile Pro (shared object and configuration state) |
 | [warden](Host-warden) | OnlyOffice | _None._ |
-| [warden](Host-warden) | Borgmatic | _None._ |
 
 
 ## Cross-host dependencies
@@ -107,6 +121,8 @@ same host. Private component endpoints are intentionally omitted.
 | [shulker](Host-shulker) | Pelican Wings | node control | [panel.amphibian.network](https://panel.amphibian.network) |
 | [silverfish](Host-silverfish) | Newt | outbound tunnel | [proxy.shulker.link](https://proxy.shulker.link) |
 | [silverfish](Host-silverfish) | Beszel agent | metrics | [monitor.shulker.link](https://monitor.shulker.link) |
+| [warden](Host-warden) | Actual Budget | OIDC authentication | [sso.shulker.link](https://sso.shulker.link) |
+| [warden](Host-warden) | TaskView API | organization OIDC authentication | [sso.shulker.link](https://sso.shulker.link) |
 | [warden](Host-warden) | Newt | outbound tunnel | [proxy.shulker.link](https://proxy.shulker.link) |
 | [warden](Host-warden) | Beszel agent | metrics | [monitor.shulker.link](https://monitor.shulker.link) |
 | [warden](Host-warden) | Pelican Wings | node control | [panel.amphibian.network](https://panel.amphibian.network) |
