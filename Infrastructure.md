@@ -7,7 +7,7 @@ each diagram stays readable. Use [Fleet](Fleet) for machine roles,
 [Services](Services) for service placement, and
 [Public services](Public-Services) for the tabular Pangolin inventory.
 
-Pangolin: Sanitized Pangolin snapshot collected at `2026-09-18T22:35:35Z`.
+Pangolin: Sanitized Pangolin snapshot collected at `2026-09-19T10:10:10Z`.
 
 ## Local component dependencies
 
