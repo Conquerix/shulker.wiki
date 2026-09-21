@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `945590cb4e22f583f0c613060f99361230f89fdf-dirty`.
+Flake revision: `f08f6c45580ce47b6668c9b0d7c788beddeb5d35-dirty`.
 
 ## System
 
@@ -18,7 +18,7 @@ Flake revision: `945590cb4e22f583f0c613060f99361230f89fdf-dirty`.
 | NixOS state version | 22.05 |
 | Time zone | Europe/Paris |
 | Enabled profiles | `server` |
-| Enabled modules | `actual-budget`, `backup`, `beszel.agent`, `containers`, `immich`, `impermanence`, `newt`, `paperless`, `pelican.wings`, `plex`, `seafile`, `taskview`, `torrent`, `webdav` |
+| Enabled modules | `actual-budget`, `backup`, `beszel.agent`, `containers`, `immich`, `impermanence`, `kitchenowl`, `newt`, `paperless`, `pelican.wings`, `plex`, `seafile`, `taskview`, `torrent`, `webdav` |
 | Normal users | `conquerix` |
 | Mutable users | no |
 
@@ -32,6 +32,7 @@ Flake revision: `945590cb4e22f583f0c613060f99361230f89fdf-dirty`.
 | Immich | https://photos.shulker.link via 127.0.0.1:23237 | /storage/flash/immich (flash_pool/flash/storage/immich) | Quota 1536 GiB; upload-managed library; Immich server, OpenVINO ML, PostgreSQL, and Valkey; Quick Sync; first-admin setup disabled; snapshot backup enabled |
 | Paperless-ngx | https://documents.shulker.link via 127.0.0.1:23238 | /storage/flash/paperless (flash_pool/flash/storage/paperless) | Version 3.0.5; quota 500 GiB; OCR fra+eng+deu; French search stemming; Office conversion with Tika and Gotenberg; Pocket ID for normal login; exactly one password-capable native break-glass administrator; Pangolin-authenticated /admin; administrator-only public /share bearer links; 90-day trash; snapshot backup enabled; scanner listener disabled |
 | Seafile Pro 13.0.25 | https://files.shulker.link via 127.0.0.1:23239; OnlyOffice https://office.shulker.link via 127.0.0.1:23240; Notification https://files.shulker.link/notification via 127.0.0.1:23241 | /storage/flash/seafile (flash_pool/flash/storage/seafile) | 1.5 TiB quota; Pocket ID OIDC; 3 named users maximum; Initial owner-only OAuth enrollment has one native plus one OAuth user initially; the reviewed transition has one native plus two OAuth users after second-user enrollment and no fourth user, with no OIDC secret rotation or 1Password edit during second-user enrollment; password-protected public download/upload links with 7-day default and 30-day maximum expiry; Immich exclusively owns photo/video originals; writer-quiesced Borgmatic snapshot coverage enabled |
+| KitchenOwl | https://kitchen.shulker.link via 127.0.0.1:23247 | /storage/flash/kitchenowl (flash_pool/flash/storage/kitchenowl) | Pocket ID only; restricted household login; quota 10 GiB; snapshot backup enabled |
 | Actual Budget | https://budget.shulker.link via 127.0.0.1:23246 | /storage/flash/actual-budget (flash_pool/flash/storage/actual-budget) | Pocket ID only; manual additional users; quota 10 GiB; snapshot backup enabled |
 | TaskView | https://tasks.shulker.link; API https://tasks-api.shulker.link; MCP https://tasks-mcp.shulker.link/mcp; Notifications wss://tasks-events.shulker.link/connection/websocket | /storage/flash/taskview (flash_pool/flash/storage/taskview) | TaskView 1.53.0; PostgreSQL 17; Centrifugo notifications; quota 20 GiB; direct Pangolin/Newt loopback targets; native organization OIDC; logical database backup enabled |
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
@@ -113,6 +114,7 @@ Flake revision: `945590cb4e22f583f0c613060f99361230f89fdf-dirty`.
 | /storage/flash | flash_pool/flash/storage | zfs | `x-initrd.mount`, `zfsutil` | yes |
 | /storage/flash/actual-budget | flash_pool/flash/storage/actual-budget | zfs | `nofail` | no |
 | /storage/flash/immich | flash_pool/flash/storage/immich | zfs | `defaults` | no |
+| /storage/flash/kitchenowl | flash_pool/flash/storage/kitchenowl | zfs | `nofail` | no |
 | /storage/flash/paperless | flash_pool/flash/storage/paperless | zfs | `nofail` | no |
 | /storage/flash/seafile | flash_pool/flash/storage/seafile | zfs | `nofail` | no |
 | /storage/flash/taskview | flash_pool/flash/storage/taskview | zfs | `nofail` | no |
@@ -174,6 +176,7 @@ that the same state is included in a backup.
 - `/storage/flash/actual-budget/.zfs/snapshot/borgmatic/data`
 - `/storage/flash/grapheneos-backups`
 - `/storage/flash/immich/.zfs/snapshot/borgmatic`
+- `/storage/flash/kitchenowl/.zfs/snapshot/borgmatic/data`
 - `/storage/flash/paperless/.zfs/snapshot/borgmatic`
 - `/storage/flash/seafile/.zfs/snapshot/borgmatic/backups`
 - `/storage/flash/seafile/.zfs/snapshot/borgmatic/shared`
@@ -202,6 +205,7 @@ values are deliberately omitted.
 - `grapheneWebdavPassword`
 - `hetznerBorgPassword`
 - `immichEnv`
+- `kitchenowlEnv`
 - `newtEnv`
 - `paperlessEnv`
 - `pelicanWingsToken`

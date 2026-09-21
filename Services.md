@@ -20,6 +20,7 @@ and the host's network-exposure report before treating an endpoint as public.
 | Hermes WebUI | automation | [shulker](Host-shulker) | [hermes.shulker.link](https://hermes.shulker.link) |
 | Home Assistant | automation | [silverfish](Host-silverfish) | _None._ |
 | Immich (server, OpenVINO ML, PostgreSQL, Valkey) | media | [warden](Host-warden) | [photos.shulker.link](https://photos.shulker.link) |
+| KitchenOwl | household | [warden](Host-warden) | [kitchen.shulker.link](https://kitchen.shulker.link) |
 | Newt | edge | [enderdragon](Host-enderdragon), [shulker](Host-shulker), [silverfish](Host-silverfish), [warden](Host-warden) | [proxy.shulker.link](https://proxy.shulker.link) |
 | Nextcloud AIO | collaboration | [shulker](Host-shulker) | _None._ |
 | Ollama | ai | [wither](Host-wither) | _None._ |
@@ -58,7 +59,7 @@ and the host's network-exposure report before treating an endpoint as public.
 | [phantom](Host-phantom) | Steam |
 | [shulker](Host-shulker) | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Hermes WebUI, Newt, Nextcloud AIO, Pangolin, Pelican Panel, Pelican Wings, Pocket ID |
 | [silverfish](Host-silverfish) | Beszel agent, Home Assistant, Newt |
-| [warden](Host-warden) | Borgmatic, Beszel agent, Immich (server, OpenVINO ML, PostgreSQL, Valkey), Newt, Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg), Pelican Wings, Plex, qBittorrent, Actual Budget, TaskView, TaskView API, TaskView MCP, TaskView Notifications, TaskView PostgreSQL, WebDAV (SFTPGo), Seafile Pro, Seafile MariaDB, Seafile Redis, SeaSearch, Seafile Notification, Seafile Metadata, OnlyOffice |
+| [warden](Host-warden) | Borgmatic, Beszel agent, Immich (server, OpenVINO ML, PostgreSQL, Valkey), Newt, Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg), Pelican Wings, Plex, qBittorrent, KitchenOwl, Actual Budget, TaskView, TaskView API, TaskView MCP, TaskView Notifications, TaskView PostgreSQL, WebDAV (SFTPGo), Seafile Pro, Seafile MariaDB, Seafile Redis, SeaSearch, Seafile Notification, Seafile Metadata, OnlyOffice |
 | [wither](Host-wither) | Ollama, Steam, Sunshine |
 
 
@@ -72,6 +73,7 @@ and the host's network-exposure report before treating an endpoint as public.
 - [Hermes Agent](Service-Hermes-Agent)
 - [Home Assistant](Service-Home-Assistant)
 - [Immich](Service-Immich)
+- [KitchenOwl](Service-KitchenOwl)
 - [Newt](Service-Newt)
 - [Nextcloud](Service-Nextcloud)
 - [Ollama](Service-Ollama)
@@ -93,8 +95,9 @@ same host. Private component endpoints are intentionally omitted.
 
 | Host | Component | Depends on |
 | --- | --- | --- |
-| [warden](Host-warden) | Actual Budget | Borgmatic (consistent data snapshot) |
+| [warden](Host-warden) | KitchenOwl | Borgmatic (consistent data snapshot) |
 | [warden](Host-warden) | Borgmatic | _None._ |
+| [warden](Host-warden) | Actual Budget | Borgmatic (consistent data snapshot) |
 | [warden](Host-warden) | TaskView | TaskView API (application API), Borgmatic (validated PostgreSQL dumps) |
 | [warden](Host-warden) | TaskView API | TaskView PostgreSQL (application data), TaskView Notifications (notification publishing) |
 | [warden](Host-warden) | TaskView PostgreSQL | _None._ |
@@ -121,6 +124,7 @@ same host. Private component endpoints are intentionally omitted.
 | [shulker](Host-shulker) | Pelican Wings | node control | [panel.amphibian.network](https://panel.amphibian.network) |
 | [silverfish](Host-silverfish) | Newt | outbound tunnel | [proxy.shulker.link](https://proxy.shulker.link) |
 | [silverfish](Host-silverfish) | Beszel agent | metrics | [monitor.shulker.link](https://monitor.shulker.link) |
+| [warden](Host-warden) | KitchenOwl | OIDC authentication | [sso.shulker.link](https://sso.shulker.link) |
 | [warden](Host-warden) | Actual Budget | OIDC authentication | [sso.shulker.link](https://sso.shulker.link) |
 | [warden](Host-warden) | TaskView API | organization OIDC authentication | [sso.shulker.link](https://sso.shulker.link) |
 | [warden](Host-warden) | Newt | outbound tunnel | [proxy.shulker.link](https://proxy.shulker.link) |

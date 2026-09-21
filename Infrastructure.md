@@ -7,7 +7,7 @@ each diagram stays readable. Use [Fleet](Fleet) for machine roles,
 [Services](Services) for service placement, and
 [Public services](Public-Services) for the tabular Pangolin inventory.
 
-Pangolin: Sanitized Pangolin snapshot collected at `2026-09-19T16:58:55Z`.
+Pangolin: Sanitized Pangolin snapshot collected at `2026-09-21T10:50:20Z`.
 
 ## Local component dependencies
 
@@ -25,8 +25,9 @@ flowchart LR
 
 
 subgraph local_host_warden["warden local components"]
-  local_service_warden_actual_budget["Actual Budget"]:::component
+  local_service_warden_kitchenowl["KitchenOwl"]:::component
           local_service_warden_backup["Borgmatic"]:::component
+          local_service_warden_actual_budget["Actual Budget"]:::component
           local_service_warden_taskview["TaskView"]:::component
           local_service_warden_taskview_api["TaskView API"]:::component
           local_service_warden_taskview_database["TaskView PostgreSQL"]:::component
@@ -40,7 +41,8 @@ subgraph local_host_warden["warden local components"]
           local_service_warden_seafile_metadata["Seafile Metadata"]:::component
           local_service_warden_seafile_onlyoffice["OnlyOffice"]:::component
 end
-local_service_warden_actual_budget -->|consistent data snapshot| local_service_warden_backup
+local_service_warden_kitchenowl -->|consistent data snapshot| local_service_warden_backup
+        local_service_warden_actual_budget -->|consistent data snapshot| local_service_warden_backup
         local_service_warden_taskview -->|application API| local_service_warden_taskview_api
         local_service_warden_taskview_api -->|application data| local_service_warden_taskview_database
         local_service_warden_taskview_api -->|notification publishing| local_service_warden_taskview_events
@@ -97,6 +99,7 @@ host_shulker -. "Beszel agent: metrics" .-> endpoint_https___monitor_shulker_lin
 host_shulker -. "Pelican Wings: node control" .-> endpoint_https___panel_amphibian_network
 host_silverfish -. "Newt: outbound tunnel" .-> endpoint_https___proxy_shulker_link
 host_silverfish -. "Beszel agent: metrics" .-> endpoint_https___monitor_shulker_link
+host_warden -. "KitchenOwl: OIDC authentication" .-> endpoint_https___sso_shulker_link
 host_warden -. "Actual Budget: OIDC authentication" .-> endpoint_https___sso_shulker_link
 host_warden -. "TaskView API: organization OIDC authentication" .-> endpoint_https___sso_shulker_link
 host_warden -. "Newt: outbound tunnel" .-> endpoint_https___proxy_shulker_link
@@ -178,6 +181,10 @@ pangolin_resource_trivial_red_hills_salamander -->|Pangolin| pangolin_site_wicke
     internet --> pangolin_resource_dependable_gopher_tortoise
 pangolin_resource_dependable_gopher_tortoise -->|Pangolin| pangolin_site_left_long_tailed_pocket_mouse
 
+    pangolin_resource_scientific_anilius["kitchen.shulker.link<br/><small>KitchenOwl</small>"]:::public
+    internet --> pangolin_resource_scientific_anilius
+pangolin_resource_scientific_anilius -->|Pangolin| pangolin_site_creepy_hog_badger
+
     pangolin_resource_fantastic_chinese_hamster["monitor.shulker.link<br/><small>Beszel</small>"]:::public
     internet --> pangolin_resource_fantastic_chinese_hamster
 pangolin_resource_fantastic_chinese_hamster -->|Pangolin| pangolin_site_wicked_greater_mole_rat
@@ -243,7 +250,7 @@ pangolin_resource_low_giant_girdled_lizard -->|Pangolin| pangolin_site_wicked_gr
 | [phantom](Host-phantom) | desktop | x86_64-linux | 1 |
 | [shulker](Host-shulker) | server | x86_64-linux | 13 |
 | [silverfish](Host-silverfish) | server | x86_64-linux | 3 |
-| [warden](Host-warden) | server | x86_64-linux | 22 |
+| [warden](Host-warden) | server | x86_64-linux | 23 |
 | [wither](Host-wither) | desktop | x86_64-linux | 3 |
 | [herobrine](Host-herobrine) | darwin | aarch64-darwin | 0 |
 

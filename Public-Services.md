@@ -6,7 +6,7 @@ This page is generated from the sanitized Pangolin Integration API snapshot.
 It intentionally documents public routing without publishing internal target
 addresses, ports, private resources, policies, identities, or credentials.
 
-Snapshot: `2026-09-19T16:58:55Z`.
+Snapshot: `2026-09-21T10:50:20Z`.
 
 ## Sites
 
@@ -31,6 +31,7 @@ Snapshot: `2026-09-19T16:58:55Z`.
 | [files.shulker.link](http://files.shulker.link) | Seafile | http | yes | Warden |
 | [git.amphibian.network](http://git.amphibian.network) | Forgejo | http | yes | Shulker |
 | [home.shulker.link](http://home.shulker.link) | Home Assistant | http | yes | Silverfish |
+| [kitchen.shulker.link](http://kitchen.shulker.link) | KitchenOwl | http | yes | Warden |
 | [monitor.shulker.link](http://monitor.shulker.link) | Beszel | http | yes | Shulker |
 | [office.shulker.link](http://office.shulker.link) | OnlyOffice | http | yes | Warden |
 | [panel.amphibian.network](http://panel.amphibian.network) | Pelican Panel | http | yes | Shulker |

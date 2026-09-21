@@ -12,7 +12,7 @@ warning, and recovery information.
 | [guardian](Host-guardian) | `x86_64-linux` | _None._ | no | no |
 | [shulker](Host-shulker) | `x86_64-linux` | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Hermes WebUI, Newt, Nextcloud AIO, Pangolin, Pelican Panel, Pelican Wings, Pocket ID | yes | yes |
 | [silverfish](Host-silverfish) | `x86_64-linux` | Beszel agent, Home Assistant, Newt | no | yes |
-| [warden](Host-warden) | `x86_64-linux` | Borgmatic, Beszel agent, Immich (server, OpenVINO ML, PostgreSQL, Valkey), Newt, Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg), Pelican Wings, Plex, qBittorrent, Actual Budget, TaskView, TaskView API, TaskView MCP, TaskView Notifications, TaskView PostgreSQL, WebDAV (SFTPGo), Seafile Pro, Seafile MariaDB, Seafile Redis, SeaSearch, Seafile Notification, Seafile Metadata, OnlyOffice | yes | yes |
+| [warden](Host-warden) | `x86_64-linux` | Borgmatic, Beszel agent, Immich (server, OpenVINO ML, PostgreSQL, Valkey), Newt, Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg), Pelican Wings, Plex, qBittorrent, KitchenOwl, Actual Budget, TaskView, TaskView API, TaskView MCP, TaskView Notifications, TaskView PostgreSQL, WebDAV (SFTPGo), Seafile Pro, Seafile MariaDB, Seafile Redis, SeaSearch, Seafile Notification, Seafile Metadata, OnlyOffice | yes | yes |
 
 
 Use [Fleet](Fleet) for desktops and Darwin machines, or [Operations](Operations)

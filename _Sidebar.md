@@ -29,6 +29,7 @@
   - [Hermes Agent](Service-Hermes-Agent)
   - [Home Assistant](Service-Home-Assistant)
   - [Immich](Service-Immich)
+  - [KitchenOwl](Service-KitchenOwl)
   - [Newt](Service-Newt)
   - [Nextcloud](Service-Nextcloud)
   - [Ollama](Service-Ollama)
