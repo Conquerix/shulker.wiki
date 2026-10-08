@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `f08f6c45580ce47b6668c9b0d7c788beddeb5d35-dirty`.
+Flake revision: `12983d6483b6d3ce744d90b296505fd450d2016c-dirty`.
 
 ## System
 
@@ -18,7 +18,7 @@ Flake revision: `f08f6c45580ce47b6668c9b0d7c788beddeb5d35-dirty`.
 | NixOS state version | 22.05 |
 | Time zone | Europe/Paris |
 | Enabled profiles | `server` |
-| Enabled modules | `backup`, `beszel.agent`, `containers`, `impermanence`, `newt`, `pelican.wings` |
+| Enabled modules | `backup`, `beszel.agent`, `containers`, `impermanence`, `newt`, `openhands.worker`, `pelican.wings` |
 | Normal users | `conquerix` |
 | Mutable users | no |
 
@@ -29,6 +29,7 @@ Flake revision: `f08f6c45580ce47b6668c9b0d7c788beddeb5d35-dirty`.
 | --- | --- | --- | --- |
 | Borgmatic | Hetzner Storage Box u515568-sub3 | /var/lib/borgmatic | Scheduled encrypted backups |
 | Beszel agent | https://monitor.shulker.link | /var/lib/beszel/agent | Filesystems: /nix__Nix Store,/nix/persist__Persistent Partition |
+| OpenHands Worker | 127.0.0.1:23249 | /var/lib/openhands | Isolated coding project; private consistent backups |
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
 | Pelican Wings | https://panel.amphibian.network; API 23231; firewall enabled | /var/lib/pelican/wings | Node identity and token values omitted |
 
@@ -51,7 +52,9 @@ Flake revision: `f08f6c45580ce47b6668c9b0d7c788beddeb5d35-dirty`.
 
 ### OCI containers
 
-_None._
+| Container | Image | Published ports | Network mode |
+| --- | --- | --- | --- |
+| openhands-worker | ghcr.io/openhands/agent-server:1.53.0-python@sha256:f06349398c7ed8861e863b542252c3abb85ff6f06445c456fd21859e2b76e718 | `127.0.0.1:23249:8000` | _None._ |
 
 
 ## Storage and boot
@@ -87,12 +90,15 @@ Persistence root: `/nix/persist`.
 - `/etc/nixos`
 - `/etc/secrets`
 - `/root/.ssh`
+- `/srv/openhands/projects/shulker`
 - `/var/lib/acme`
 - `/var/lib/beszel/agent`
 - `/var/lib/bluetooth`
 - `/var/lib/borgmatic`
 - `/var/lib/docker`
 - `/var/lib/nixos`
+- `/var/lib/openhands`
+- `/var/lib/openhands-backups`
 - `/var/lib/opnix`
 - `/var/lib/pelican/wings/archives`
 - `/var/lib/pelican/wings/backups`
@@ -126,6 +132,7 @@ that the same state is included in a backup.
 ### Source directories
 
 - `/var/lib/beszel/agent`
+- `/var/lib/openhands-backups`
 - `/var/lib/pelican/wings/archives`
 - `/var/lib/pelican/wings/backups`
 
@@ -146,6 +153,7 @@ values are deliberately omitted.
 - `beszelAgentTokenFile`
 - `hetznerBorgPassword`
 - `newtEnv`
+- `openhandsWorkerEnv`
 - `pelicanWingsToken`
 - `sshed25519HostKey`
 

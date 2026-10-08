@@ -7,7 +7,7 @@ each diagram stays readable. Use [Fleet](Fleet) for machine roles,
 [Services](Services) for service placement, and
 [Public services](Public-Services) for the tabular Pangolin inventory.
 
-Pangolin: Sanitized Pangolin snapshot collected at `2026-10-05T12:40:03Z`.
+Pangolin: Sanitized Pangolin snapshot collected at `2026-10-08T13:11:35Z`.
 
 ## Local component dependencies
 
@@ -129,7 +129,7 @@ host_enderdragon["enderdragon<br/><small>server</small>"]:::host
 host_shulker["shulker<br/><small>server</small>"]:::host
 host_silverfish["silverfish<br/><small>server</small>"]:::host
 host_warden["warden<br/><small>server</small>"]:::host
-    pangolin_site_impractical_barbados_threadsnake["Enderdragon<br/><small>offline or unknown</small>"]:::site
+    pangolin_site_impractical_barbados_threadsnake["Enderdragon<br/><small>online</small>"]:::site
 pangolin_site_impractical_barbados_threadsnake -. "Newt" .-> host_enderdragon
 
 
@@ -157,9 +157,21 @@ pangolin_resource_splendid_frosted_flatwoods_salamander -->|Pangolin| pangolin_s
     internet --> pangolin_resource_mountainous_lampropeltis_calligaster_rhombomaculata
 pangolin_resource_mountainous_lampropeltis_calligaster_rhombomaculata -->|Pangolin| pangolin_site_creepy_hog_badger
 
+    pangolin_resource_zulip_trial["chat.shulker.link<br/><small>Zulip Trial</small>"]:::public
+    internet --> pangolin_resource_zulip_trial
+pangolin_resource_zulip_trial -->|Pangolin| pangolin_site_wicked_greater_mole_rat
+
     pangolin_resource_evergreen_cliff_chipmunk["cloud.amphibian.network<br/><small>Nextcloud</small>"]:::public
     internet --> pangolin_resource_evergreen_cliff_chipmunk
 pangolin_resource_evergreen_cliff_chipmunk -->|Pangolin| pangolin_site_wicked_greater_mole_rat
+
+    pangolin_resource_openhands_canvas["code.shulker.link<br/><small>OpenHands Canvas</small>"]:::public
+    internet --> pangolin_resource_openhands_canvas
+pangolin_resource_openhands_canvas -->|Pangolin| pangolin_site_wicked_greater_mole_rat
+
+    pangolin_resource_openhands_worker["coding-api.shulker.link<br/><small>OpenHands Agent Server</small>"]:::public
+    internet --> pangolin_resource_openhands_worker
+pangolin_resource_openhands_worker -->|Pangolin| pangolin_site_impractical_barbados_threadsnake
 
     pangolin_resource_fitting_amphisbaena_microcephala["documents.shulker.link<br/><small>Paperless</small>"]:::public
     internet --> pangolin_resource_fitting_amphisbaena_microcephala
@@ -244,11 +256,11 @@ pangolin_resource_low_giant_girdled_lizard -->|Pangolin| pangolin_site_wicked_gr
 
 | Host | Kind | Platform | Services |
 | --- | --- | --- | ---: |
-| [enderdragon](Host-enderdragon) | server | x86_64-linux | 4 |
+| [enderdragon](Host-enderdragon) | server | x86_64-linux | 5 |
 | [endermite](Host-endermite) | desktop | x86_64-linux | 1 |
 | [guardian](Host-guardian) | server | x86_64-linux | 0 |
 | [phantom](Host-phantom) | desktop | x86_64-linux | 1 |
-| [shulker](Host-shulker) | server | x86_64-linux | 13 |
+| [shulker](Host-shulker) | server | x86_64-linux | 17 |
 | [silverfish](Host-silverfish) | server | x86_64-linux | 3 |
 | [warden](Host-warden) | server | x86_64-linux | 23 |
 | [wither](Host-wither) | desktop | x86_64-linux | 3 |

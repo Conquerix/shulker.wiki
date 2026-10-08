@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `f08f6c45580ce47b6668c9b0d7c788beddeb5d35-dirty`.
+Flake revision: `12983d6483b6d3ce744d90b296505fd450d2016c-dirty`.
 
 ## System
 
@@ -18,7 +18,7 @@ Flake revision: `f08f6c45580ce47b6668c9b0d7c788beddeb5d35-dirty`.
 | NixOS state version | 22.05 |
 | Time zone | Europe/Paris |
 | Enabled profiles | `server` |
-| Enabled modules | `backup`, `beszel.agent`, `beszel.hub`, `containers`, `forgejo`, `git-pages`, `hermes-agent`, `impermanence`, `newt`, `nextcloud`, `pangolin`, `pelican.panel`, `pelican.wings`, `pocket-id` |
+| Enabled modules | `backup`, `beszel.agent`, `beszel.hub`, `containers`, `forgejo`, `git-pages`, `hermes-agent`, `hermes-trial`, `impermanence`, `newt`, `nextcloud`, `openhands.broker`, `openhands.frontend`, `pangolin`, `pelican.panel`, `pelican.wings`, `pocket-id`, `zulip` |
 | Normal users | `conquerix` |
 | Mutable users | no |
 
@@ -32,6 +32,10 @@ Flake revision: `f08f6c45580ce47b6668c9b0d7c788beddeb5d35-dirty`.
 | Beszel hub | https://monitor.shulker.link via 127.0.0.1:23232 | /var/lib/beszel/hub | Local monitoring hub |
 | Forgejo | https://git.amphibian.network via 127.0.0.1:23233 | /var/lib/forgejo | Scheduled Forgejo dumps enabled |
 | Git Pages | amphibian-website: 127.0.0.1:23240 from https://git.amphibian.network/Amphibian/website.git@main | /var/lib/git-pages | Static sites synchronized from Git |
+| Hermes Trial | Overseer Zulip gateway; no inbound host port | /var/lib/hermes-trial/overseer | Isolated opt-in trial; no host administration |
+| OpenHands Canvas | https://code.shulker.link/canvas/ via 127.0.0.1:23250 |  | Private static frontend |
+| OpenHands Broker | Unix socket for Overseer | /var/lib/openhands-broker | No backend credential in Hermes |
+| Zulip | https://chat.shulker.link via 127.0.0.1:23248 | /var/lib/zulip-trial | Native OIDC; trial stack |
 | Hermes Agent | Telegram gateway; no published host port | /var/lib/hermes | Containerized agent |
 | Hermes WebUI | https://hermes.shulker.link via 127.0.0.1:23234 | /var/lib/hermes/.hermes/webui | Community WebUI and native client backend; password authentication required |
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
@@ -66,6 +70,7 @@ Flake revision: `f08f6c45580ce47b6668c9b0d7c788beddeb5d35-dirty`.
 | git-pages-amphibian-website-sync | registry.k8s.io/git-sync/git-sync:v4.0.0@sha256:ad48c2dd8f5ae73e783c4a55bedb4cc13d51d347d157e6564c4debfd0fbd429d | _None._ | _None._ |
 | git-pages-amphibian-website-web | docker.io/library/nginx:alpine@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752 | `127.0.0.1:23240:80/tcp` | _None._ |
 | hermes-agent | docker.io/nousresearch/hermes-agent:latest | _None._ | _None._ |
+| hermes-overseer | docker.io/nousresearch/hermes-agent:v2026.9.24@sha256:fca358f12efd65bfaaca05884166f15c0e2788375ca30d77061ac1ebc96452b7 | _None._ | _None._ |
 | hermes-webui | ghcr.io/nesquena/hermes-webui:latest | `127.0.0.1:23234:8787/tcp` | _None._ |
 | nextcloud-aio-mastercontainer | ghcr.io/nextcloud-releases/all-in-one:latest | `127.0.0.1:23239:8080/tcp` | `--network=nextcloud-aio` |
 | pangolin | docker.io/fosrl/pangolin:ee-latest@sha256:664263615d0c9042d0d8e9927b7aae938cd1f9dcf524252167314656c9ed425b | _None._ | `--network=pangolin` |
@@ -115,7 +120,10 @@ Persistence root: `/nix/persist`.
 - `/var/lib/forgejo`
 - `/var/lib/git-pages`
 - `/var/lib/hermes`
+- `/var/lib/hermes-trial/overseer`
 - `/var/lib/nixos`
+- `/var/lib/openhands-backups`
+- `/var/lib/openhands-broker`
 - `/var/lib/opnix`
 - `/var/lib/pangolin`
 - `/var/lib/pelican/panel/data`
@@ -126,6 +134,7 @@ Persistence root: `/nix/persist`.
 - `/var/lib/pelican/wings/volumes`
 - `/var/lib/pocket-id`
 - `/var/lib/systemd/coredump`
+- `/var/lib/zulip-trial`
 - `/var/log`
 
 
@@ -158,11 +167,14 @@ that the same state is included in a backup.
 - `/var/lib/forgejo/dump`
 - `/var/lib/git-pages`
 - `/var/lib/hermes`
+- `/var/lib/hermes-trial/overseer`
+- `/var/lib/openhands-backups`
 - `/var/lib/pangolin`
 - `/var/lib/pelican/panel`
 - `/var/lib/pelican/wings/archives`
 - `/var/lib/pelican/wings/backups`
 - `/var/lib/pocket-id`
+- `/var/lib/zulip-trial/backups`
 
 
 ### SQLite databases
@@ -186,14 +198,17 @@ values are deliberately omitted.
 - `forgejoSMTPPassword`
 - `forgejoSecretKey`
 - `hermesAgentEnv`
+- `hermesOverseerEnv`
 - `hermesWebUiEnv`
 - `hetznerBorgPassword`
 - `newtEnv`
+- `openhandsBrokerKey`
 - `pelicanWingsToken`
 - `pocketIdEncryptionKey`
 - `pocketIdMaxminLicenseKey`
 - `pocketIdSMTPPassword`
 - `sshed25519HostKey`
+- `zulipTrialSecrets`
 
 
 ## Generated observations

@@ -6,13 +6,13 @@ This page is generated from the sanitized Pangolin Integration API snapshot.
 It intentionally documents public routing without publishing internal target
 addresses, ports, private resources, policies, identities, or credentials.
 
-Snapshot: `2026-10-05T12:40:03Z`.
+Snapshot: `2026-10-08T13:11:35Z`.
 
 ## Sites
 
 | Site | Type | Status |
 | --- | --- | --- |
-| Enderdragon | newt | offline or unknown |
+| Enderdragon | newt | online |
 | Shulker | newt | online |
 | Silverfish | newt | offline or unknown |
 | Warden | newt | online |
@@ -25,7 +25,10 @@ Snapshot: `2026-10-05T12:40:03Z`.
 | [aio.amphibian.network](http://aio.amphibian.network) | Nextcloud-aio | http | yes | Shulker |
 | [amphibian.network](http://amphibian.network) | Main Website | http | yes | Shulker |
 | [budget.shulker.link](http://budget.shulker.link) | Actual Budget | http | yes | Warden |
+| [chat.shulker.link](http://chat.shulker.link) | Zulip Trial | http | yes | Shulker |
 | [cloud.amphibian.network](http://cloud.amphibian.network) | Nextcloud | http | yes | Shulker |
+| [code.shulker.link](http://code.shulker.link) | OpenHands Canvas | http | yes | Shulker |
+| [coding-api.shulker.link](http://coding-api.shulker.link) | OpenHands Agent Server | http | yes | Enderdragon |
 | [documents.shulker.link](http://documents.shulker.link) | Paperless | http | yes | Warden |
 | [enderdragon-wings.shulker.link](http://enderdragon-wings.shulker.link) | Enderdragon wings | http | yes | Enderdragon |
 | [files.shulker.link](http://files.shulker.link) | Seafile | http | yes | Warden |

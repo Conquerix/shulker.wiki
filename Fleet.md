@@ -7,12 +7,12 @@ including machines that do not use the server profile.
 
 | Host | Role | Platform | Profiles | Modules | Services |
 | --- | --- | --- | --- | --- | --- |
-| [enderdragon](Host-enderdragon) | server | `x86_64-linux` | `server` | 6 | 4 |
+| [enderdragon](Host-enderdragon) | server | `x86_64-linux` | `server` | 7 | 5 |
 | [endermite](Host-endermite) | desktop | `x86_64-linux` | `desktop` | 3 | 1 |
 | [guardian](Host-guardian) | server | `x86_64-linux` | `server` | 2 | 0 |
 | [herobrine](Host-herobrine) | darwin | `aarch64-darwin` | `macbook` | 0 | 0 |
 | [phantom](Host-phantom) | desktop | `x86_64-linux` | `desktop` | 3 | 1 |
-| [shulker](Host-shulker) | server | `x86_64-linux` | `server` | 14 | 13 |
+| [shulker](Host-shulker) | server | `x86_64-linux` | `server` | 18 | 17 |
 | [silverfish](Host-silverfish) | server | `x86_64-linux` | `server` | 5 | 3 |
 | [warden](Host-warden) | server | `x86_64-linux` | `server` | 15 | 23 |
 | [wither](Host-wither) | desktop | `x86_64-linux` | `desktop` | 6 | 3 |
