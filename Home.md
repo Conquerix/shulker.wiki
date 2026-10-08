@@ -14,9 +14,9 @@ service catalog, then use the detailed host reports for machine-level work.
 | NixOS servers | 5 |
 | NixOS desktops | 3 |
 | Darwin hosts | 1 |
-| Configured service instances | 48 |
+| Configured service instances | 49 |
 | Pangolin sites online | 3 / 4 |
-| Published Pangolin resources | 27 |
+| Published Pangolin resources | 28 |
 
 ## Table of contents
 
@@ -46,6 +46,7 @@ service catalog, then use the detailed host reports for machine-level work.
 - [Newt](Service-Newt)
 - [Nextcloud](Service-Nextcloud)
 - [Ollama](Service-Ollama)
+- [OmniRoute](Service-OmniRoute)
 - [OpenHands](Service-OpenHands)
 - [Pangolin](Service-Pangolin)
 - [Paperless](Service-Paperless)
@@ -78,4 +79,4 @@ collector. Generated pages should be changed through
 [Conquerix/shulker](https://github.com/Conquerix/shulker), not edited in the
 Wiki.
 
-Flake revision: `9dcdc0ba22e17d6c3ff2fb70ee2c808a017302be-dirty`. Pangolin snapshot: `2026-10-08T16:13:25Z`.
+Flake revision: `974365ae8cf4405613c301c7bd9e4c0c1c11bfe8-dirty`. Pangolin snapshot: `2026-10-08T18:39:21Z`.

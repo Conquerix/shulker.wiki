@@ -23,6 +23,7 @@ and the host's network-exposure report before treating an endpoint as public.
 | Newt | edge | [enderdragon](Host-enderdragon), [shulker](Host-shulker), [silverfish](Host-silverfish), [warden](Host-warden) | [proxy.shulker.link](https://proxy.shulker.link) |
 | Nextcloud AIO | collaboration | [shulker](Host-shulker) | _None._ |
 | Ollama | ai | [wither](Host-wither) | _None._ |
+| OmniRoute | ai | [shulker](Host-shulker) | [ai.shulker.link](https://ai.shulker.link) |
 | OpenHands | development | [enderdragon](Host-enderdragon) | [code.shulker.link](https://code.shulker.link) |
 | Pangolin | edge | [shulker](Host-shulker) | _None._ |
 | Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg) | storage | [warden](Host-warden) | [documents.shulker.link](https://documents.shulker.link) |
@@ -57,7 +58,7 @@ and the host's network-exposure report before treating an endpoint as public.
 | [guardian](Host-guardian) | _None._ |
 | [herobrine](Host-herobrine) | _None._ |
 | [phantom](Host-phantom) | Steam |
-| [shulker](Host-shulker) | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Newt, Nextcloud AIO, Pangolin, Pelican Panel, Pelican Wings, Pocket ID |
+| [shulker](Host-shulker) | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Newt, Nextcloud AIO, OmniRoute, Pangolin, Pelican Panel, Pelican Wings, Pocket ID |
 | [silverfish](Host-silverfish) | Beszel agent, Home Assistant, Newt |
 | [warden](Host-warden) | Borgmatic, Beszel agent, Immich (server, OpenVINO ML, PostgreSQL, Valkey), Newt, Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg), Pelican Wings, Plex, qBittorrent, KitchenOwl, Actual Budget, TaskView, TaskView API, TaskView MCP, TaskView Notifications, TaskView PostgreSQL, WebDAV (SFTPGo), Seafile Pro, Seafile MariaDB, Seafile Redis, SeaSearch, Seafile Notification, Seafile Metadata, OnlyOffice |
 | [wither](Host-wither) | Ollama, Steam, Sunshine |
@@ -77,6 +78,7 @@ and the host's network-exposure report before treating an endpoint as public.
 - [Newt](Service-Newt)
 - [Nextcloud](Service-Nextcloud)
 - [Ollama](Service-Ollama)
+- [OmniRoute](Service-OmniRoute)
 - [OpenHands](Service-OpenHands)
 - [Pangolin](Service-Pangolin)
 - [Paperless](Service-Paperless)

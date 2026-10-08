@@ -7,7 +7,7 @@ each diagram stays readable. Use [Fleet](Fleet) for machine roles,
 [Services](Services) for service placement, and
 [Public services](Public-Services) for the tabular Pangolin inventory.
 
-Pangolin: Sanitized Pangolin snapshot collected at `2026-10-08T16:13:25Z`.
+Pangolin: Sanitized Pangolin snapshot collected at `2026-10-08T18:39:21Z`.
 
 ## Local component dependencies
 
@@ -145,6 +145,10 @@ pangolin_site_left_long_tailed_pocket_mouse -. "Newt" .-> host_silverfish
 pangolin_site_creepy_hog_badger -. "Newt" .-> host_warden
 
 
+    pangolin_resource_omniroute["ai.shulker.link<br/><small>OmniRoute</small>"]:::public
+    internet --> pangolin_resource_omniroute
+pangolin_resource_omniroute -->|Pangolin| pangolin_site_wicked_greater_mole_rat
+
     pangolin_resource_obese_barbados_threadsnake["aio.amphibian.network<br/><small>Nextcloud-aio</small>"]:::public
     internet --> pangolin_resource_obese_barbados_threadsnake
 pangolin_resource_obese_barbados_threadsnake -->|Pangolin| pangolin_site_wicked_greater_mole_rat
@@ -264,7 +268,7 @@ pangolin_resource_low_giant_girdled_lizard -->|Pangolin| pangolin_site_wicked_gr
 | [endermite](Host-endermite) | desktop | x86_64-linux | 1 |
 | [guardian](Host-guardian) | server | x86_64-linux | 0 |
 | [phantom](Host-phantom) | desktop | x86_64-linux | 1 |
-| [shulker](Host-shulker) | server | x86_64-linux | 12 |
+| [shulker](Host-shulker) | server | x86_64-linux | 13 |
 | [silverfish](Host-silverfish) | server | x86_64-linux | 3 |
 | [warden](Host-warden) | server | x86_64-linux | 23 |
 | [wither](Host-wither) | desktop | x86_64-linux | 3 |

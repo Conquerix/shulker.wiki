@@ -6,7 +6,7 @@ This page is generated from the sanitized Pangolin Integration API snapshot.
 It intentionally documents public routing without publishing internal target
 addresses, ports, private resources, policies, identities, or credentials.
 
-Snapshot: `2026-10-08T16:13:25Z`.
+Snapshot: `2026-10-08T18:39:21Z`.
 
 ## Sites
 
@@ -22,6 +22,7 @@ Snapshot: `2026-10-08T16:13:25Z`.
 
 | Public endpoint | Resource | Protocol | Enabled | Sites |
 | --- | --- | --- | --- | --- |
+| [ai.shulker.link](http://ai.shulker.link) | OmniRoute | http | yes | Shulker |
 | [aio.amphibian.network](http://aio.amphibian.network) | Nextcloud-aio | http | yes | Shulker |
 | [amphibian.network](http://amphibian.network) | Main Website | http | yes | Shulker |
 | [budget.shulker.link](http://budget.shulker.link) | Actual Budget | http | yes | Warden |

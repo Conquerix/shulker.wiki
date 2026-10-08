@@ -33,6 +33,7 @@
   - [Newt](Service-Newt)
   - [Nextcloud](Service-Nextcloud)
   - [Ollama](Service-Ollama)
+  - [OmniRoute](Service-OmniRoute)
   - [OpenHands](Service-OpenHands)
   - [Pangolin](Service-Pangolin)
   - [Paperless](Service-Paperless)
