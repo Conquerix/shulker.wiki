@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `0b8cac83c339921ba05a3eb3d6e17ec28f98156c-dirty`.
+Flake revision: `91c91d3238931e90447b346a738131775a7065a8-dirty`.
 
 ## System
 
@@ -65,9 +65,9 @@ Flake revision: `0b8cac83c339921ba05a3eb3d6e17ec28f98156c-dirty`.
 | gerbil | docker.io/fosrl/gerbil:latest@sha256:431aaed724dab25e7b7b5519abd756a37401956cd4d1f9b696fedbb16f9e4ae6 | `51820:51820/udp`, `21820:21820/udp`, `443:443/tcp`, `80:80/tcp` | `--network=pangolin` |
 | git-pages-amphibian-website-sync | registry.k8s.io/git-sync/git-sync:v4.0.0@sha256:ad48c2dd8f5ae73e783c4a55bedb4cc13d51d347d157e6564c4debfd0fbd429d | _None._ | _None._ |
 | git-pages-amphibian-website-web | docker.io/library/nginx:alpine@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752 | `127.0.0.1:23240:80/tcp` | _None._ |
-| hermes | docker.io/nousresearch/hermes-agent:stable@sha256:9774f4f39a9bb8c2f68ce728ed5e99ddbad282163be56764afacf88ed952b784 | `127.0.0.1:23234:9119` | _None._ |
+| hermes | docker.io/nousresearch/hermes-agent:stable@sha256:9774f4f39a9bb8c2f68ce728ed5e99ddbad282163be56764afacf88ed952b784 | `127.0.0.1:23234:9119` | `--network=omniroute` |
 | nextcloud-aio-mastercontainer | ghcr.io/nextcloud-releases/all-in-one:latest | `127.0.0.1:23239:8080/tcp` | `--network=nextcloud-aio` |
-| omniroute | sha256:e3e3aeacb01179cbc6c20163f34745e214504fcbe168bcf59a8ce6e1f69910ff | `127.0.0.1:23250:20128` | _None._ |
+| omniroute | sha256:e3e3aeacb01179cbc6c20163f34745e214504fcbe168bcf59a8ce6e1f69910ff | `127.0.0.1:23250:20128` | `--network=omniroute` |
 | pangolin | docker.io/fosrl/pangolin:ee-latest@sha256:664263615d0c9042d0d8e9927b7aae938cd1f9dcf524252167314656c9ed425b | _None._ | `--network=pangolin` |
 | pelican-panel | ghcr.io/pelican-dev/panel:v1.0.0-beta31@sha256:5c57b17627eb134d52c0589bc1eaccf198b811a47c33cceb6416ff29504b2fa5 | `127.0.0.1:23236:80` | _None._ |
 | traefik | docker.io/traefik:v3.6@sha256:f5dba1e65167778cd5f8d1b463fc5d200f49d40c6458fc9f4b391a68ebfb9534 | _None._ | `--network=container:gerbil` |
@@ -191,6 +191,7 @@ values are deliberately omitted.
 - `forgejoSMTPPassword`
 - `forgejoSecretKey`
 - `hermesDashboardEnv`
+- `hermesProviderEnv`
 - `hetznerBorgPassword`
 - `newtEnv`
 - `omnirouteEnv`
