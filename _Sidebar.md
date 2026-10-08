@@ -27,7 +27,6 @@
   - [Forgejo](Service-Forgejo)
   - [Git Pages](Service-Git-Pages)
   - [Hermes Agent](Service-Hermes-Agent)
-  - [Hermes Trial](Service-Hermes-Trial)
   - [Home Assistant](Service-Home-Assistant)
   - [Immich](Service-Immich)
   - [KitchenOwl](Service-KitchenOwl)
@@ -45,7 +44,6 @@
   - [TaskView](Service-TaskView)
   - [Torrent](Service-Torrent)
   - [WebDAV](Service-WebDAV)
-  - [Zulip](Service-Zulip)
 - **Operations**
   - [Runbook](Operations)
   - [Backup and restore](Operations-Backup-and-Restore)

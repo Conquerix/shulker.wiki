@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `6f016c8f503965ab929b2f43554582f3a7d61adc-dirty`.
+Flake revision: `0bb4075fa9aa371312191ea169257e2e941cd259-dirty`.
 
 ## System
 
@@ -18,7 +18,7 @@ Flake revision: `6f016c8f503965ab929b2f43554582f3a7d61adc-dirty`.
 | NixOS state version | 22.05 |
 | Time zone | Europe/Paris |
 | Enabled profiles | `server` |
-| Enabled modules | `backup`, `beszel.agent`, `beszel.hub`, `containers`, `forgejo`, `git-pages`, `hermes-agent`, `hermes-trial`, `impermanence`, `newt`, `nextcloud`, `openhands.broker`, `openhands.frontend`, `pangolin`, `pelican.panel`, `pelican.wings`, `pocket-id`, `zulip` |
+| Enabled modules | `backup`, `beszel.agent`, `beszel.hub`, `containers`, `forgejo`, `git-pages`, `hermes-agent`, `impermanence`, `newt`, `nextcloud`, `pangolin`, `pelican.panel`, `pelican.wings`, `pocket-id` |
 | Normal users | `conquerix` |
 | Mutable users | no |
 
@@ -32,12 +32,7 @@ Flake revision: `6f016c8f503965ab929b2f43554582f3a7d61adc-dirty`.
 | Beszel hub | https://monitor.shulker.link via 127.0.0.1:23232 | /var/lib/beszel/hub | Local monitoring hub |
 | Forgejo | https://git.amphibian.network via 127.0.0.1:23233 | /var/lib/forgejo | Scheduled Forgejo dumps enabled |
 | Git Pages | amphibian-website: 127.0.0.1:23240 from https://git.amphibian.network/Amphibian/website.git@main | /var/lib/git-pages | Static sites synchronized from Git |
-| Hermes Trial | Overseer Zulip gateway; no inbound host port | /var/lib/hermes-trial/overseer | Isolated opt-in trial; no host administration |
-| OpenHands Canvas | https://code.shulker.link/canvas/ via 127.0.0.1:23250 |  | Private static frontend |
-| OpenHands Broker | Unix socket for Overseer | /var/lib/openhands-broker | No backend credential in Hermes |
-| Zulip | https://chat.shulker.link via 127.0.0.1:23248 | /var/lib/zulip-trial | Native OIDC; trial stack |
-| Hermes Agent | Telegram gateway; no published host port | /var/lib/hermes | Containerized agent |
-| Hermes WebUI | https://hermes.shulker.link via 127.0.0.1:23234 | /var/lib/hermes/.hermes/webui | Community WebUI and native client backend; password authentication required |
+| Hermes Agent | https://hermes.shulker.link via 127.0.0.1:23234 | /var/lib/hermes-clean | Upstream container with built-in dashboard |
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
 | Nextcloud AIO | Apache 127.0.0.1:23238; admin 127.0.0.1:23239 | Docker-managed volumes | AIO manages its child containers |
 | Pangolin | Docker-published edge ports | /var/lib/pangolin | Gerbil, Pangolin, and Traefik |
@@ -69,9 +64,7 @@ Flake revision: `6f016c8f503965ab929b2f43554582f3a7d61adc-dirty`.
 | gerbil | docker.io/fosrl/gerbil:latest@sha256:431aaed724dab25e7b7b5519abd756a37401956cd4d1f9b696fedbb16f9e4ae6 | `51820:51820/udp`, `21820:21820/udp`, `443:443/tcp`, `80:80/tcp` | `--network=pangolin` |
 | git-pages-amphibian-website-sync | registry.k8s.io/git-sync/git-sync:v4.0.0@sha256:ad48c2dd8f5ae73e783c4a55bedb4cc13d51d347d157e6564c4debfd0fbd429d | _None._ | _None._ |
 | git-pages-amphibian-website-web | docker.io/library/nginx:alpine@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752 | `127.0.0.1:23240:80/tcp` | _None._ |
-| hermes-agent | docker.io/nousresearch/hermes-agent:latest | _None._ | _None._ |
-| hermes-overseer | docker.io/nousresearch/hermes-agent:v2026.9.24@sha256:fca358f12efd65bfaaca05884166f15c0e2788375ca30d77061ac1ebc96452b7 | _None._ | _None._ |
-| hermes-webui | ghcr.io/nesquena/hermes-webui:latest | `127.0.0.1:23234:8787/tcp` | _None._ |
+| hermes | docker.io/nousresearch/hermes-agent:stable@sha256:9774f4f39a9bb8c2f68ce728ed5e99ddbad282163be56764afacf88ed952b784 | `127.0.0.1:23234:9119` | _None._ |
 | nextcloud-aio-mastercontainer | ghcr.io/nextcloud-releases/all-in-one:latest | `127.0.0.1:23239:8080/tcp` | `--network=nextcloud-aio` |
 | pangolin | docker.io/fosrl/pangolin:ee-latest@sha256:664263615d0c9042d0d8e9927b7aae938cd1f9dcf524252167314656c9ed425b | _None._ | `--network=pangolin` |
 | pelican-panel | ghcr.io/pelican-dev/panel:v1.0.0-beta31@sha256:5c57b17627eb134d52c0589bc1eaccf198b811a47c33cceb6416ff29504b2fa5 | `127.0.0.1:23236:80` | _None._ |
@@ -119,11 +112,8 @@ Persistence root: `/nix/persist`.
 - `/var/lib/docker`
 - `/var/lib/forgejo`
 - `/var/lib/git-pages`
-- `/var/lib/hermes`
-- `/var/lib/hermes-trial/overseer`
+- `/var/lib/hermes-clean`
 - `/var/lib/nixos`
-- `/var/lib/openhands-backups`
-- `/var/lib/openhands-broker`
 - `/var/lib/opnix`
 - `/var/lib/pangolin`
 - `/var/lib/pelican/panel/data`
@@ -134,7 +124,6 @@ Persistence root: `/nix/persist`.
 - `/var/lib/pelican/wings/volumes`
 - `/var/lib/pocket-id`
 - `/var/lib/systemd/coredump`
-- `/var/lib/zulip-trial`
 - `/var/log`
 
 
@@ -166,15 +155,12 @@ that the same state is included in a backup.
 - `/var/lib/beszel/hub`
 - `/var/lib/forgejo/dump`
 - `/var/lib/git-pages`
-- `/var/lib/hermes`
-- `/var/lib/hermes-trial/overseer`
-- `/var/lib/openhands-backups`
+- `/var/lib/hermes-clean`
 - `/var/lib/pangolin`
 - `/var/lib/pelican/panel`
 - `/var/lib/pelican/wings/archives`
 - `/var/lib/pelican/wings/backups`
 - `/var/lib/pocket-id`
-- `/var/lib/zulip-trial/backups`
 
 
 ### SQLite databases
@@ -197,24 +183,19 @@ values are deliberately omitted.
 - `forgejoInternalToken`
 - `forgejoSMTPPassword`
 - `forgejoSecretKey`
-- `hermesAgentEnv`
-- `hermesOverseerEnv`
-- `hermesWebUiEnv`
 - `hetznerBorgPassword`
 - `newtEnv`
-- `openhandsBrokerKey`
 - `pelicanWingsToken`
 - `pocketIdEncryptionKey`
 - `pocketIdMaxminLicenseKey`
 - `pocketIdSMTPPassword`
 - `sshed25519HostKey`
-- `zulipTrialSecrets`
 
 
 ## Generated observations
 
 - Docker publishes non-loopback ports: 51820:51820/udp, 21820:21820/udp, 443:443/tcp, 80:80/tcp. Review these separately from the NixOS firewall allowlists.
-- Containers without digest-pinned images: hermes-agent, hermes-webui, nextcloud-aio-mastercontainer. This can be intentional for self-updating services.
+- Containers without digest-pinned images: nextcloud-aio-mastercontainer. This can be intentional for self-updating services.
 - Initrd SSH is enabled on port 2222; preserve its persistent host key and recovery authorization.
 - Nextcloud AIO uses Docker-managed storage that is not directly present in the Borgmatic source list.
 

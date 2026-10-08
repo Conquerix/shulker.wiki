@@ -16,18 +16,14 @@ and the host's network-exposure report before treating an endpoint as public.
 | Beszel hub | monitoring | [shulker](Host-shulker) | [monitor.shulker.link](https://monitor.shulker.link) |
 | Forgejo | development | [shulker](Host-shulker) | [git.amphibian.network](https://git.amphibian.network) |
 | Git Pages | development | [shulker](Host-shulker) | _None._ |
-| Hermes Agent | automation | [shulker](Host-shulker) | _None._ |
-| Overseer trial | automation | [shulker](Host-shulker) | _None._ |
-| Hermes WebUI | automation | [shulker](Host-shulker) | [hermes.shulker.link](https://hermes.shulker.link) |
+| Hermes Agent | automation | [shulker](Host-shulker) | [hermes.shulker.link](https://hermes.shulker.link) |
 | Home Assistant | automation | [silverfish](Host-silverfish) | _None._ |
 | Immich (server, OpenVINO ML, PostgreSQL, Valkey) | media | [warden](Host-warden) | [photos.shulker.link](https://photos.shulker.link) |
 | KitchenOwl | household | [warden](Host-warden) | [kitchen.shulker.link](https://kitchen.shulker.link) |
 | Newt | edge | [enderdragon](Host-enderdragon), [shulker](Host-shulker), [silverfish](Host-silverfish), [warden](Host-warden) | [proxy.shulker.link](https://proxy.shulker.link) |
 | Nextcloud AIO | collaboration | [shulker](Host-shulker) | _None._ |
 | Ollama | ai | [wither](Host-wither) | _None._ |
-| OpenHands Broker | development | [shulker](Host-shulker) | _None._ |
-| OpenHands Canvas | development | [shulker](Host-shulker) | [code.shulker.link](https://code.shulker.link) |
-| OpenHands Worker | development | [enderdragon](Host-enderdragon) | _None._ |
+| OpenHands | development | [enderdragon](Host-enderdragon) | [code.shulker.link](https://code.shulker.link) |
 | Pangolin | edge | [shulker](Host-shulker) | _None._ |
 | Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg) | storage | [warden](Host-warden) | [documents.shulker.link](https://documents.shulker.link) |
 | Pelican Panel | gaming | [shulker](Host-shulker) | [panel.amphibian.network](https://panel.amphibian.network) |
@@ -50,19 +46,18 @@ and the host's network-exposure report before treating an endpoint as public.
 | TaskView Notifications | collaboration | [warden](Host-warden) | `wss://tasks-events.shulker.link/connection/websocket` |
 | TaskView MCP | automation | [warden](Host-warden) | [tasks-mcp.shulker.link/mcp](https://tasks-mcp.shulker.link/mcp) |
 | WebDAV (SFTPGo) | backup | [warden](Host-warden) | [127.0.0.1:23235](http://127.0.0.1:23235) |
-| Zulip | collaboration | [shulker](Host-shulker) | [chat.shulker.link](https://chat.shulker.link) |
 
 
 ## Host coverage
 
 | Host | Services |
 | --- | --- |
-| [enderdragon](Host-enderdragon) | Borgmatic, Beszel agent, OpenHands Worker, Newt, Pelican Wings |
+| [enderdragon](Host-enderdragon) | Borgmatic, Beszel agent, OpenHands, Newt, Pelican Wings |
 | [endermite](Host-endermite) | Steam |
 | [guardian](Host-guardian) | _None._ |
 | [herobrine](Host-herobrine) | _None._ |
 | [phantom](Host-phantom) | Steam |
-| [shulker](Host-shulker) | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Overseer trial, OpenHands Canvas, OpenHands Broker, Zulip, Hermes Agent, Hermes WebUI, Newt, Nextcloud AIO, Pangolin, Pelican Panel, Pelican Wings, Pocket ID |
+| [shulker](Host-shulker) | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Newt, Nextcloud AIO, Pangolin, Pelican Panel, Pelican Wings, Pocket ID |
 | [silverfish](Host-silverfish) | Beszel agent, Home Assistant, Newt |
 | [warden](Host-warden) | Borgmatic, Beszel agent, Immich (server, OpenVINO ML, PostgreSQL, Valkey), Newt, Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg), Pelican Wings, Plex, qBittorrent, KitchenOwl, Actual Budget, TaskView, TaskView API, TaskView MCP, TaskView Notifications, TaskView PostgreSQL, WebDAV (SFTPGo), Seafile Pro, Seafile MariaDB, Seafile Redis, SeaSearch, Seafile Notification, Seafile Metadata, OnlyOffice |
 | [wither](Host-wither) | Ollama, Steam, Sunshine |
@@ -76,7 +71,6 @@ and the host's network-exposure report before treating an endpoint as public.
 - [Forgejo](Service-Forgejo)
 - [Git Pages](Service-Git-Pages)
 - [Hermes Agent](Service-Hermes-Agent)
-- [Hermes Trial](Service-Hermes-Trial)
 - [Home Assistant](Service-Home-Assistant)
 - [Immich](Service-Immich)
 - [KitchenOwl](Service-KitchenOwl)
@@ -94,7 +88,6 @@ and the host's network-exposure report before treating an endpoint as public.
 - [TaskView](Service-TaskView)
 - [Torrent](Service-Torrent)
 - [WebDAV](Service-WebDAV)
-- [Zulip](Service-Zulip)
 
 ## Local component dependencies
 

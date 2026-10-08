@@ -7,7 +7,7 @@ each diagram stays readable. Use [Fleet](Fleet) for machine roles,
 [Services](Services) for service placement, and
 [Public services](Public-Services) for the tabular Pangolin inventory.
 
-Pangolin: Sanitized Pangolin snapshot collected at `2026-10-08T13:36:18Z`.
+Pangolin: Sanitized Pangolin snapshot collected at `2026-10-08T14:54:38Z`.
 
 ## Local component dependencies
 
@@ -165,9 +165,9 @@ pangolin_resource_zulip_trial -->|Pangolin| pangolin_site_wicked_greater_mole_ra
     internet --> pangolin_resource_evergreen_cliff_chipmunk
 pangolin_resource_evergreen_cliff_chipmunk -->|Pangolin| pangolin_site_wicked_greater_mole_rat
 
-    pangolin_resource_openhands_canvas["code.shulker.link<br/><small>OpenHands Canvas</small>"]:::public
+    pangolin_resource_openhands_canvas["code.shulker.link<br/><small>OpenHands</small>"]:::public
     internet --> pangolin_resource_openhands_canvas
-pangolin_resource_openhands_canvas -->|Pangolin| pangolin_site_wicked_greater_mole_rat
+pangolin_resource_openhands_canvas -->|Pangolin| pangolin_site_impractical_barbados_threadsnake
 
     pangolin_resource_openhands_worker["coding-api.shulker.link<br/><small>OpenHands Agent Server</small>"]:::public
     internet --> pangolin_resource_openhands_worker
@@ -188,6 +188,10 @@ pangolin_resource_modest_bengal_fox -->|Pangolin| pangolin_site_creepy_hog_badge
     pangolin_resource_trivial_red_hills_salamander["git.amphibian.network<br/><small>Forgejo</small>"]:::public
     internet --> pangolin_resource_trivial_red_hills_salamander
 pangolin_resource_trivial_red_hills_salamander -->|Pangolin| pangolin_site_wicked_greater_mole_rat
+
+    pangolin_resource_hermes["hermes.shulker.link<br/><small>Hermes</small>"]:::public
+    internet --> pangolin_resource_hermes
+pangolin_resource_hermes -->|Pangolin| pangolin_site_wicked_greater_mole_rat
 
     pangolin_resource_dependable_gopher_tortoise["home.shulker.link<br/><small>Home Assistant</small>"]:::public
     internet --> pangolin_resource_dependable_gopher_tortoise
@@ -260,7 +264,7 @@ pangolin_resource_low_giant_girdled_lizard -->|Pangolin| pangolin_site_wicked_gr
 | [endermite](Host-endermite) | desktop | x86_64-linux | 1 |
 | [guardian](Host-guardian) | server | x86_64-linux | 0 |
 | [phantom](Host-phantom) | desktop | x86_64-linux | 1 |
-| [shulker](Host-shulker) | server | x86_64-linux | 17 |
+| [shulker](Host-shulker) | server | x86_64-linux | 12 |
 | [silverfish](Host-silverfish) | server | x86_64-linux | 3 |
 | [warden](Host-warden) | server | x86_64-linux | 23 |
 | [wither](Host-wither) | desktop | x86_64-linux | 3 |

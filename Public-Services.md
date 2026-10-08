@@ -6,7 +6,7 @@ This page is generated from the sanitized Pangolin Integration API snapshot.
 It intentionally documents public routing without publishing internal target
 addresses, ports, private resources, policies, identities, or credentials.
 
-Snapshot: `2026-10-08T13:36:18Z`.
+Snapshot: `2026-10-08T14:54:38Z`.
 
 ## Sites
 
@@ -27,12 +27,13 @@ Snapshot: `2026-10-08T13:36:18Z`.
 | [budget.shulker.link](http://budget.shulker.link) | Actual Budget | http | yes | Warden |
 | [chat.shulker.link](http://chat.shulker.link) | Zulip Trial | http | yes | Shulker |
 | [cloud.amphibian.network](http://cloud.amphibian.network) | Nextcloud | http | yes | Shulker |
-| [code.shulker.link](http://code.shulker.link) | OpenHands Canvas | http | yes | Shulker |
+| [code.shulker.link](http://code.shulker.link) | OpenHands | http | yes | Enderdragon |
 | [coding-api.shulker.link](http://coding-api.shulker.link) | OpenHands Agent Server | http | yes | Enderdragon |
 | [documents.shulker.link](http://documents.shulker.link) | Paperless | http | yes | Warden |
 | [enderdragon-wings.shulker.link](http://enderdragon-wings.shulker.link) | Enderdragon wings | http | yes | Enderdragon |
 | [files.shulker.link](http://files.shulker.link) | Seafile | http | yes | Warden |
 | [git.amphibian.network](http://git.amphibian.network) | Forgejo | http | yes | Shulker |
+| [hermes.shulker.link](http://hermes.shulker.link) | Hermes | http | yes | Shulker |
 | [home.shulker.link](http://home.shulker.link) | Home Assistant | http | yes | Silverfish |
 | [kitchen.shulker.link](http://kitchen.shulker.link) | KitchenOwl | http | yes | Warden |
 | [monitor.shulker.link](http://monitor.shulker.link) | Beszel | http | yes | Shulker |

@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `6f016c8f503965ab929b2f43554582f3a7d61adc-dirty`.
+Flake revision: `0bb4075fa9aa371312191ea169257e2e941cd259-dirty`.
 
 ## System
 
@@ -18,7 +18,7 @@ Flake revision: `6f016c8f503965ab929b2f43554582f3a7d61adc-dirty`.
 | NixOS state version | 22.05 |
 | Time zone | Europe/Paris |
 | Enabled profiles | `server` |
-| Enabled modules | `backup`, `beszel.agent`, `containers`, `impermanence`, `newt`, `openhands.worker`, `pelican.wings` |
+| Enabled modules | `backup`, `beszel.agent`, `containers`, `impermanence`, `newt`, `openhands`, `pelican.wings` |
 | Normal users | `conquerix` |
 | Mutable users | no |
 
@@ -29,7 +29,7 @@ Flake revision: `6f016c8f503965ab929b2f43554582f3a7d61adc-dirty`.
 | --- | --- | --- | --- |
 | Borgmatic | Hetzner Storage Box u515568-sub3 | /var/lib/borgmatic | Scheduled encrypted backups |
 | Beszel agent | https://monitor.shulker.link | /var/lib/beszel/agent | Filesystems: /nix__Nix Store,/nix/persist__Persistent Partition |
-| OpenHands Worker | 127.0.0.1:23249 | /var/lib/openhands | Isolated coding project; private consistent backups |
+| OpenHands | https://code.shulker.link via 127.0.0.1:23249 | /var/lib/openhands-clean; projects /srv/ai-projects | Upstream all-in-one container; native OpenHands agent |
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
 | Pelican Wings | https://panel.amphibian.network; API 23231; firewall enabled | /var/lib/pelican/wings | Node identity and token values omitted |
 
@@ -54,7 +54,7 @@ Flake revision: `6f016c8f503965ab929b2f43554582f3a7d61adc-dirty`.
 
 | Container | Image | Published ports | Network mode |
 | --- | --- | --- | --- |
-| openhands-worker | ghcr.io/openhands/agent-server:1.53.0-python@sha256:f06349398c7ed8861e863b542252c3abb85ff6f06445c456fd21859e2b76e718 | `127.0.0.1:23249:8000` | _None._ |
+| openhands | ghcr.io/openhands/agent-canvas:1.25.0@sha256:10190cdede885f74853567f4aa44b33de094139a940df75f4b204a2b6df73c57 | `127.0.0.1:23249:8000` | _None._ |
 
 
 ## Storage and boot
@@ -90,15 +90,14 @@ Persistence root: `/nix/persist`.
 - `/etc/nixos`
 - `/etc/secrets`
 - `/root/.ssh`
-- `/srv/openhands/projects/shulker`
+- `/srv/ai-projects`
 - `/var/lib/acme`
 - `/var/lib/beszel/agent`
 - `/var/lib/bluetooth`
 - `/var/lib/borgmatic`
 - `/var/lib/docker`
 - `/var/lib/nixos`
-- `/var/lib/openhands`
-- `/var/lib/openhands-backups`
+- `/var/lib/openhands-clean`
 - `/var/lib/opnix`
 - `/var/lib/pelican/wings/archives`
 - `/var/lib/pelican/wings/backups`
@@ -131,8 +130,9 @@ that the same state is included in a backup.
 
 ### Source directories
 
+- `/srv/ai-projects`
 - `/var/lib/beszel/agent`
-- `/var/lib/openhands-backups`
+- `/var/lib/openhands-clean`
 - `/var/lib/pelican/wings/archives`
 - `/var/lib/pelican/wings/backups`
 
@@ -153,7 +153,6 @@ values are deliberately omitted.
 - `beszelAgentTokenFile`
 - `hetznerBorgPassword`
 - `newtEnv`
-- `openhandsWorkerEnv`
 - `pelicanWingsToken`
 - `sshed25519HostKey`
 
