@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `c8f3edda774a3dc664b2f412c8d7f7c0b55255af-dirty`.
+Flake revision: `8af7df76e6e2fce3a4aa1fa434a249dfcbcc0d64-dirty`.
 
 ## System
 
