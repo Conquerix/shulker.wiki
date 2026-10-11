@@ -7,7 +7,7 @@ each diagram stays readable. Use [Fleet](Fleet) for machine roles,
 [Services](Services) for service placement, and
 [Public services](Public-Services) for the tabular Pangolin inventory.
 
-Pangolin: Sanitized Pangolin snapshot collected at `2026-10-11T17:17:01Z`.
+Pangolin: Sanitized Pangolin snapshot collected at `2026-10-11T17:45:32Z`.
 
 ## Local component dependencies
 
@@ -268,7 +268,7 @@ pangolin_resource_low_giant_girdled_lizard -->|Pangolin| pangolin_site_wicked_gr
 | [endermite](Host-endermite) | desktop | x86_64-linux | 1 |
 | [guardian](Host-guardian) | server | x86_64-linux | 0 |
 | [phantom](Host-phantom) | desktop | x86_64-linux | 1 |
-| [shulker](Host-shulker) | server | x86_64-linux | 13 |
+| [shulker](Host-shulker) | server | x86_64-linux | 14 |
 | [silverfish](Host-silverfish) | server | x86_64-linux | 3 |
 | [warden](Host-warden) | server | x86_64-linux | 23 |
 | [wither](Host-wither) | desktop | x86_64-linux | 3 |

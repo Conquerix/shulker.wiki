@@ -40,6 +40,7 @@
   - [Pelican](Service-Pelican)
   - [Plex](Service-Plex)
   - [Pocket ID](Service-Pocket-ID)
+  - [Quartz](Service-Quartz)
   - [Seafile](Service-Seafile)
   - [Sunshine](Service-Sunshine)
   - [TaskView](Service-TaskView)

@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `9743867aa83e0924b95ca75bae5c48d84ab42ed8-dirty`.
+Flake revision: `1abb871c34f7efd612fd557e9145ef69fe24c081-dirty`.
 
 ## System
 
@@ -18,7 +18,7 @@ Flake revision: `9743867aa83e0924b95ca75bae5c48d84ab42ed8-dirty`.
 | NixOS state version | 22.05 |
 | Time zone | Europe/Paris |
 | Enabled profiles | `server` |
-| Enabled modules | `backup`, `beszel.agent`, `beszel.hub`, `containers`, `forgejo`, `git-pages`, `hermes-agent`, `impermanence`, `newt`, `nextcloud`, `omniroute`, `pangolin`, `pelican.panel`, `pelican.wings`, `pocket-id` |
+| Enabled modules | `backup`, `beszel.agent`, `beszel.hub`, `containers`, `forgejo`, `git-pages`, `hermes-agent`, `impermanence`, `newt`, `nextcloud`, `omniroute`, `pangolin`, `pelican.panel`, `pelican.wings`, `pocket-id`, `quartz` |
 | Normal users | `conquerix` |
 | Mutable users | no |
 
@@ -33,6 +33,7 @@ Flake revision: `9743867aa83e0924b95ca75bae5c48d84ab42ed8-dirty`.
 | Forgejo | https://git.amphibian.network via 127.0.0.1:23233 | /var/lib/forgejo | Scheduled Forgejo dumps enabled |
 | Git Pages | amphibian-website: 127.0.0.1:23240 from https://git.amphibian.network/Amphibian/website.git@main | /var/lib/git-pages | Static sites synchronized from Git |
 | Hermes Agent | https://hermes.shulker.link via 127.0.0.1:23234 | /var/lib/hermes-clean | Upstream container with built-in dashboard |
+| Quartz | https://notes.shulker.link via 127.0.0.1:23251 | /var/lib/quartz | Private agent knowledge; source notes backed up by each agent |
 | OmniRoute | https://ai.shulker.link via 127.0.0.1:23250 | /var/lib/omniroute | Private subscription gateway; consistent SQLite backups |
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
 | Nextcloud AIO | Apache 127.0.0.1:23238; admin 127.0.0.1:23239 | Docker-managed volumes | AIO manages its child containers |
@@ -70,6 +71,8 @@ Flake revision: `9743867aa83e0924b95ca75bae5c48d84ab42ed8-dirty`.
 | omniroute | sha256:e3e3aeacb01179cbc6c20163f34745e214504fcbe168bcf59a8ce6e1f69910ff | `127.0.0.1:23250:20128` | `--network=omniroute` |
 | pangolin | docker.io/fosrl/pangolin:ee-latest@sha256:664263615d0c9042d0d8e9927b7aae938cd1f9dcf524252167314656c9ed425b | _None._ | `--network=pangolin` |
 | pelican-panel | ghcr.io/pelican-dev/panel:v1.0.0-beta31@sha256:5c57b17627eb134d52c0589bc1eaccf198b811a47c33cceb6416ff29504b2fa5 | `127.0.0.1:23236:80` | _None._ |
+| quartz-build | sha256:4f5bc1470044e9beb8442b98d5c3742ddfb8b40c2711adbcaf2fa2af274a61d1 | _None._ | `--network=none` |
+| quartz-web | docker.io/library/nginx:alpine@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752 | `127.0.0.1:23251:8080` | _None._ |
 | traefik | docker.io/traefik:v3.6@sha256:f5dba1e65167778cd5f8d1b463fc5d200f49d40c6458fc9f4b391a68ebfb9534 | _None._ | `--network=container:gerbil` |
 
 
@@ -127,6 +130,7 @@ Persistence root: `/nix/persist`.
 - `/var/lib/pelican/wings/backups`
 - `/var/lib/pelican/wings/volumes`
 - `/var/lib/pocket-id`
+- `/var/lib/quartz`
 - `/var/lib/systemd/coredump`
 - `/var/log`
 
@@ -167,6 +171,7 @@ that the same state is included in a backup.
 - `/var/lib/pelican/wings/archives`
 - `/var/lib/pelican/wings/backups`
 - `/var/lib/pocket-id`
+- `/var/lib/quartz/images`
 
 
 ### SQLite databases
@@ -207,7 +212,7 @@ values are deliberately omitted.
 ## Generated observations
 
 - Docker publishes non-loopback ports: 51820:51820/udp, 21820:21820/udp, 443:443/tcp, 80:80/tcp. Review these separately from the NixOS firewall allowlists.
-- Containers without digest-pinned images: nextcloud-aio-mastercontainer, omniroute. This can be intentional for self-updating services.
+- Containers without digest-pinned images: nextcloud-aio-mastercontainer, omniroute, quartz-build. This can be intentional for self-updating services.
 - Initrd SSH is enabled on port 2222; preserve its persistent host key and recovery authorization.
 - Nextcloud AIO uses Docker-managed storage that is not directly present in the Borgmatic source list.
 

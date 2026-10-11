@@ -32,6 +32,7 @@ and the host's network-exposure report before treating an endpoint as public.
 | Plex | media | [warden](Host-warden) | _None._ |
 | Pocket ID | identity | [shulker](Host-shulker) | [sso.shulker.link](https://sso.shulker.link) |
 | qBittorrent | media | [warden](Host-warden) | _None._ |
+| Agent knowledge | automation | [shulker](Host-shulker) | [notes.shulker.link](https://notes.shulker.link) |
 | Seafile Pro | storage | [warden](Host-warden) | [files.shulker.link](https://files.shulker.link) |
 | Seafile MariaDB | storage | [warden](Host-warden) | _None._ |
 | Seafile Metadata | storage | [warden](Host-warden) | _None._ |
@@ -58,7 +59,7 @@ and the host's network-exposure report before treating an endpoint as public.
 | [guardian](Host-guardian) | _None._ |
 | [herobrine](Host-herobrine) | _None._ |
 | [phantom](Host-phantom) | Steam |
-| [shulker](Host-shulker) | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Newt, Nextcloud AIO, OmniRoute, Pangolin, Pelican Panel, Pelican Wings, Pocket ID |
+| [shulker](Host-shulker) | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Agent knowledge, Newt, Nextcloud AIO, OmniRoute, Pangolin, Pelican Panel, Pelican Wings, Pocket ID |
 | [silverfish](Host-silverfish) | Beszel agent, Home Assistant, Newt |
 | [warden](Host-warden) | Borgmatic, Beszel agent, Immich (server, OpenVINO ML, PostgreSQL, Valkey), Newt, Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg), Pelican Wings, Plex, qBittorrent, KitchenOwl, Actual Budget, TaskView, TaskView API, TaskView MCP, TaskView Notifications, TaskView PostgreSQL, WebDAV (SFTPGo), Seafile Pro, Seafile MariaDB, Seafile Redis, SeaSearch, Seafile Notification, Seafile Metadata, OnlyOffice |
 | [wither](Host-wither) | Ollama, Steam, Sunshine |
@@ -85,6 +86,7 @@ and the host's network-exposure report before treating an endpoint as public.
 - [Pelican](Service-Pelican)
 - [Plex](Service-Plex)
 - [Pocket ID](Service-Pocket-ID)
+- [Quartz](Service-Quartz)
 - [Seafile](Service-Seafile)
 - [Sunshine](Service-Sunshine)
 - [TaskView](Service-TaskView)

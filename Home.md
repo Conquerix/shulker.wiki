@@ -14,7 +14,7 @@ service catalog, then use the detailed host reports for machine-level work.
 | NixOS servers | 5 |
 | NixOS desktops | 3 |
 | Darwin hosts | 1 |
-| Configured service instances | 49 |
+| Configured service instances | 50 |
 | Pangolin sites online | 3 / 4 |
 | Published Pangolin resources | 28 |
 
@@ -53,6 +53,7 @@ service catalog, then use the detailed host reports for machine-level work.
 - [Pelican](Service-Pelican)
 - [Plex](Service-Plex)
 - [Pocket ID](Service-Pocket-ID)
+- [Quartz](Service-Quartz)
 - [Seafile](Service-Seafile)
 - [Sunshine](Service-Sunshine)
 - [TaskView](Service-TaskView)
@@ -79,4 +80,4 @@ collector. Generated pages should be changed through
 [Conquerix/shulker](https://github.com/Conquerix/shulker), not edited in the
 Wiki.
 
-Flake revision: `9743867aa83e0924b95ca75bae5c48d84ab42ed8-dirty`. Pangolin snapshot: `2026-10-11T17:17:01Z`.
+Flake revision: `1abb871c34f7efd612fd557e9145ef69fe24c081-dirty`. Pangolin snapshot: `2026-10-11T17:45:32Z`.
