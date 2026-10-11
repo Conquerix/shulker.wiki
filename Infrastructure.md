@@ -7,7 +7,7 @@ each diagram stays readable. Use [Fleet](Fleet) for machine roles,
 [Services](Services) for service placement, and
 [Public services](Public-Services) for the tabular Pangolin inventory.
 
-Pangolin: Sanitized Pangolin snapshot collected at `2026-10-11T17:45:32Z`.
+Pangolin: Sanitized Pangolin snapshot collected at `2026-10-11T17:50:41Z`.
 
 ## Local component dependencies
 
@@ -208,6 +208,10 @@ pangolin_resource_scientific_anilius -->|Pangolin| pangolin_site_creepy_hog_badg
     pangolin_resource_fantastic_chinese_hamster["monitor.shulker.link<br/><small>Beszel</small>"]:::public
     internet --> pangolin_resource_fantastic_chinese_hamster
 pangolin_resource_fantastic_chinese_hamster -->|Pangolin| pangolin_site_wicked_greater_mole_rat
+
+    pangolin_resource_agent_notes["notes.shulker.link<br/><small>Agent knowledge</small>"]:::public
+    internet --> pangolin_resource_agent_notes
+pangolin_resource_agent_notes -->|Pangolin| pangolin_site_wicked_greater_mole_rat
 
     pangolin_resource_ruddy_florida_box_turtle["office.shulker.link<br/><small>OnlyOffice</small>"]:::public
     internet --> pangolin_resource_ruddy_florida_box_turtle
