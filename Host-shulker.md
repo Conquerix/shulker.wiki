@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `21dbe59a3069373c1b7cb04c7bd6f2be4eef3f4f-dirty`.
+Flake revision: `04353a20a8b82adaff5e8203cf28412279cd55c7-dirty`.
 
 ## System
 
@@ -195,10 +195,7 @@ values are deliberately omitted.
 - `forgejoInternalToken`
 - `forgejoSMTPPassword`
 - `forgejoSecretKey`
-- `hermesDashboardEnv`
-- `hermesDiscordEnv`
-- `hermesHostKey`
-- `hermesProviderEnv`
+- `hermesVaultToken`
 - `hetznerBorgPassword`
 - `newtEnv`
 - `omnirouteEnv`
