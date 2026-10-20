@@ -6,7 +6,7 @@ This page is generated from the sanitized Pangolin Integration API snapshot.
 It intentionally documents public routing without publishing internal target
 addresses, ports, private resources, policies, identities, or credentials.
 
-Snapshot: `2026-10-19T11:16:45Z`.
+Snapshot: `2026-10-20T20:54:31Z`.
 
 ## Sites
 
