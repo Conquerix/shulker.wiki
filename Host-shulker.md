@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `fe8c7cfe7978e7e6eef905f0faf1a4f87690c225-dirty`.
+Flake revision: `46ae71c8ae78fae8dd90d3f159ec44bc9b2258a4-dirty`.
 
 ## System
 
@@ -32,7 +32,7 @@ Flake revision: `fe8c7cfe7978e7e6eef905f0faf1a4f87690c225-dirty`.
 | Beszel hub | https://monitor.shulker.link via 127.0.0.1:23232 | /var/lib/beszel/hub | Local monitoring hub |
 | Forgejo | https://git.amphibian.network via 127.0.0.1:23233 | /var/lib/forgejo | Scheduled Forgejo dumps enabled |
 | Git Pages | amphibian-website: 127.0.0.1:23240 from https://git.amphibian.network/Amphibian/website.git@main | /var/lib/git-pages | Static sites synchronized from Git |
-| Hermes Agent | engineer: gateway only; overseer: https://hermes.shulker.link via 127.0.0.1:23234 | /var/lib/hermes-engineer; /var/lib/hermes-clean | Named upstream containers; independent state and opt-in capabilities |
+| Hermes Agent | engineer: gateway only; overseer: https://hermes.shulker.link via 127.0.0.1:23234 | /var/lib/hermes-engineer; /var/lib/hermes-overseer | Named upstream containers; independent state and opt-in capabilities |
 | Quartz | https://notes.shulker.link via 127.0.0.1:23251 | /var/lib/quartz | Private agent knowledge; source notes backed up by each agent |
 | OmniRoute | https://ai.shulker.link via 127.0.0.1:23250 | /var/lib/omniroute | Private subscription gateway; consistent SQLite backups |
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
@@ -118,8 +118,8 @@ Persistence root: `/nix/persist`.
 - `/var/lib/docker`
 - `/var/lib/forgejo`
 - `/var/lib/git-pages`
-- `/var/lib/hermes-clean`
 - `/var/lib/hermes-engineer`
+- `/var/lib/hermes-overseer`
 - `/var/lib/nixos`
 - `/var/lib/omniroute`
 - `/var/lib/omniroute-images`
@@ -165,8 +165,8 @@ that the same state is included in a backup.
 - `/var/lib/beszel/hub`
 - `/var/lib/forgejo/dump`
 - `/var/lib/git-pages`
-- `/var/lib/hermes-clean`
 - `/var/lib/hermes-engineer`
+- `/var/lib/hermes-overseer`
 - `/var/lib/omniroute`
 - `/var/lib/omniroute-images`
 - `/var/lib/pangolin`
