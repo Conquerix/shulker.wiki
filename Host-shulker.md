@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `46ae71c8ae78fae8dd90d3f159ec44bc9b2258a4-dirty`.
+Flake revision: `beb44e66ccd98abd20d00ff5053bf9fd2ed8ddbc-dirty`.
 
 ## System
 
@@ -32,7 +32,7 @@ Flake revision: `46ae71c8ae78fae8dd90d3f159ec44bc9b2258a4-dirty`.
 | Beszel hub | https://monitor.shulker.link via 127.0.0.1:23232 | /var/lib/beszel/hub | Local monitoring hub |
 | Forgejo | https://git.amphibian.network via 127.0.0.1:23233 | /var/lib/forgejo | Scheduled Forgejo dumps enabled |
 | Git Pages | amphibian-website: 127.0.0.1:23240 from https://git.amphibian.network/Amphibian/website.git@main | /var/lib/git-pages | Static sites synchronized from Git |
-| Hermes Agent | engineer: gateway only; overseer: https://hermes.shulker.link via 127.0.0.1:23234 | /var/lib/hermes-engineer; /var/lib/hermes-overseer | Named upstream containers; independent state and opt-in capabilities |
+| Hermes Agent | artificer: gateway only; engineer: gateway only; overseer: https://hermes.shulker.link via 127.0.0.1:23234; quartermaster: gateway only | /var/lib/hermes-artificer; /var/lib/hermes-engineer; /var/lib/hermes-overseer; /var/lib/hermes-quartermaster | Named upstream containers; independent state and opt-in capabilities |
 | Quartz | https://notes.shulker.link via 127.0.0.1:23251 | /var/lib/quartz | Private agent knowledge; source notes backed up by each agent |
 | OmniRoute | https://ai.shulker.link via 127.0.0.1:23250 | /var/lib/omniroute | Private subscription gateway; consistent SQLite backups |
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
@@ -67,7 +67,9 @@ Flake revision: `46ae71c8ae78fae8dd90d3f159ec44bc9b2258a4-dirty`.
 | git-pages-amphibian-website-sync | registry.k8s.io/git-sync/git-sync:v4.0.0@sha256:ad48c2dd8f5ae73e783c4a55bedb4cc13d51d347d157e6564c4debfd0fbd429d | _None._ | _None._ |
 | git-pages-amphibian-website-web | docker.io/library/nginx:alpine@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752 | `127.0.0.1:23240:80/tcp` | _None._ |
 | hermes | docker.io/nousresearch/hermes-agent:stable@sha256:9774f4f39a9bb8c2f68ce728ed5e99ddbad282163be56764afacf88ed952b784 | `127.0.0.1:23234:9119` | `--network=omniroute` |
+| hermes-artificer | docker.io/nousresearch/hermes-agent:stable@sha256:9774f4f39a9bb8c2f68ce728ed5e99ddbad282163be56764afacf88ed952b784 | _None._ | `--network=omniroute` |
 | hermes-engineer | docker.io/nousresearch/hermes-agent:stable@sha256:9774f4f39a9bb8c2f68ce728ed5e99ddbad282163be56764afacf88ed952b784 | _None._ | `--network=omniroute` |
+| hermes-quartermaster | docker.io/nousresearch/hermes-agent:stable@sha256:9774f4f39a9bb8c2f68ce728ed5e99ddbad282163be56764afacf88ed952b784 | _None._ | `--network=omniroute` |
 | nextcloud-aio-mastercontainer | ghcr.io/nextcloud-releases/all-in-one:latest | `127.0.0.1:23239:8080/tcp` | `--network=nextcloud-aio` |
 | omniroute | sha256:e3e3aeacb01179cbc6c20163f34745e214504fcbe168bcf59a8ce6e1f69910ff | `127.0.0.1:23250:20128` | `--network=omniroute` |
 | pangolin | docker.io/fosrl/pangolin:ee-latest@sha256:664263615d0c9042d0d8e9927b7aae938cd1f9dcf524252167314656c9ed425b | _None._ | `--network=pangolin` |
@@ -118,8 +120,10 @@ Persistence root: `/nix/persist`.
 - `/var/lib/docker`
 - `/var/lib/forgejo`
 - `/var/lib/git-pages`
+- `/var/lib/hermes-artificer`
 - `/var/lib/hermes-engineer`
 - `/var/lib/hermes-overseer`
+- `/var/lib/hermes-quartermaster`
 - `/var/lib/nixos`
 - `/var/lib/omniroute`
 - `/var/lib/omniroute-images`
@@ -165,8 +169,10 @@ that the same state is included in a backup.
 - `/var/lib/beszel/hub`
 - `/var/lib/forgejo/dump`
 - `/var/lib/git-pages`
+- `/var/lib/hermes-artificer`
 - `/var/lib/hermes-engineer`
 - `/var/lib/hermes-overseer`
+- `/var/lib/hermes-quartermaster`
 - `/var/lib/omniroute`
 - `/var/lib/omniroute-images`
 - `/var/lib/pangolin`
@@ -198,6 +204,8 @@ values are deliberately omitted.
 - `forgejoInternalToken`
 - `forgejoSMTPPassword`
 - `forgejoSecretKey`
+- `hermesArtificerDiscord`
+- `hermesArtificerProvider`
 - `hermesEngineerDiscord`
 - `hermesEngineerProvider`
 - `hermesOverseerDashboard`
@@ -205,6 +213,8 @@ values are deliberately omitted.
 - `hermesOverseerHostKey`
 - `hermesOverseerProvider`
 - `hermesOverseerServiceAccount`
+- `hermesQuartermasterDiscord`
+- `hermesQuartermasterProvider`
 - `hetznerBorgPassword`
 - `newtEnv`
 - `omnirouteEnv`
