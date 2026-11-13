@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `7ae6cbab03d3f6fef6841fe09f19026cec97420b-dirty`.
+Flake revision: `eacc820568ac3e93d4b2dfe31720c69c96f7b237-dirty`.
 
 ## System
 
@@ -18,7 +18,7 @@ Flake revision: `7ae6cbab03d3f6fef6841fe09f19026cec97420b-dirty`.
 | NixOS state version | 22.05 |
 | Time zone | Europe/Paris |
 | Enabled profiles | `server` |
-| Enabled modules | `backup`, `beszel.agent`, `beszel.hub`, `containers`, `forgejo`, `git-pages`, `hermes-agent`, `impermanence`, `newt`, `nextcloud`, `omniroute`, `pangolin`, `pelican.panel`, `pelican.wings`, `pocket-id`, `quartz` |
+| Enabled modules | `backup`, `beszel.agent`, `beszel.hub`, `containers`, `forgejo`, `git-pages`, `hermes-agent`, `impermanence`, `newt`, `nextcloud`, `omniroute`, `pangolin`, `pelican.panel`, `pelican.wings`, `pocket-id` |
 | Normal users | `conquerix` |
 | Mutable users | no |
 
@@ -32,8 +32,7 @@ Flake revision: `7ae6cbab03d3f6fef6841fe09f19026cec97420b-dirty`.
 | Beszel hub | https://monitor.shulker.link via 127.0.0.1:23232 | /var/lib/beszel/hub | Local monitoring hub |
 | Forgejo | https://git.amphibian.network via 127.0.0.1:23233 | /var/lib/forgejo | Scheduled Forgejo dumps enabled |
 | Git Pages | amphibian-website: 127.0.0.1:23240 from https://git.amphibian.network/Amphibian/website.git@main | /var/lib/git-pages | Static sites synchronized from Git |
-| Hermes Agent | artificer: gateway only; engineer: gateway only; overseer: https://hermes.shulker.link via 127.0.0.1:23234; quartermaster: gateway only | /var/lib/hermes-artificer; /var/lib/hermes-engineer; /var/lib/hermes-overseer; /var/lib/hermes-quartermaster | Named upstream containers; independent state and opt-in capabilities |
-| Quartz | https://notes.shulker.link via 127.0.0.1:23251 | /var/lib/quartz | Private agent knowledge; source notes backed up by each agent |
+| Hermes Agent | administrator: gateway only | /var/lib/hermes-administrator | Named upstream containers; independent state and opt-in capabilities |
 | OmniRoute | https://ai.shulker.link via 127.0.0.1:23250 | /var/lib/omniroute | Private subscription gateway; consistent SQLite backups |
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
 | Nextcloud AIO | Apache 127.0.0.1:23238; admin 127.0.0.1:23239 | Docker-managed volumes | AIO manages its child containers |
@@ -66,16 +65,11 @@ Flake revision: `7ae6cbab03d3f6fef6841fe09f19026cec97420b-dirty`.
 | gerbil | docker.io/fosrl/gerbil:latest@sha256:431aaed724dab25e7b7b5519abd756a37401956cd4d1f9b696fedbb16f9e4ae6 | `51820:51820/udp`, `21820:21820/udp`, `443:443/tcp`, `80:80/tcp` | `--network=pangolin` |
 | git-pages-amphibian-website-sync | registry.k8s.io/git-sync/git-sync:v4.0.0@sha256:ad48c2dd8f5ae73e783c4a55bedb4cc13d51d347d157e6564c4debfd0fbd429d | _None._ | _None._ |
 | git-pages-amphibian-website-web | docker.io/library/nginx:alpine@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752 | `127.0.0.1:23240:80/tcp` | _None._ |
-| hermes | docker.io/nousresearch/hermes-agent:stable@sha256:9774f4f39a9bb8c2f68ce728ed5e99ddbad282163be56764afacf88ed952b784 | `127.0.0.1:23234:9119` | `--network=omniroute` |
-| hermes-artificer | docker.io/nousresearch/hermes-agent:stable@sha256:9774f4f39a9bb8c2f68ce728ed5e99ddbad282163be56764afacf88ed952b784 | _None._ | `--network=omniroute` |
-| hermes-engineer | docker.io/nousresearch/hermes-agent:stable@sha256:9774f4f39a9bb8c2f68ce728ed5e99ddbad282163be56764afacf88ed952b784 | _None._ | `--network=omniroute` |
-| hermes-quartermaster | docker.io/nousresearch/hermes-agent:stable@sha256:9774f4f39a9bb8c2f68ce728ed5e99ddbad282163be56764afacf88ed952b784 | _None._ | `--network=omniroute` |
+| hermes-administrator | docker.io/nousresearch/hermes-agent:stable@sha256:9774f4f39a9bb8c2f68ce728ed5e99ddbad282163be56764afacf88ed952b784 | _None._ | `--network=omniroute` |
 | nextcloud-aio-mastercontainer | ghcr.io/nextcloud-releases/all-in-one:latest | `127.0.0.1:23239:8080/tcp` | `--network=nextcloud-aio` |
 | omniroute | sha256:e3e3aeacb01179cbc6c20163f34745e214504fcbe168bcf59a8ce6e1f69910ff | `127.0.0.1:23250:20128` | `--network=omniroute` |
 | pangolin | docker.io/fosrl/pangolin:ee-latest@sha256:664263615d0c9042d0d8e9927b7aae938cd1f9dcf524252167314656c9ed425b | _None._ | `--network=pangolin` |
 | pelican-panel | ghcr.io/pelican-dev/panel:v1.0.0-beta31@sha256:5c57b17627eb134d52c0589bc1eaccf198b811a47c33cceb6416ff29504b2fa5 | `127.0.0.1:23236:80` | _None._ |
-| quartz-build | sha256:4f5bc1470044e9beb8442b98d5c3742ddfb8b40c2711adbcaf2fa2af274a61d1 | _None._ | `--network=none` |
-| quartz-web | docker.io/library/nginx:alpine@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752 | `127.0.0.1:23251:8080` | _None._ |
 | traefik | docker.io/traefik:v3.6@sha256:f5dba1e65167778cd5f8d1b463fc5d200f49d40c6458fc9f4b391a68ebfb9534 | _None._ | `--network=container:gerbil` |
 
 
@@ -120,10 +114,7 @@ Persistence root: `/nix/persist`.
 - `/var/lib/docker`
 - `/var/lib/forgejo`
 - `/var/lib/git-pages`
-- `/var/lib/hermes-artificer`
-- `/var/lib/hermes-engineer`
-- `/var/lib/hermes-overseer`
-- `/var/lib/hermes-quartermaster`
+- `/var/lib/hermes-administrator`
 - `/var/lib/nixos`
 - `/var/lib/omniroute`
 - `/var/lib/omniroute-images`
@@ -136,7 +127,6 @@ Persistence root: `/nix/persist`.
 - `/var/lib/pelican/wings/backups`
 - `/var/lib/pelican/wings/volumes`
 - `/var/lib/pocket-id`
-- `/var/lib/quartz`
 - `/var/lib/systemd/coredump`
 - `/var/log`
 
@@ -169,10 +159,7 @@ that the same state is included in a backup.
 - `/var/lib/beszel/hub`
 - `/var/lib/forgejo/dump`
 - `/var/lib/git-pages`
-- `/var/lib/hermes-artificer`
-- `/var/lib/hermes-engineer`
-- `/var/lib/hermes-overseer`
-- `/var/lib/hermes-quartermaster`
+- `/var/lib/hermes-administrator`
 - `/var/lib/omniroute`
 - `/var/lib/omniroute-images`
 - `/var/lib/pangolin`
@@ -180,7 +167,6 @@ that the same state is included in a backup.
 - `/var/lib/pelican/wings/archives`
 - `/var/lib/pelican/wings/backups`
 - `/var/lib/pocket-id`
-- `/var/lib/quartz/images`
 
 
 ### SQLite databases
@@ -204,17 +190,10 @@ values are deliberately omitted.
 - `forgejoInternalToken`
 - `forgejoSMTPPassword`
 - `forgejoSecretKey`
-- `hermesArtificerDiscord`
-- `hermesArtificerProvider`
-- `hermesEngineerDiscord`
-- `hermesEngineerProvider`
-- `hermesOverseerDashboard`
-- `hermesOverseerDiscord`
-- `hermesOverseerHostKey`
-- `hermesOverseerProvider`
-- `hermesOverseerServiceAccount`
-- `hermesQuartermasterDiscord`
-- `hermesQuartermasterProvider`
+- `hermesAdministratorDiscord`
+- `hermesAdministratorHostKey`
+- `hermesAdministratorProvider`
+- `hermesAdministratorServiceAccount`
 - `hetznerBorgPassword`
 - `newtEnv`
 - `omnirouteEnv`
@@ -228,7 +207,7 @@ values are deliberately omitted.
 ## Generated observations
 
 - Docker publishes non-loopback ports: 51820:51820/udp, 21820:21820/udp, 443:443/tcp, 80:80/tcp. Review these separately from the NixOS firewall allowlists.
-- Containers without digest-pinned images: nextcloud-aio-mastercontainer, omniroute, quartz-build. This can be intentional for self-updating services.
+- Containers without digest-pinned images: nextcloud-aio-mastercontainer, omniroute. This can be intentional for self-updating services.
 - Initrd SSH is enabled on port 2222; preserve its persistent host key and recovery authorization.
 - Nextcloud AIO uses Docker-managed storage that is not directly present in the Borgmatic source list.
 

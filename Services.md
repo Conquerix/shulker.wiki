@@ -16,15 +16,13 @@ and the host's network-exposure report before treating an endpoint as public.
 | Beszel hub | monitoring | [shulker](Host-shulker) | [monitor.shulker.link](https://monitor.shulker.link) |
 | Forgejo | development | [shulker](Host-shulker) | [git.amphibian.network](https://git.amphibian.network) |
 | Git Pages | development | [shulker](Host-shulker) | _None._ |
-| Hermes Agent | automation | [shulker](Host-shulker) | [hermes.shulker.link](https://hermes.shulker.link) |
+| Hermes Agent | automation | [shulker](Host-shulker) | _None._ |
 | Home Assistant | automation | [silverfish](Host-silverfish) | _None._ |
 | Immich (server, OpenVINO ML, PostgreSQL, Valkey) | media | [warden](Host-warden) | [photos.shulker.link](https://photos.shulker.link) |
 | KitchenOwl | household | [warden](Host-warden) | [kitchen.shulker.link](https://kitchen.shulker.link) |
 | Newt | edge | [enderdragon](Host-enderdragon), [shulker](Host-shulker), [silverfish](Host-silverfish), [warden](Host-warden) | [proxy.shulker.link](https://proxy.shulker.link) |
 | Nextcloud AIO | collaboration | [shulker](Host-shulker) | _None._ |
-| Ollama | ai | [wither](Host-wither) | _None._ |
 | OmniRoute | ai | [shulker](Host-shulker) | [ai.shulker.link](https://ai.shulker.link) |
-| OpenHands | development | [enderdragon](Host-enderdragon) | [code.shulker.link](https://code.shulker.link) |
 | Pangolin | edge | [shulker](Host-shulker) | _None._ |
 | Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg) | storage | [warden](Host-warden) | [documents.shulker.link](https://documents.shulker.link) |
 | Pelican Panel | gaming | [shulker](Host-shulker) | [panel.amphibian.network](https://panel.amphibian.network) |
@@ -32,7 +30,6 @@ and the host's network-exposure report before treating an endpoint as public.
 | Plex | media | [warden](Host-warden) | _None._ |
 | Pocket ID | identity | [shulker](Host-shulker) | [sso.shulker.link](https://sso.shulker.link) |
 | qBittorrent | media | [warden](Host-warden) | _None._ |
-| Agent knowledge | automation | [shulker](Host-shulker) | [notes.shulker.link](https://notes.shulker.link) |
 | Seafile Pro | storage | [warden](Host-warden) | [files.shulker.link](https://files.shulker.link) |
 | Seafile MariaDB | storage | [warden](Host-warden) | _None._ |
 | Seafile Metadata | storage | [warden](Host-warden) | _None._ |
@@ -54,15 +51,15 @@ and the host's network-exposure report before treating an endpoint as public.
 
 | Host | Services |
 | --- | --- |
-| [enderdragon](Host-enderdragon) | Borgmatic, Beszel agent, OpenHands, Newt, Pelican Wings |
+| [enderdragon](Host-enderdragon) | Borgmatic, Beszel agent, Newt, Pelican Wings |
 | [endermite](Host-endermite) | Steam |
 | [guardian](Host-guardian) | _None._ |
 | [herobrine](Host-herobrine) | _None._ |
 | [phantom](Host-phantom) | Steam |
-| [shulker](Host-shulker) | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Agent knowledge, Newt, Nextcloud AIO, OmniRoute, Pangolin, Pelican Panel, Pelican Wings, Pocket ID |
+| [shulker](Host-shulker) | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Newt, Nextcloud AIO, OmniRoute, Pangolin, Pelican Panel, Pelican Wings, Pocket ID |
 | [silverfish](Host-silverfish) | Beszel agent, Home Assistant, Newt |
 | [warden](Host-warden) | Borgmatic, Beszel agent, Immich (server, OpenVINO ML, PostgreSQL, Valkey), Newt, Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg), Pelican Wings, Plex, qBittorrent, KitchenOwl, Actual Budget, TaskView, TaskView API, TaskView MCP, TaskView Notifications, TaskView PostgreSQL, WebDAV (SFTPGo), Seafile Pro, Seafile MariaDB, Seafile Redis, SeaSearch, Seafile Notification, Seafile Metadata, OnlyOffice |
-| [wither](Host-wither) | Ollama, Steam, Sunshine |
+| [wither](Host-wither) | Steam, Sunshine |
 
 
 ## Service runbooks
@@ -78,15 +75,12 @@ and the host's network-exposure report before treating an endpoint as public.
 - [KitchenOwl](Service-KitchenOwl)
 - [Newt](Service-Newt)
 - [Nextcloud](Service-Nextcloud)
-- [Ollama](Service-Ollama)
 - [OmniRoute](Service-OmniRoute)
-- [OpenHands](Service-OpenHands)
 - [Pangolin](Service-Pangolin)
 - [Paperless](Service-Paperless)
 - [Pelican](Service-Pelican)
 - [Plex](Service-Plex)
 - [Pocket ID](Service-Pocket-ID)
-- [Quartz](Service-Quartz)
 - [Seafile](Service-Seafile)
 - [Sunshine](Service-Sunshine)
 - [TaskView](Service-TaskView)

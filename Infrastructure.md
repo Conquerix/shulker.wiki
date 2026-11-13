@@ -7,7 +7,7 @@ each diagram stays readable. Use [Fleet](Fleet) for machine roles,
 [Services](Services) for service placement, and
 [Public services](Public-Services) for the tabular Pangolin inventory.
 
-Pangolin: Sanitized Pangolin snapshot collected at `2026-11-09T14:22:05Z`.
+Pangolin: Sanitized Pangolin snapshot collected at `2026-11-13T16:19:16Z`.
 
 ## Local component dependencies
 
@@ -272,14 +272,14 @@ pangolin_resource_low_giant_girdled_lizard -->|Pangolin| pangolin_site_wicked_gr
 
 | Host | Kind | Platform | Services |
 | --- | --- | --- | ---: |
-| [enderdragon](Host-enderdragon) | server | x86_64-linux | 5 |
+| [enderdragon](Host-enderdragon) | server | x86_64-linux | 4 |
 | [endermite](Host-endermite) | desktop | x86_64-linux | 1 |
 | [guardian](Host-guardian) | server | x86_64-linux | 0 |
 | [phantom](Host-phantom) | desktop | x86_64-linux | 1 |
-| [shulker](Host-shulker) | server | x86_64-linux | 14 |
+| [shulker](Host-shulker) | server | x86_64-linux | 13 |
 | [silverfish](Host-silverfish) | server | x86_64-linux | 3 |
 | [warden](Host-warden) | server | x86_64-linux | 23 |
-| [wither](Host-wither) | desktop | x86_64-linux | 3 |
+| [wither](Host-wither) | desktop | x86_64-linux | 2 |
 | [herobrine](Host-herobrine) | darwin | aarch64-darwin | 0 |
 
 ## Data boundaries

@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `7ae6cbab03d3f6fef6841fe09f19026cec97420b-dirty`.
+Flake revision: `eacc820568ac3e93d4b2dfe31720c69c96f7b237-dirty`.
 
 ## System
 
@@ -18,7 +18,7 @@ Flake revision: `7ae6cbab03d3f6fef6841fe09f19026cec97420b-dirty`.
 | NixOS state version | 22.05 |
 | Time zone | Europe/Paris |
 | Enabled profiles | `desktop` |
-| Enabled modules | `impermanence`, `nvidia`, `ollama`, `steam`, `sunshine`, `yubikey` |
+| Enabled modules | `impermanence`, `nvidia`, `steam`, `sunshine`, `yubikey` |
 | Normal users | `conquerix` |
 | Mutable users | no |
 
@@ -27,7 +27,6 @@ Flake revision: `7ae6cbab03d3f6fef6841fe09f19026cec97420b-dirty`.
 
 | Service | Access or endpoint | State | Notes |
 | --- | --- | --- | --- |
-| Ollama | Port 11434; firewall disabled | /var/lib/ollama | Local model service |
 | Steam | Remote Play firewall disabled; dedicated server firewall disabled | - | Gaming service |
 | Sunshine | Moonlight firewall enabled | - | Game streaming |
 | YubiKey | Local hardware | - | Authentication support |
@@ -92,7 +91,6 @@ Persistence root: `/nix/persist`.
 - `/var/lib/bluetooth`
 - `/var/lib/docker`
 - `/var/lib/nixos`
-- `/var/lib/ollama`
 - `/var/lib/opnix`
 - `/var/lib/systemd/coredump`
 - `/var/log`
@@ -121,7 +119,7 @@ that the same state is included in a backup.
 
 ### Source directories
 
-- `/var/lib/ollama`
+_None._
 
 
 ### SQLite databases
@@ -139,7 +137,6 @@ values are deliberately omitted.
 
 ## Generated observations
 
-- Backup sources are registered, but Borgmatic is disabled; those sources are not actively backed up.
 - No Borgmatic backup job is enabled for this host.
 
 
