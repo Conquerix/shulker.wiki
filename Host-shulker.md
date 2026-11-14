@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `eacc820568ac3e93d4b2dfe31720c69c96f7b237-dirty`.
+Flake revision: `2831f033909541adbd9e4911bdab010f520934c4-dirty`.
 
 ## System
 
@@ -18,7 +18,7 @@ Flake revision: `eacc820568ac3e93d4b2dfe31720c69c96f7b237-dirty`.
 | NixOS state version | 22.05 |
 | Time zone | Europe/Paris |
 | Enabled profiles | `server` |
-| Enabled modules | `backup`, `beszel.agent`, `beszel.hub`, `containers`, `forgejo`, `git-pages`, `hermes-agent`, `impermanence`, `newt`, `nextcloud`, `omniroute`, `pangolin`, `pelican.panel`, `pelican.wings`, `pocket-id` |
+| Enabled modules | `agent-zero`, `backup`, `beszel.agent`, `beszel.hub`, `containers`, `forgejo`, `git-pages`, `hermes-agent`, `impermanence`, `newt`, `nextcloud`, `omniroute`, `openclaw`, `pangolin`, `pelican.panel`, `pelican.wings`, `pocket-id` |
 | Normal users | `conquerix` |
 | Mutable users | no |
 
@@ -62,6 +62,7 @@ Flake revision: `eacc820568ac3e93d4b2dfe31720c69c96f7b237-dirty`.
 
 | Container | Image | Published ports | Network mode |
 | --- | --- | --- | --- |
+| aegis-agent-zero | docker.io/agent0ai/agent-zero:v2.15@sha256:05d6ab347bd7db4b6bd5a7d902c9965281ff852ff23f29fffcc1c8919e628bd8 | `127.0.0.1:23252:80` | `--network=omniroute` |
 | gerbil | docker.io/fosrl/gerbil:latest@sha256:431aaed724dab25e7b7b5519abd756a37401956cd4d1f9b696fedbb16f9e4ae6 | `51820:51820/udp`, `21820:21820/udp`, `443:443/tcp`, `80:80/tcp` | `--network=pangolin` |
 | git-pages-amphibian-website-sync | registry.k8s.io/git-sync/git-sync:v4.0.0@sha256:ad48c2dd8f5ae73e783c4a55bedb4cc13d51d347d157e6564c4debfd0fbd429d | _None._ | _None._ |
 | git-pages-amphibian-website-web | docker.io/library/nginx:alpine@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752 | `127.0.0.1:23240:80/tcp` | _None._ |
@@ -107,6 +108,8 @@ Persistence root: `/nix/persist`.
 - `/etc/secrets`
 - `/root/.ssh`
 - `/var/lib/acme`
+- `/var/lib/aegis`
+- `/var/lib/aegis-agent-zero`
 - `/var/lib/beszel/agent`
 - `/var/lib/beszel/hub`
 - `/var/lib/bluetooth`
@@ -155,6 +158,8 @@ that the same state is included in a backup.
 
 ### Source directories
 
+- `/var/lib/aegis`
+- `/var/lib/aegis-agent-zero`
 - `/var/lib/beszel/agent`
 - `/var/lib/beszel/hub`
 - `/var/lib/forgejo/dump`
@@ -185,6 +190,10 @@ that the same state is included in a backup.
 Only secret option names are included; references, generated paths, and
 values are deliberately omitted.
 
+- `aegisA0Inference`
+- `aegisGatewayToken`
+- `aegisInferenceKey`
+- `aegisServiceAccount`
 - `beszelAgentKeyFile`
 - `beszelAgentTokenFile`
 - `forgejoInternalToken`

@@ -16,7 +16,7 @@ service catalog, then use the detailed host reports for machine-level work.
 | Darwin hosts | 1 |
 | Configured service instances | 47 |
 | Pangolin sites online | 3 / 4 |
-| Published Pangolin resources | 30 |
+| Published Pangolin resources | 25 |
 
 ## Table of contents
 
@@ -35,6 +35,7 @@ service catalog, then use the detailed host reports for machine-level work.
 
 - [Service catalog](Services)
 - [Actual Budget](Service-Actual-Budget)
+- [Agent Zero](Service-Agent-Zero)
 - [Backup](Service-Backup)
 - [Beszel](Service-Beszel)
 - [Forgejo](Service-Forgejo)
@@ -46,6 +47,7 @@ service catalog, then use the detailed host reports for machine-level work.
 - [Newt](Service-Newt)
 - [Nextcloud](Service-Nextcloud)
 - [OmniRoute](Service-OmniRoute)
+- [Openclaw](Service-Openclaw)
 - [Pangolin](Service-Pangolin)
 - [Paperless](Service-Paperless)
 - [Pelican](Service-Pelican)
@@ -77,4 +79,4 @@ collector. Generated pages should be changed through
 [Conquerix/shulker](https://github.com/Conquerix/shulker), not edited in the
 Wiki.
 
-Flake revision: `eacc820568ac3e93d4b2dfe31720c69c96f7b237-dirty`. Pangolin snapshot: `2026-11-13T16:19:16Z`.
+Flake revision: `2831f033909541adbd9e4911bdab010f520934c4-dirty`. Pangolin snapshot: `2026-11-14T17:28:41Z`.

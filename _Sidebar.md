@@ -22,6 +22,7 @@
 - **Services**
   - [Catalog](Services)
   - [Actual Budget](Service-Actual-Budget)
+  - [Agent Zero](Service-Agent-Zero)
   - [Backup](Service-Backup)
   - [Beszel](Service-Beszel)
   - [Forgejo](Service-Forgejo)
@@ -33,6 +34,7 @@
   - [Newt](Service-Newt)
   - [Nextcloud](Service-Nextcloud)
   - [OmniRoute](Service-OmniRoute)
+  - [Openclaw](Service-Openclaw)
   - [Pangolin](Service-Pangolin)
   - [Paperless](Service-Paperless)
   - [Pelican](Service-Pelican)

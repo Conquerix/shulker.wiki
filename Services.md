@@ -65,6 +65,7 @@ and the host's network-exposure report before treating an endpoint as public.
 ## Service runbooks
 
 - [Actual Budget](Service-Actual-Budget)
+- [Agent Zero](Service-Agent-Zero)
 - [Backup](Service-Backup)
 - [Beszel](Service-Beszel)
 - [Forgejo](Service-Forgejo)
@@ -76,6 +77,7 @@ and the host's network-exposure report before treating an endpoint as public.
 - [Newt](Service-Newt)
 - [Nextcloud](Service-Nextcloud)
 - [OmniRoute](Service-OmniRoute)
+- [Openclaw](Service-Openclaw)
 - [Pangolin](Service-Pangolin)
 - [Paperless](Service-Paperless)
 - [Pelican](Service-Pelican)

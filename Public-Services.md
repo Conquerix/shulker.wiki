@@ -6,7 +6,7 @@ This page is generated from the sanitized Pangolin Integration API snapshot.
 It intentionally documents public routing without publishing internal target
 addresses, ports, private resources, policies, identities, or credentials.
 
-Snapshot: `2026-11-13T16:19:16Z`.
+Snapshot: `2026-11-14T17:28:41Z`.
 
 ## Sites
 
@@ -22,24 +22,19 @@ Snapshot: `2026-11-13T16:19:16Z`.
 
 | Public endpoint | Resource | Protocol | Enabled | Sites |
 | --- | --- | --- | --- | --- |
+| [aegis.shulker.link](http://aegis.shulker.link) | Aegis | http | yes | Shulker |
 | [ai.shulker.link](http://ai.shulker.link) | OmniRoute | http | yes | Shulker |
 | [aio.amphibian.network](http://aio.amphibian.network) | Nextcloud-aio | http | yes | Shulker |
 | [amphibian.network](http://amphibian.network) | Main Website | http | yes | Shulker |
 | [budget.shulker.link](http://budget.shulker.link) | Actual Budget | http | yes | Warden |
-| [chat.shulker.link](http://chat.shulker.link) | Zulip Trial | http | yes | Shulker |
 | [cloud.amphibian.network](http://cloud.amphibian.network) | Nextcloud | http | yes | Shulker |
-| [code.shulker.link](http://code.shulker.link) | OpenHands | http | yes | Enderdragon |
-| [coding-api.shulker.link](http://coding-api.shulker.link) | OpenHands Agent Server | http | yes | Enderdragon |
 | [documents.shulker.link](http://documents.shulker.link) | Paperless | http | yes | Warden |
 | [enderdragon-wings.shulker.link](http://enderdragon-wings.shulker.link) | Enderdragon wings | http | yes | Enderdragon |
 | [files.shulker.link](http://files.shulker.link) | Seafile | http | yes | Warden |
 | [git.amphibian.network](http://git.amphibian.network) | Forgejo | http | yes | Shulker |
-| [hermes.shulker.link](http://hermes.shulker.link) | Hermes | http | yes | Shulker |
 | [home.shulker.link](http://home.shulker.link) | Home Assistant | http | yes | Silverfish |
-| [hq.shulker.link](http://hq.shulker.link) | Tuxee Headquarters Trial | http | yes | Shulker |
 | [kitchen.shulker.link](http://kitchen.shulker.link) | KitchenOwl | http | yes | Warden |
 | [monitor.shulker.link](http://monitor.shulker.link) | Beszel | http | yes | Shulker |
-| [notes.shulker.link](http://notes.shulker.link) | Agent knowledge | http | yes | Shulker |
 | [office.shulker.link](http://office.shulker.link) | OnlyOffice | http | yes | Warden |
 | [panel.amphibian.network](http://panel.amphibian.network) | Pelican Panel | http | yes | Shulker |
 | [photos.shulker.link](http://photos.shulker.link) | Immich | http | yes | Warden |

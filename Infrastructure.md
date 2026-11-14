@@ -7,7 +7,7 @@ each diagram stays readable. Use [Fleet](Fleet) for machine roles,
 [Services](Services) for service placement, and
 [Public services](Public-Services) for the tabular Pangolin inventory.
 
-Pangolin: Sanitized Pangolin snapshot collected at `2026-11-13T16:19:16Z`.
+Pangolin: Sanitized Pangolin snapshot collected at `2026-11-14T17:28:41Z`.
 
 ## Local component dependencies
 
@@ -145,6 +145,10 @@ pangolin_site_left_long_tailed_pocket_mouse -. "Newt" .-> host_silverfish
 pangolin_site_creepy_hog_badger -. "Newt" .-> host_warden
 
 
+    pangolin_resource_aegis["aegis.shulker.link<br/><small>Aegis</small>"]:::public
+    internet --> pangolin_resource_aegis
+pangolin_resource_aegis -->|Pangolin| pangolin_site_wicked_greater_mole_rat
+
     pangolin_resource_omniroute["ai.shulker.link<br/><small>OmniRoute</small>"]:::public
     internet --> pangolin_resource_omniroute
 pangolin_resource_omniroute -->|Pangolin| pangolin_site_wicked_greater_mole_rat
@@ -161,21 +165,9 @@ pangolin_resource_splendid_frosted_flatwoods_salamander -->|Pangolin| pangolin_s
     internet --> pangolin_resource_mountainous_lampropeltis_calligaster_rhombomaculata
 pangolin_resource_mountainous_lampropeltis_calligaster_rhombomaculata -->|Pangolin| pangolin_site_creepy_hog_badger
 
-    pangolin_resource_zulip_trial["chat.shulker.link<br/><small>Zulip Trial</small>"]:::public
-    internet --> pangolin_resource_zulip_trial
-pangolin_resource_zulip_trial -->|Pangolin| pangolin_site_wicked_greater_mole_rat
-
     pangolin_resource_evergreen_cliff_chipmunk["cloud.amphibian.network<br/><small>Nextcloud</small>"]:::public
     internet --> pangolin_resource_evergreen_cliff_chipmunk
 pangolin_resource_evergreen_cliff_chipmunk -->|Pangolin| pangolin_site_wicked_greater_mole_rat
-
-    pangolin_resource_openhands_canvas["code.shulker.link<br/><small>OpenHands</small>"]:::public
-    internet --> pangolin_resource_openhands_canvas
-pangolin_resource_openhands_canvas -->|Pangolin| pangolin_site_impractical_barbados_threadsnake
-
-    pangolin_resource_openhands_worker["coding-api.shulker.link<br/><small>OpenHands Agent Server</small>"]:::public
-    internet --> pangolin_resource_openhands_worker
-pangolin_resource_openhands_worker -->|Pangolin| pangolin_site_impractical_barbados_threadsnake
 
     pangolin_resource_fitting_amphisbaena_microcephala["documents.shulker.link<br/><small>Paperless</small>"]:::public
     internet --> pangolin_resource_fitting_amphisbaena_microcephala
@@ -193,17 +185,9 @@ pangolin_resource_modest_bengal_fox -->|Pangolin| pangolin_site_creepy_hog_badge
     internet --> pangolin_resource_trivial_red_hills_salamander
 pangolin_resource_trivial_red_hills_salamander -->|Pangolin| pangolin_site_wicked_greater_mole_rat
 
-    pangolin_resource_hermes["hermes.shulker.link<br/><small>Hermes</small>"]:::public
-    internet --> pangolin_resource_hermes
-pangolin_resource_hermes -->|Pangolin| pangolin_site_wicked_greater_mole_rat
-
     pangolin_resource_dependable_gopher_tortoise["home.shulker.link<br/><small>Home Assistant</small>"]:::public
     internet --> pangolin_resource_dependable_gopher_tortoise
 pangolin_resource_dependable_gopher_tortoise -->|Pangolin| pangolin_site_left_long_tailed_pocket_mouse
-
-    pangolin_resource_fussy_common_midwife_toad["hq.shulker.link<br/><small>Tuxee Headquarters Trial</small>"]:::public
-    internet --> pangolin_resource_fussy_common_midwife_toad
-pangolin_resource_fussy_common_midwife_toad -->|Pangolin| pangolin_site_wicked_greater_mole_rat
 
     pangolin_resource_scientific_anilius["kitchen.shulker.link<br/><small>KitchenOwl</small>"]:::public
     internet --> pangolin_resource_scientific_anilius
@@ -212,10 +196,6 @@ pangolin_resource_scientific_anilius -->|Pangolin| pangolin_site_creepy_hog_badg
     pangolin_resource_fantastic_chinese_hamster["monitor.shulker.link<br/><small>Beszel</small>"]:::public
     internet --> pangolin_resource_fantastic_chinese_hamster
 pangolin_resource_fantastic_chinese_hamster -->|Pangolin| pangolin_site_wicked_greater_mole_rat
-
-    pangolin_resource_agent_notes["notes.shulker.link<br/><small>Agent knowledge</small>"]:::public
-    internet --> pangolin_resource_agent_notes
-pangolin_resource_agent_notes -->|Pangolin| pangolin_site_wicked_greater_mole_rat
 
     pangolin_resource_ruddy_florida_box_turtle["office.shulker.link<br/><small>OnlyOffice</small>"]:::public
     internet --> pangolin_resource_ruddy_florida_box_turtle
