@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `2831f033909541adbd9e4911bdab010f520934c4-dirty`.
+Flake revision: `9759746bd67904ad79cc5d73226d753bfb747cf8-dirty`.
 
 ## System
 
@@ -19,7 +19,7 @@ Flake revision: `2831f033909541adbd9e4911bdab010f520934c4-dirty`.
 | Time zone | Europe/Paris |
 | Enabled profiles | `desktop` |
 | Enabled modules | `impermanence`, `steam`, `yubikey` |
-| Normal users | `camelia`, `conquerix` |
+| Normal users | `aegis`, `camelia`, `conquerix` |
 | Mutable users | no |
 
 
@@ -44,7 +44,7 @@ Flake revision: `2831f033909541adbd9e4911bdab010f520934c4-dirty`.
 | SSH root login | prohibit-password |
 | NetworkManager | enabled |
 | systemd-networkd | disabled |
-| Name servers | `9.9.9.9`, `149.112.112.112` |
+| Name servers | `86.54.11.100`, `86.54.11.200` |
 
 
 ### OCI containers

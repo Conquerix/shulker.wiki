@@ -47,7 +47,6 @@ service catalog, then use the detailed host reports for machine-level work.
 - [Newt](Service-Newt)
 - [Nextcloud](Service-Nextcloud)
 - [OmniRoute](Service-OmniRoute)
-- [Openclaw](Service-Openclaw)
 - [Pangolin](Service-Pangolin)
 - [Paperless](Service-Paperless)
 - [Pelican](Service-Pelican)
@@ -79,4 +78,4 @@ collector. Generated pages should be changed through
 [Conquerix/shulker](https://github.com/Conquerix/shulker), not edited in the
 Wiki.
 
-Flake revision: `2831f033909541adbd9e4911bdab010f520934c4-dirty`. Pangolin snapshot: `2026-11-30T17:27:24Z`.
+Flake revision: `9759746bd67904ad79cc5d73226d753bfb747cf8-dirty`. Pangolin snapshot: `2026-11-30T22:04:56Z`.

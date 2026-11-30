@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `2831f033909541adbd9e4911bdab010f520934c4-dirty`.
+Flake revision: `9759746bd67904ad79cc5d73226d753bfb747cf8-dirty`.
 
 ## System
 
@@ -18,8 +18,8 @@ Flake revision: `2831f033909541adbd9e4911bdab010f520934c4-dirty`.
 | NixOS state version | 22.05 |
 | Time zone | Europe/Paris |
 | Enabled profiles | `server` |
-| Enabled modules | `agent-zero`, `backup`, `beszel.agent`, `beszel.hub`, `containers`, `forgejo`, `git-pages`, `hermes-agent`, `impermanence`, `newt`, `nextcloud`, `omniroute`, `openclaw`, `pangolin`, `pelican.panel`, `pelican.wings`, `pocket-id` |
-| Normal users | `conquerix` |
+| Enabled modules | `agent-zero`, `backup`, `beszel.agent`, `beszel.hub`, `containers`, `forgejo`, `git-pages`, `hermes-agent`, `impermanence`, `newt`, `nextcloud`, `omniroute`, `pangolin`, `pelican.panel`, `pelican.wings`, `pocket-id` |
+| Normal users | `aegis`, `conquerix` |
 | Mutable users | no |
 
 
@@ -55,7 +55,7 @@ Flake revision: `2831f033909541adbd9e4911bdab010f520934c4-dirty`.
 | SSH root login | prohibit-password |
 | NetworkManager | disabled |
 | systemd-networkd | enabled |
-| Name servers | `9.9.9.9`, `149.112.112.112` |
+| Name servers | `86.54.11.100`, `86.54.11.200` |
 
 
 ### OCI containers
@@ -108,7 +108,6 @@ Persistence root: `/nix/persist`.
 - `/etc/secrets`
 - `/root/.ssh`
 - `/var/lib/acme`
-- `/var/lib/aegis`
 - `/var/lib/aegis-agent-zero`
 - `/var/lib/beszel/agent`
 - `/var/lib/beszel/hub`
@@ -158,7 +157,7 @@ that the same state is included in a backup.
 
 ### Source directories
 
-- `/var/lib/aegis`
+- `/nix/persist/var/lib/aegis`
 - `/var/lib/aegis-agent-zero`
 - `/var/lib/beszel/agent`
 - `/var/lib/beszel/hub`
@@ -191,9 +190,6 @@ Only secret option names are included; references, generated paths, and
 values are deliberately omitted.
 
 - `aegisA0Inference`
-- `aegisGatewayToken`
-- `aegisInferenceKey`
-- `aegisServiceAccount`
 - `beszelAgentKeyFile`
 - `beszelAgentTokenFile`
 - `forgejoInternalToken`

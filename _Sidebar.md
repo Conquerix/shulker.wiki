@@ -34,7 +34,6 @@
   - [Newt](Service-Newt)
   - [Nextcloud](Service-Nextcloud)
   - [OmniRoute](Service-OmniRoute)
-  - [Openclaw](Service-Openclaw)
   - [Pangolin](Service-Pangolin)
   - [Paperless](Service-Paperless)
   - [Pelican](Service-Pelican)
