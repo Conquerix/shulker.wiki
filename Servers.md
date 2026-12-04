@@ -10,8 +10,8 @@ warning, and recovery information.
 | --- | --- | --- | --- | --- |
 | [enderdragon](Host-enderdragon) | `x86_64-linux` | Borgmatic, Beszel agent, Newt, Pelican Wings | yes | yes |
 | [guardian](Host-guardian) | `x86_64-linux` | _None._ | no | no |
-| [shulker](Host-shulker) | `x86_64-linux` | Beszel hub, Newt, Pangolin | no | no |
-| [shulker-old](Host-shulker-old) | `x86_64-linux` | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Newt, Nextcloud AIO, OmniRoute, Pangolin, Pelican Panel, Pelican Wings, Pocket ID | yes | yes |
+| [shulker](Host-shulker) | `x86_64-linux` | Beszel hub, Newt, Pangolin, Pocket ID | no | no |
+| [shulker-old](Host-shulker-old) | `x86_64-linux` | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Newt, Nextcloud AIO, OmniRoute, Pangolin, Pelican Panel, Pelican Wings | yes | yes |
 | [silverfish](Host-silverfish) | `x86_64-linux` | Beszel agent, Home Assistant, Newt | no | yes |
 | [warden](Host-warden) | `x86_64-linux` | Borgmatic, Beszel agent, Immich (server, OpenVINO ML, PostgreSQL, Valkey), Newt, Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg), Pelican Wings, Plex, qBittorrent, KitchenOwl, Actual Budget, TaskView, TaskView API, TaskView MCP, TaskView Notifications, TaskView PostgreSQL, WebDAV (SFTPGo), Seafile Pro, Seafile MariaDB, Seafile Redis, SeaSearch, Seafile Notification, Seafile Metadata, OnlyOffice | yes | yes |
 

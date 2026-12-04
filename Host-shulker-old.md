@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `e3cd4549b6979fe7eb0cc7554d5f8767df932bd5-dirty`.
+Flake revision: `10712c858a246acff048bfecd51a045de6391997-dirty`.
 
 ## System
 
@@ -18,7 +18,7 @@ Flake revision: `e3cd4549b6979fe7eb0cc7554d5f8767df932bd5-dirty`.
 | NixOS state version | 22.05 |
 | Time zone | Europe/Paris |
 | Enabled profiles | `server` |
-| Enabled modules | `agent-zero`, `backup`, `beszel.agent`, `beszel.hub`, `containers`, `forgejo`, `git-pages`, `hermes-agent`, `impermanence`, `newt`, `nextcloud`, `omniroute`, `pangolin`, `pelican.panel`, `pelican.wings`, `pocket-id` |
+| Enabled modules | `agent-zero`, `backup`, `beszel.agent`, `beszel.hub`, `containers`, `forgejo`, `git-pages`, `hermes-agent`, `impermanence`, `newt`, `nextcloud`, `omniroute`, `pangolin`, `pelican.panel`, `pelican.wings` |
 | Normal users | `aegis`, `conquerix` |
 | Mutable users | no |
 
@@ -39,7 +39,6 @@ Flake revision: `e3cd4549b6979fe7eb0cc7554d5f8767df932bd5-dirty`.
 | Pangolin | Docker-published edge ports | /var/lib/pangolin | Gerbil, Pangolin, and Traefik |
 | Pelican Panel | https://panel.amphibian.network via 127.0.0.1:23236 | /var/lib/pelican/panel | Containerized panel |
 | Pelican Wings | https://panel.amphibian.network; API 23237; firewall enabled | /var/lib/pelican/wings | Node identity and token values omitted |
-| Pocket ID | https://sso.shulker.link via 127.0.0.1:23231 | /var/lib/pocket-id | Identity provider |
 
 
 ## Network exposure
@@ -128,7 +127,6 @@ Persistence root: `/nix/persist`.
 - `/var/lib/pelican/wings/archives`
 - `/var/lib/pelican/wings/backups`
 - `/var/lib/pelican/wings/volumes`
-- `/var/lib/pocket-id`
 - `/var/lib/systemd/coredump`
 - `/var/log`
 
@@ -170,7 +168,6 @@ that the same state is included in a backup.
 - `/var/lib/pelican/panel`
 - `/var/lib/pelican/wings/archives`
 - `/var/lib/pelican/wings/backups`
-- `/var/lib/pocket-id`
 
 
 ### SQLite databases
@@ -179,7 +176,6 @@ that the same state is included in a backup.
 | --- | --- |
 | omniroute | /var/lib/omniroute/storage.sqlite |
 | pangolin-db | /var/lib/pangolin/config/db/db.sqlite |
-| pocket-id-db | /var/lib/pocket-id/data/pocket-id.db |
 | pelican-panel-db | /var/lib/pelican/panel/data/database/database.sqlite |
 | pelican-wings-db | /var/lib/pelican/wings/wings.db |
 
@@ -203,9 +199,6 @@ values are deliberately omitted.
 - `newtEnv`
 - `omnirouteEnv`
 - `pelicanWingsToken`
-- `pocketIdEncryptionKey`
-- `pocketIdMaxminLicenseKey`
-- `pocketIdSMTPPassword`
 - `sshed25519HostKey`
 
 

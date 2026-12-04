@@ -79,4 +79,4 @@ collector. Generated pages should be changed through
 [Conquerix/shulker](https://github.com/Conquerix/shulker), not edited in the
 Wiki.
 
-Flake revision: `e3cd4549b6979fe7eb0cc7554d5f8767df932bd5-dirty`. Pangolin snapshot: `2026-12-04T14:50:42Z`.
+Flake revision: `10712c858a246acff048bfecd51a045de6391997-dirty`. Pangolin snapshot: `2026-12-04T15:19:51Z`.

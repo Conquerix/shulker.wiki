@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `e3cd4549b6979fe7eb0cc7554d5f8767df932bd5-dirty`.
+Flake revision: `10712c858a246acff048bfecd51a045de6391997-dirty`.
 
 ## System
 
@@ -18,7 +18,7 @@ Flake revision: `e3cd4549b6979fe7eb0cc7554d5f8767df932bd5-dirty`.
 | NixOS state version | 22.05 |
 | Time zone | Europe/Paris |
 | Enabled profiles | `server` |
-| Enabled modules | `beszel.hub`, `containers`, `newt`, `pangolin` |
+| Enabled modules | `beszel.hub`, `containers`, `newt`, `pangolin`, `pocket-id` |
 | Normal users | `aegis`, `conquerix` |
 | Mutable users | no |
 
@@ -30,6 +30,7 @@ Flake revision: `e3cd4549b6979fe7eb0cc7554d5f8767df932bd5-dirty`.
 | Beszel hub | https://monitor.shulker.link via 127.0.0.1:23232 | /var/lib/beszel/hub | Local monitoring hub |
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
 | Pangolin | Docker-published edge ports | /var/lib/pangolin | Gerbil, Pangolin, and Traefik |
+| Pocket ID | https://sso.shulker.link via 127.0.0.1:23231 | /var/lib/pocket-id | Identity provider |
 
 
 ## Network exposure
@@ -110,6 +111,7 @@ that the same state is included in a backup.
 
 - `/var/lib/beszel/hub`
 - `/var/lib/pangolin`
+- `/var/lib/pocket-id`
 
 
 ### SQLite databases
@@ -117,6 +119,7 @@ that the same state is included in a backup.
 | Name | Path |
 | --- | --- |
 | pangolin-db | /var/lib/pangolin/config/db/db.sqlite |
+| pocket-id-db | /var/lib/pocket-id/data/pocket-id.db |
 
 
 ## Secret inventory
@@ -125,6 +128,9 @@ Only secret option names are included; references, generated paths, and
 values are deliberately omitted.
 
 - `newtEnv`
+- `pocketIdEncryptionKey`
+- `pocketIdMaxminLicenseKey`
+- `pocketIdSMTPPassword`
 - `sshed25519HostKey`
 
 

@@ -28,7 +28,7 @@ and the host's network-exposure report before treating an endpoint as public.
 | Pelican Panel | gaming | [shulker-old](Host-shulker-old) | [panel.amphibian.network](https://panel.amphibian.network) |
 | Pelican Wings | gaming | [enderdragon](Host-enderdragon), [shulker-old](Host-shulker-old), [warden](Host-warden) | [panel.amphibian.network](https://panel.amphibian.network) |
 | Plex | media | [warden](Host-warden) | _None._ |
-| Pocket ID | identity | [shulker-old](Host-shulker-old) | [sso.shulker.link](https://sso.shulker.link) |
+| Pocket ID | identity | [shulker](Host-shulker) | [sso.shulker.link](https://sso.shulker.link) |
 | qBittorrent | media | [warden](Host-warden) | _None._ |
 | Seafile Pro | storage | [warden](Host-warden) | [files.shulker.link](https://files.shulker.link) |
 | Seafile MariaDB | storage | [warden](Host-warden) | _None._ |
@@ -56,8 +56,8 @@ and the host's network-exposure report before treating an endpoint as public.
 | [guardian](Host-guardian) | _None._ |
 | [herobrine](Host-herobrine) | _None._ |
 | [phantom](Host-phantom) | Steam |
-| [shulker](Host-shulker) | Beszel hub, Newt, Pangolin |
-| [shulker-old](Host-shulker-old) | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Newt, Nextcloud AIO, OmniRoute, Pangolin, Pelican Panel, Pelican Wings, Pocket ID |
+| [shulker](Host-shulker) | Beszel hub, Newt, Pangolin, Pocket ID |
+| [shulker-old](Host-shulker-old) | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Newt, Nextcloud AIO, OmniRoute, Pangolin, Pelican Panel, Pelican Wings |
 | [silverfish](Host-silverfish) | Beszel agent, Home Assistant, Newt |
 | [warden](Host-warden) | Borgmatic, Beszel agent, Immich (server, OpenVINO ML, PostgreSQL, Valkey), Newt, Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg), Pelican Wings, Plex, qBittorrent, KitchenOwl, Actual Budget, TaskView, TaskView API, TaskView MCP, TaskView Notifications, TaskView PostgreSQL, WebDAV (SFTPGo), Seafile Pro, Seafile MariaDB, Seafile Redis, SeaSearch, Seafile Notification, Seafile Metadata, OnlyOffice |
 | [wither](Host-wither) | Steam, Sunshine |
