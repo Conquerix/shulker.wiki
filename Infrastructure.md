@@ -7,7 +7,7 @@ each diagram stays readable. Use [Fleet](Fleet) for machine roles,
 [Services](Services) for service placement, and
 [Public services](Public-Services) for the tabular Pangolin inventory.
 
-Pangolin: Sanitized Pangolin snapshot collected at `2026-12-01T20:05:07Z`.
+Pangolin: Sanitized Pangolin snapshot collected at `2026-12-04T14:50:42Z`.
 
 ## Local component dependencies
 
@@ -17,6 +17,7 @@ managed host. They do not imply public exposure.
 ```mermaid
 flowchart LR
   classDef component fill:#e3f2fd,color:#0d47a1,stroke:#64b5f6
+
 
 
 
@@ -80,6 +81,7 @@ host_endermite["endermite<br/><small>desktop</small>"]:::host
 host_guardian["guardian<br/><small>server</small>"]:::host
 host_phantom["phantom<br/><small>desktop</small>"]:::host
 host_shulker["shulker<br/><small>server</small>"]:::host
+host_shulker_old["shulker-old<br/><small>server</small>"]:::host
 host_silverfish["silverfish<br/><small>server</small>"]:::host
 host_warden["warden<br/><small>server</small>"]:::host
 host_wither["wither<br/><small>desktop</small>"]:::host
@@ -95,8 +97,9 @@ host_enderdragon -. "Pelican Wings: node control" .-> endpoint_https___panel_amp
 
 
 host_shulker -. "Newt: outbound tunnel" .-> endpoint_https___proxy_shulker_link
-host_shulker -. "Beszel agent: metrics" .-> endpoint_https___monitor_shulker_link
-host_shulker -. "Pelican Wings: node control" .-> endpoint_https___panel_amphibian_network
+host_shulker_old -. "Newt: outbound tunnel" .-> endpoint_https___proxy_shulker_link
+host_shulker_old -. "Beszel agent: metrics" .-> endpoint_https___monitor_shulker_link
+host_shulker_old -. "Pelican Wings: node control" .-> endpoint_https___panel_amphibian_network
 host_silverfish -. "Newt: outbound tunnel" .-> endpoint_https___proxy_shulker_link
 host_silverfish -. "Beszel agent: metrics" .-> endpoint_https___monitor_shulker_link
 host_warden -. "KitchenOwl: OIDC authentication" .-> endpoint_https___sso_shulker_link
@@ -256,7 +259,8 @@ pangolin_resource_low_giant_girdled_lizard -->|Pangolin| pangolin_site_wicked_gr
 | [endermite](Host-endermite) | desktop | x86_64-linux | 1 |
 | [guardian](Host-guardian) | server | x86_64-linux | 0 |
 | [phantom](Host-phantom) | desktop | x86_64-linux | 1 |
-| [shulker](Host-shulker) | server | x86_64-linux | 13 |
+| [shulker](Host-shulker) | server | x86_64-linux | 3 |
+| [shulker-old](Host-shulker-old) | server | x86_64-linux | 13 |
 | [silverfish](Host-silverfish) | server | x86_64-linux | 3 |
 | [warden](Host-warden) | server | x86_64-linux | 23 |
 | [wither](Host-wither) | desktop | x86_64-linux | 2 |

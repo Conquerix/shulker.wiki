@@ -11,24 +11,24 @@ and the host's network-exposure report before treating an endpoint as public.
 | Service | Category | Hosts | Configured endpoints |
 | --- | --- | --- | --- |
 | Actual Budget | finance | [warden](Host-warden) | [budget.shulker.link](https://budget.shulker.link) |
-| Borgmatic | backup | [enderdragon](Host-enderdragon), [shulker](Host-shulker), [warden](Host-warden) | `Hetzner Storage Box` |
-| Beszel agent | monitoring | [enderdragon](Host-enderdragon), [shulker](Host-shulker), [silverfish](Host-silverfish), [warden](Host-warden) | [monitor.shulker.link](https://monitor.shulker.link) |
-| Beszel hub | monitoring | [shulker](Host-shulker) | [monitor.shulker.link](https://monitor.shulker.link) |
-| Forgejo | development | [shulker](Host-shulker) | [git.amphibian.network](https://git.amphibian.network) |
-| Git Pages | development | [shulker](Host-shulker) | _None._ |
-| Hermes Agent | automation | [shulker](Host-shulker) | _None._ |
+| Borgmatic | backup | [enderdragon](Host-enderdragon), [shulker-old](Host-shulker-old), [warden](Host-warden) | `Hetzner Storage Box` |
+| Beszel agent | monitoring | [enderdragon](Host-enderdragon), [shulker-old](Host-shulker-old), [silverfish](Host-silverfish), [warden](Host-warden) | [monitor.shulker.link](https://monitor.shulker.link) |
+| Beszel hub | monitoring | [shulker](Host-shulker), [shulker-old](Host-shulker-old) | [monitor.shulker.link](https://monitor.shulker.link) |
+| Forgejo | development | [shulker-old](Host-shulker-old) | [git.amphibian.network](https://git.amphibian.network) |
+| Git Pages | development | [shulker-old](Host-shulker-old) | _None._ |
+| Hermes Agent | automation | [shulker-old](Host-shulker-old) | _None._ |
 | Home Assistant | automation | [silverfish](Host-silverfish) | _None._ |
 | Immich (server, OpenVINO ML, PostgreSQL, Valkey) | media | [warden](Host-warden) | [photos.shulker.link](https://photos.shulker.link) |
 | KitchenOwl | household | [warden](Host-warden) | [kitchen.shulker.link](https://kitchen.shulker.link) |
-| Newt | edge | [enderdragon](Host-enderdragon), [shulker](Host-shulker), [silverfish](Host-silverfish), [warden](Host-warden) | [proxy.shulker.link](https://proxy.shulker.link) |
-| Nextcloud AIO | collaboration | [shulker](Host-shulker) | _None._ |
-| OmniRoute | ai | [shulker](Host-shulker) | [ai.shulker.link](https://ai.shulker.link) |
-| Pangolin | edge | [shulker](Host-shulker) | _None._ |
+| Newt | edge | [enderdragon](Host-enderdragon), [shulker](Host-shulker), [shulker-old](Host-shulker-old), [silverfish](Host-silverfish), [warden](Host-warden) | [proxy.shulker.link](https://proxy.shulker.link) |
+| Nextcloud AIO | collaboration | [shulker-old](Host-shulker-old) | _None._ |
+| OmniRoute | ai | [shulker-old](Host-shulker-old) | [ai.shulker.link](https://ai.shulker.link) |
+| Pangolin | edge | [shulker](Host-shulker), [shulker-old](Host-shulker-old) | _None._ |
 | Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg) | storage | [warden](Host-warden) | [documents.shulker.link](https://documents.shulker.link) |
-| Pelican Panel | gaming | [shulker](Host-shulker) | [panel.amphibian.network](https://panel.amphibian.network) |
-| Pelican Wings | gaming | [enderdragon](Host-enderdragon), [shulker](Host-shulker), [warden](Host-warden) | [panel.amphibian.network](https://panel.amphibian.network) |
+| Pelican Panel | gaming | [shulker-old](Host-shulker-old) | [panel.amphibian.network](https://panel.amphibian.network) |
+| Pelican Wings | gaming | [enderdragon](Host-enderdragon), [shulker-old](Host-shulker-old), [warden](Host-warden) | [panel.amphibian.network](https://panel.amphibian.network) |
 | Plex | media | [warden](Host-warden) | _None._ |
-| Pocket ID | identity | [shulker](Host-shulker) | [sso.shulker.link](https://sso.shulker.link) |
+| Pocket ID | identity | [shulker-old](Host-shulker-old) | [sso.shulker.link](https://sso.shulker.link) |
 | qBittorrent | media | [warden](Host-warden) | _None._ |
 | Seafile Pro | storage | [warden](Host-warden) | [files.shulker.link](https://files.shulker.link) |
 | Seafile MariaDB | storage | [warden](Host-warden) | _None._ |
@@ -56,7 +56,8 @@ and the host's network-exposure report before treating an endpoint as public.
 | [guardian](Host-guardian) | _None._ |
 | [herobrine](Host-herobrine) | _None._ |
 | [phantom](Host-phantom) | Steam |
-| [shulker](Host-shulker) | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Newt, Nextcloud AIO, OmniRoute, Pangolin, Pelican Panel, Pelican Wings, Pocket ID |
+| [shulker](Host-shulker) | Beszel hub, Newt, Pangolin |
+| [shulker-old](Host-shulker-old) | Borgmatic, Beszel agent, Beszel hub, Forgejo, Git Pages, Hermes Agent, Newt, Nextcloud AIO, OmniRoute, Pangolin, Pelican Panel, Pelican Wings, Pocket ID |
 | [silverfish](Host-silverfish) | Beszel agent, Home Assistant, Newt |
 | [warden](Host-warden) | Borgmatic, Beszel agent, Immich (server, OpenVINO ML, PostgreSQL, Valkey), Newt, Paperless-ngx (PostgreSQL, Valkey, Tika, Gotenberg), Pelican Wings, Plex, qBittorrent, KitchenOwl, Actual Budget, TaskView, TaskView API, TaskView MCP, TaskView Notifications, TaskView PostgreSQL, WebDAV (SFTPGo), Seafile Pro, Seafile MariaDB, Seafile Redis, SeaSearch, Seafile Notification, Seafile Metadata, OnlyOffice |
 | [wither](Host-wither) | Steam, Sunshine |
@@ -120,8 +121,9 @@ same host. Private component endpoints are intentionally omitted.
 | [enderdragon](Host-enderdragon) | Beszel agent | metrics | [monitor.shulker.link](https://monitor.shulker.link) |
 | [enderdragon](Host-enderdragon) | Pelican Wings | node control | [panel.amphibian.network](https://panel.amphibian.network) |
 | [shulker](Host-shulker) | Newt | outbound tunnel | [proxy.shulker.link](https://proxy.shulker.link) |
-| [shulker](Host-shulker) | Beszel agent | metrics | [monitor.shulker.link](https://monitor.shulker.link) |
-| [shulker](Host-shulker) | Pelican Wings | node control | [panel.amphibian.network](https://panel.amphibian.network) |
+| [shulker-old](Host-shulker-old) | Newt | outbound tunnel | [proxy.shulker.link](https://proxy.shulker.link) |
+| [shulker-old](Host-shulker-old) | Beszel agent | metrics | [monitor.shulker.link](https://monitor.shulker.link) |
+| [shulker-old](Host-shulker-old) | Pelican Wings | node control | [panel.amphibian.network](https://panel.amphibian.network) |
 | [silverfish](Host-silverfish) | Newt | outbound tunnel | [proxy.shulker.link](https://proxy.shulker.link) |
 | [silverfish](Host-silverfish) | Beszel agent | metrics | [monitor.shulker.link](https://monitor.shulker.link) |
 | [warden](Host-warden) | KitchenOwl | OIDC authentication | [sso.shulker.link](https://sso.shulker.link) |

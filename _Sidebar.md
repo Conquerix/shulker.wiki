@@ -13,6 +13,7 @@
     - [enderdragon](Host-enderdragon)
     - [guardian](Host-guardian)
     - [shulker](Host-shulker)
+    - [shulker-old](Host-shulker-old)
     - [silverfish](Host-silverfish)
     - [warden](Host-warden)
     - [endermite](Host-endermite)
@@ -46,6 +47,7 @@
   - [WebDAV](Service-WebDAV)
 - **Operations**
   - [Runbook](Operations)
+  - [Installing a host](Operations-Installing-a-Host)
   - [Backup and restore](Operations-Backup-and-Restore)
   - [Security and recovery](Operations-Security-and-Recovery)
   - [Automation](Automation)

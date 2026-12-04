@@ -7,7 +7,7 @@
 This file is generated from the evaluated NixOS configuration. Do not edit
 the build output manually; change the host or module configuration instead.
 
-Flake revision: `2ad9707830ca755738931a8494781f2385cb27ef-dirty`.
+Flake revision: `e3cd4549b6979fe7eb0cc7554d5f8767df932bd5-dirty`.
 
 ## System
 
@@ -18,7 +18,7 @@ Flake revision: `2ad9707830ca755738931a8494781f2385cb27ef-dirty`.
 | NixOS state version | 22.05 |
 | Time zone | Europe/Paris |
 | Enabled profiles | `server` |
-| Enabled modules | `agent-zero`, `backup`, `beszel.agent`, `beszel.hub`, `containers`, `forgejo`, `git-pages`, `hermes-agent`, `impermanence`, `newt`, `nextcloud`, `omniroute`, `pangolin`, `pelican.panel`, `pelican.wings`, `pocket-id` |
+| Enabled modules | `beszel.hub`, `containers`, `newt`, `pangolin` |
 | Normal users | `aegis`, `conquerix` |
 | Mutable users | no |
 
@@ -27,19 +27,9 @@ Flake revision: `2ad9707830ca755738931a8494781f2385cb27ef-dirty`.
 
 | Service | Access or endpoint | State | Notes |
 | --- | --- | --- | --- |
-| Borgmatic | Hetzner Storage Box u515568-sub2 | /var/lib/borgmatic | Scheduled encrypted backups |
-| Beszel agent | https://monitor.shulker.link | /var/lib/beszel/agent | Filesystems: /nix__Nix Store,/nix/persist__Persistent Partition |
 | Beszel hub | https://monitor.shulker.link via 127.0.0.1:23232 | /var/lib/beszel/hub | Local monitoring hub |
-| Forgejo | https://git.amphibian.network via 127.0.0.1:23233 | /var/lib/forgejo | Scheduled Forgejo dumps enabled |
-| Git Pages | amphibian-website: 127.0.0.1:23240 from https://git.amphibian.network/Amphibian/website.git@main | /var/lib/git-pages | Static sites synchronized from Git |
-| Hermes Agent | administrator: gateway only | /var/lib/hermes-administrator | Named upstream containers; independent state and opt-in capabilities |
-| OmniRoute | https://ai.shulker.link via 127.0.0.1:23250 | /var/lib/omniroute | Private subscription gateway; consistent SQLite backups |
 | Newt | https://proxy.shulker.link | /var/lib/newt | Outbound Pangolin tunnel |
-| Nextcloud AIO | Apache 127.0.0.1:23238; admin 127.0.0.1:23239 | Docker-managed volumes | AIO manages its child containers |
 | Pangolin | Docker-published edge ports | /var/lib/pangolin | Gerbil, Pangolin, and Traefik |
-| Pelican Panel | https://panel.amphibian.network via 127.0.0.1:23236 | /var/lib/pelican/panel | Containerized panel |
-| Pelican Wings | https://panel.amphibian.network; API 23237; firewall enabled | /var/lib/pelican/wings | Node identity and token values omitted |
-| Pocket ID | https://sso.shulker.link via 127.0.0.1:23231 | /var/lib/pocket-id | Identity provider |
 
 
 ## Network exposure
@@ -47,8 +37,8 @@ Flake revision: `2ad9707830ca755738931a8494781f2385cb27ef-dirty`.
 | Setting | Value |
 | --- | --- |
 | NixOS firewall | enabled |
-| Allowed TCP ports/ranges | `22`, `2022`, `23237` |
-| Allowed UDP ports/ranges | `2022` |
+| Allowed TCP ports/ranges | `22` |
+| Allowed UDP ports/ranges | _None._ |
 | SSH ports | `22` |
 | SSH password authentication | disabled |
 | SSH keyboard-interactive authentication | disabled |
@@ -62,15 +52,8 @@ Flake revision: `2ad9707830ca755738931a8494781f2385cb27ef-dirty`.
 
 | Container | Image | Published ports | Network mode |
 | --- | --- | --- | --- |
-| aegis-agent-zero | docker.io/agent0ai/agent-zero:v2.15@sha256:05d6ab347bd7db4b6bd5a7d902c9965281ff852ff23f29fffcc1c8919e628bd8 | `127.0.0.1:23252:80` | `--network=omniroute` |
 | gerbil | docker.io/fosrl/gerbil:latest@sha256:431aaed724dab25e7b7b5519abd756a37401956cd4d1f9b696fedbb16f9e4ae6 | `51820:51820/udp`, `21820:21820/udp`, `443:443/tcp`, `80:80/tcp` | `--network=pangolin` |
-| git-pages-amphibian-website-sync | registry.k8s.io/git-sync/git-sync:v4.0.0@sha256:ad48c2dd8f5ae73e783c4a55bedb4cc13d51d347d157e6564c4debfd0fbd429d | _None._ | _None._ |
-| git-pages-amphibian-website-web | docker.io/library/nginx:alpine@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752 | `127.0.0.1:23240:80/tcp` | _None._ |
-| hermes-administrator | docker.io/nousresearch/hermes-agent:stable@sha256:9774f4f39a9bb8c2f68ce728ed5e99ddbad282163be56764afacf88ed952b784 | _None._ | `--network=omniroute` |
-| nextcloud-aio-mastercontainer | ghcr.io/nextcloud-releases/all-in-one:latest | `127.0.0.1:23239:8080/tcp` | `--network=nextcloud-aio` |
-| omniroute | sha256:e3e3aeacb01179cbc6c20163f34745e214504fcbe168bcf59a8ce6e1f69910ff | `127.0.0.1:23250:20128` | `--network=omniroute` |
 | pangolin | docker.io/fosrl/pangolin:ee-latest@sha256:664263615d0c9042d0d8e9927b7aae938cd1f9dcf524252167314656c9ed425b | _None._ | `--network=pangolin` |
-| pelican-panel | ghcr.io/pelican-dev/panel:v1.0.0-beta31@sha256:5c57b17627eb134d52c0589bc1eaccf198b811a47c33cceb6416ff29504b2fa5 | `127.0.0.1:23236:80` | _None._ |
 | traefik | docker.io/traefik:v3.6@sha256:f5dba1e65167778cd5f8d1b463fc5d200f49d40c6458fc9f4b391a68ebfb9534 | _None._ | `--network=container:gerbil` |
 
 
@@ -80,21 +63,18 @@ Flake revision: `2ad9707830ca755738931a8494781f2385cb27ef-dirty`.
 | --- | --- |
 | Boot loader | GRUB |
 | EFI variable access | no |
-| ZFS host ID | `6dc72d90` |
+| ZFS host ID | `` |
 | Force-import ZFS root | no |
 | Zram swap | enabled |
 | Swap devices | _None._ |
-| Initrd SSH | port `2222` |
+| Initrd SSH | disabled |
 
 
 ### Filesystems
 
 | Mount point | Device | Type | Options | Needed for boot |
 | --- | --- | --- | --- | --- |
-| / | none | tmpfs | `x-initrd.mount`, `defaults`, `size=8G`, `mode=755` | no |
-| /boot | /dev/disk/by-uuid/71B0-B092 | vfat | `fmask=0022`, `dmask=0022` | no |
-| /nix | rpool/nix | zfs | `x-initrd.mount` | no |
-| /nix/persist | rpool/persist | zfs | `x-initrd.mount` | yes |
+| / | /dev/disk/by-label/nixos | ext4 | `x-initrd.mount` | no |
 
 
 ## Persistence
@@ -103,41 +83,12 @@ Persistence root: `/nix/persist`.
 
 ### Directories
 
-- `/etc/NetworkManager/system-connections`
-- `/etc/nixos`
-- `/etc/secrets`
-- `/root/.ssh`
-- `/var/lib/acme`
-- `/var/lib/aegis-agent-zero`
-- `/var/lib/beszel/agent`
-- `/var/lib/beszel/hub`
-- `/var/lib/bluetooth`
-- `/var/lib/borgmatic`
-- `/var/lib/docker`
-- `/var/lib/forgejo`
-- `/var/lib/git-pages`
-- `/var/lib/hermes-administrator`
-- `/var/lib/nixos`
-- `/var/lib/omniroute`
-- `/var/lib/omniroute-images`
-- `/var/lib/opnix`
-- `/var/lib/pangolin`
-- `/var/lib/pelican/panel/data`
-- `/var/lib/pelican/panel/logs`
-- `/var/lib/pelican/panel/plugins`
-- `/var/lib/pelican/wings/archives`
-- `/var/lib/pelican/wings/backups`
-- `/var/lib/pelican/wings/volumes`
-- `/var/lib/pocket-id`
-- `/var/lib/systemd/coredump`
-- `/var/log`
+_None._
 
 
 ### Files
 
-- `/etc/machine-id`
-- `/etc/opnix-token`
-- `/var/lib/pelican/wings/wings.db`
+_None._
 
 
 Persistence keeps state across ephemeral-root reboots. It does not imply
@@ -147,41 +98,25 @@ that the same state is included in a backup.
 
 | Setting | Value |
 | --- | --- |
-| Borgmatic | enabled |
-| Storage Box account | `u515568-sub2` |
-| Daily retention | 7 |
-| Weekly retention | 4 |
-| Monthly retention | 6 |
-| Checks | repository: 1 week, archives: 1 month |
+| Borgmatic | disabled |
+| Storage Box account | _None._ |
+| Daily retention | - |
+| Weekly retention | - |
+| Monthly retention | - |
+| Checks | - |
 
 
 ### Source directories
 
-- `/nix/persist/var/lib/aegis`
-- `/var/lib/aegis-agent-zero`
-- `/var/lib/beszel/agent`
 - `/var/lib/beszel/hub`
-- `/var/lib/forgejo/dump`
-- `/var/lib/git-pages`
-- `/var/lib/hermes-administrator`
-- `/var/lib/omniroute`
-- `/var/lib/omniroute-images`
 - `/var/lib/pangolin`
-- `/var/lib/pelican/panel`
-- `/var/lib/pelican/wings/archives`
-- `/var/lib/pelican/wings/backups`
-- `/var/lib/pocket-id`
 
 
 ### SQLite databases
 
 | Name | Path |
 | --- | --- |
-| omniroute | /var/lib/omniroute/storage.sqlite |
 | pangolin-db | /var/lib/pangolin/config/db/db.sqlite |
-| pocket-id-db | /var/lib/pocket-id/data/pocket-id.db |
-| pelican-panel-db | /var/lib/pelican/panel/data/database/database.sqlite |
-| pelican-wings-db | /var/lib/pelican/wings/wings.db |
 
 
 ## Secret inventory
@@ -189,32 +124,15 @@ that the same state is included in a backup.
 Only secret option names are included; references, generated paths, and
 values are deliberately omitted.
 
-- `aegisA0Inference`
-- `beszelAgentKeyFile`
-- `beszelAgentTokenFile`
-- `forgejoInternalToken`
-- `forgejoSMTPPassword`
-- `forgejoSecretKey`
-- `hermesAdministratorDiscord`
-- `hermesAdministratorHostKey`
-- `hermesAdministratorProvider`
-- `hermesAdministratorServiceAccount`
-- `hetznerBorgPassword`
 - `newtEnv`
-- `omnirouteEnv`
-- `pelicanWingsToken`
-- `pocketIdEncryptionKey`
-- `pocketIdMaxminLicenseKey`
-- `pocketIdSMTPPassword`
 - `sshed25519HostKey`
 
 
 ## Generated observations
 
+- Backup sources are registered, but Borgmatic is disabled; those sources are not actively backed up.
+- No Borgmatic backup job is enabled for this host.
 - Docker publishes non-loopback ports: 51820:51820/udp, 21820:21820/udp, 443:443/tcp, 80:80/tcp. Review these separately from the NixOS firewall allowlists.
-- Containers without digest-pinned images: nextcloud-aio-mastercontainer, omniroute. This can be intentional for self-updating services.
-- Initrd SSH is enabled on port 2222; preserve its persistent host key and recovery authorization.
-- Nextcloud AIO uses Docker-managed storage that is not directly present in the Borgmatic source list.
 
 
 ## Operations

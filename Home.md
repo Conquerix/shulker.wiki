@@ -10,11 +10,11 @@ service catalog, then use the detailed host reports for machine-level work.
 
 | Area | Current state |
 | --- | ---: |
-| Managed hosts | 9 |
-| NixOS servers | 5 |
+| Managed hosts | 10 |
+| NixOS servers | 6 |
 | NixOS desktops | 3 |
 | Darwin hosts | 1 |
-| Configured service instances | 47 |
+| Configured service instances | 50 |
 | Pangolin sites online | 3 / 4 |
 | Published Pangolin resources | 25 |
 
@@ -61,6 +61,7 @@ service catalog, then use the detailed host reports for machine-level work.
 ### Operations
 
 - [Runbook](Operations)
+- [Installing a host](Operations-Installing-a-Host)
 - [Backup and restore](Operations-Backup-and-Restore)
 - [Security and recovery](Operations-Security-and-Recovery)
 - [Automation](Automation)
@@ -78,4 +79,4 @@ collector. Generated pages should be changed through
 [Conquerix/shulker](https://github.com/Conquerix/shulker), not edited in the
 Wiki.
 
-Flake revision: `2ad9707830ca755738931a8494781f2385cb27ef-dirty`. Pangolin snapshot: `2026-12-01T20:05:07Z`.
+Flake revision: `e3cd4549b6979fe7eb0cc7554d5f8767df932bd5-dirty`. Pangolin snapshot: `2026-12-04T14:50:42Z`.
